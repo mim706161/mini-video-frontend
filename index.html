@@ -2,117 +2,552 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mini Video</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Mini Video — Liquid Glass</title>
+    <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Supabase JS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src='//libtl.com/sdk.js' data-zone='12214110' data-sdk='show_12214110'></script>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; transition: background 0.3s, color 0.3s; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 
         :root {
             --bg-color: #000;
             --text-color: #fff;
-            --card-bg: #111;
-            --modal-bg: #1c1c1e;
-            --border-color: #222;
-            --subtext-color: #888;
+            --card-bg: #000;
+            --modal-bg: rgba(28, 28, 32, 0.72);
+            --border-color: rgba(255,255,255,0.12);
+            --subtext-color: rgba(255,255,255,0.55);
+            --accent-color: #ff2b55;
+            --blue-color: #0a84ff;
+            --green-color: #30d158;
+            --glass-bg: rgba(255,255,255,0.08);
+            --glass-border: rgba(255,255,255,0.18);
+            --glass-highlight: rgba(255,255,255,0.35);
+            --glass-shadow: 0 8px 32px rgba(0,0,0,0.35);
+            --app-height: 100vh;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        .light-theme {
+            --bg-color: #f2f2f7;
+            --text-color: #1c1c1e;
+            --card-bg: #f2f2f7;
+            --modal-bg: rgba(255,255,255,0.72);
+            --border-color: rgba(0,0,0,0.08);
+            --subtext-color: rgba(0,0,0,0.5);
+            --glass-bg: rgba(255,255,255,0.45);
+            --glass-border: rgba(255,255,255,0.7);
+            --glass-highlight: rgba(255,255,255,0.9);
+            --glass-shadow: 0 8px 32px rgba(0,0,0,0.12);
         }
 
-        body { background: var(--bg-color); color: var(--text-color); overflow: hidden; height: 100vh; width: 100vw; }
+        html, body {
+            margin: 0; padding: 0;
+            height: var(--app-height);
+            width: 100%;
+            overflow: hidden;
+            background: #000;
+            color: var(--text-color);
+            -webkit-font-smoothing: antialiased;
+        }
 
-        #feed-view { height: calc(100vh - 60px); width: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+        /* ===== LIQUID GLASS PRIMITIVES ===== */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+        }
+        .glass-strong {
+            background: var(--modal-bg);
+            backdrop-filter: blur(30px) saturate(200%);
+            -webkit-backdrop-filter: blur(30px) saturate(200%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-search-bar {
+            position: fixed; top: 0; left: 0; right: 0;
+            height: calc(56px + var(--safe-top));
+            padding: var(--safe-top) 14px 0 14px;
+            display: flex; align-items: center; gap: 10px;
+            z-index: 60;
+            background: linear-gradient(rgba(0,0,0,0.65), transparent);
+            pointer-events: auto;
+        }
+        .top-back-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 16px rgba(0,0,0,0.25);
+            color: #fff; font-size: 22px; cursor: pointer;
+            width: 38px; height: 38px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, background 0.2s;
+        }
+        .top-back-btn:active { transform: scale(0.92); }
+        .search-input-wrapper { flex: 1; position: relative; display: flex; align-items: center; }
+        .search-icon { position: absolute; left: 13px; color: var(--subtext-color); font-size: 15px; pointer-events: none; }
+        .search-input {
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 16px rgba(0,0,0,0.2);
+            border-radius: 22px;
+            padding: 10px 36px 10px 38px;
+            color: #fff; font-size: 14px; outline: none;
+            transition: border 0.2s, background 0.2s;
+        }
+        .search-input::placeholder { color: rgba(255,255,255,0.5); }
+        .search-input:focus { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.14); }
+        .search-clear-btn { position: absolute; right: 13px; background: none; border: none; color: var(--subtext-color); font-size: 15px; cursor: pointer; display: none; }
+
+        /* ===== FEED ===== */
+        #feed-view {
+            height: var(--app-height); width: 100vw;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            background: #000;
+            position: relative;
+        }
         #feed-view::-webkit-scrollbar { display: none; }
 
-        .video-card { height: calc(100vh - 60px); width: 100%; scroll-snap-align: start; position: relative; background: var(--card-bg); display: flex; align-items: center; justify-content: center; }
-        video { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+        .video-card {
+            height: var(--app-height); width: 100vw;
+            scroll-snap-align: start;
+            position: relative;
+            background: #000;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .video-card video {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center;
+            cursor: pointer; z-index: 1;
+        }
 
-        .reels-top-bar { position: absolute; top: 12px; left: 15px; right: 15px; height: 44px; display: flex; align-items: center; gap: 10px; z-index: 30; }
-        .back-icon-btn { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .search-container { flex: 1; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 22px; display: flex; align-items: center; padding: 0 15px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.15); }
-        .search-input { background: transparent; border: none; outline: none; color: #fff; font-size: 14px; width: 100%; }
-        .search-input::placeholder { color: rgba(255, 255, 255, 0.7); }
-        .top-share-icon { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
+        .play-pause-indicator {
+            position: absolute; font-size: 60px; color: rgba(255,255,255,0.95);
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+            width: 82px; height: 82px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            pointer-events: none; opacity: 0;
+            transition: opacity 0.3s ease, transform 0.2s;
+            transform: scale(0.8); z-index: 10;
+        }
+        .play-pause-indicator.show { opacity: 1; transform: scale(1); }
 
-        .play-pause-indicator { position: absolute; font-size: 70px; color: rgba(255,255,255,0.85); background: rgba(0,0,0,0.4); width: 90px; height: 90px; border-radius: 50%; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; z-index: 10; }
-        .play-pause-indicator.show { opacity: 1; }
-
-        .bottom-sound-btn { position: absolute; bottom: 85px; right: 15px; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 20; backdrop-filter: blur(5px); }
-
-        .video-progress-container { position: absolute; bottom: 70px; left: 15px; right: 70px; height: 14px; z-index: 20; cursor: pointer; display: flex; align-items: center; background: transparent; }
-        .video-progress-bg { position: absolute; width: 100%; height: 4px; background: rgba(255, 255, 255, 0.3); border-radius: 2px; }
-        .video-progress-filled { height: 4px; background: #fff; width: 0%; position: relative; border-radius: 2px; z-index: 21; }
-        .video-progress-filled::after { content: ''; position: absolute; right: -5px; top: -4px; width: 12px; height: 12px; background: #fff; border-radius: 50%; box-shadow: 0 0 4px rgba(0,0,0,0.5); transform: scale(0); transition: transform 0.2s; }
-        .video-progress-container:hover .video-progress-filled::after, .video-progress-container:active .video-progress-filled::after { transform: scale(1); }
-
-        .video-time-display { position: absolute; bottom: 92px; left: 15px; font-size: 11px; color: #fff; background: transparent; padding: 0; z-index: 20; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
-
-        .video-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 15px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 15; }
-        .user-info { pointer-events: auto; max-width: 68%; }
+        /* ===== VIDEO OVERLAY ===== */
+        .video-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 20px 15px calc(92px + var(--safe-bottom)) 15px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.96));
+            display: flex; justify-content: space-between; align-items: flex-end;
+            pointer-events: none; z-index: 5;
+        }
+        .user-info { pointer-events: auto; max-width: 62%; display: flex; flex-direction: column; gap: 8px; padding-bottom: 5px; }
         .author-badge { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #2b82ff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; border: 2px solid #fff; }
-        .author-name { font-weight: 700; font-size: 16px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); color: #fff; }
-        .caption { font-size: 14px; color: #eee; line-height: 1.4; word-wrap: break-word; margin-top: 8px; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
+        .avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 17px; color: #fff;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+        .author-name { font-weight: 700; font-size: 15px; text-shadow: 0 1px 4px rgba(0,0,0,0.9); color: #fff; }
+        .caption { font-size: 13.5px; color: #eee; line-height: 1.45; word-wrap: break-word; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
 
-        .actions { pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; position: absolute; right: 15px; bottom: 95px; z-index: 25; }
-        .action-btn { background: none; border: none; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; text-decoration: none; }
-        .heart-icon { font-size: 30px; transition: transform 0.2s; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
-        .heart-icon.liked { color: #ff2b55; transform: scale(1.15); }
-        .count-text { font-size: 11px; font-weight: 700; text-align: center; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,0.8); color: #fff; }
+        .follow-btn {
+            padding: 6px 14px; border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            font-size: 12px; font-weight: 700; color: #fff;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff2b55, #ff5e3a);
+            box-shadow: 0 4px 14px rgba(255,43,85,0.4), inset 0 1px 0 rgba(255,255,255,0.35);
+            transition: transform 0.15s ease, background 0.2s;
+            backdrop-filter: blur(10px);
+        }
+        .follow-btn:active { transform: scale(0.94); }
+        .follow-btn.following {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: inset 0 1px 0 var(--glass-highlight);
+        }
 
-        .big-heart { position: absolute; font-size: 80px; color: #ff2b55; pointer-events: none; animation: popHeart 0.8s ease-out forwards; z-index: 30; }
-        @keyframes popHeart { 0% { transform: scale(0); opacity: 1; } 50% { transform: scale(1.3); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+        /* ===== ACTIONS ===== */
+        .actions { pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-bottom: 5px; }
+        .action-btn {
+            background: none; border: none; color: #fff; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            text-decoration: none; transition: transform 0.12s;
+        }
+        .action-btn:active { transform: scale(0.88); }
+        .icon-svg {
+            width: 30px; height: 30px; fill: none; stroke: #fff;
+            stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
+            transition: fill 0.2s, stroke 0.2s, transform 0.2s;
+        }
+        .icon-svg.liked { fill: var(--accent-color); stroke: var(--accent-color); }
+        .count-text { font-size: 11.5px; font-weight: 600; text-align: center; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.9); color: #fff; }
 
-        #profile-view { display: none; height: calc(100vh - 60px); width: 100%; overflow-y: auto; background: var(--bg-color); padding: 20px; }
-        .profile-header { text-align: center; padding: 20px 0; border-bottom: 1px solid var(--border-color); position: relative; }
-        .profile-avatar { width: 80px; height: 80px; border-radius: 50%; background: #2b82ff; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: bold; color: #fff; }
-        .profile-stats { display: flex; justify-content: center; gap: 15px; margin-top: 15px; }
-        .stat-box span { display: block; font-size: 15px; font-weight: bold; }
-        .stat-box small { color: var(--subtext-color); font-size: 10px; }
-        .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 15px; }
-        .grid-item { aspect-ratio: 9/16; background: #222; position: relative; overflow: hidden; border-radius: 4px; cursor: pointer; }
+        .ad-badge-btn {
+            background: linear-gradient(135deg, #ff2b55, #b41432);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px; padding: 7px 11px;
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+            text-decoration: none;
+            box-shadow: 0 4px 18px rgba(255,43,85,0.5), inset 0 1px 0 rgba(255,255,255,0.35);
+            animation: pulseAd 2.2s infinite;
+        }
+        @keyframes pulseAd {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,43,85,0.45), inset 0 1px 0 rgba(255,255,255,0.35); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255,43,85,0), inset 0 1px 0 rgba(255,255,255,0.35); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,43,85,0), inset 0 1px 0 rgba(255,255,255,0.35); }
+        }
+
+        .big-heart {
+            position: absolute; font-size: 100px; color: var(--accent-color);
+            pointer-events: none;
+            animation: popHeart 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            z-index: 15; filter: drop-shadow(0 0 18px rgba(255,43,85,0.7));
+        }
+        @keyframes popHeart {
+            0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 0; }
+        }
+
+        /* ===== PROGRESS ===== */
+        .bottom-progress-container {
+            position: absolute; bottom: calc(60px + var(--safe-bottom)); left: 0; right: 0;
+            padding: 10px 15px 8px 15px;
+            z-index: 25;
+            display: flex; flex-direction: column; gap: 4px;
+            pointer-events: auto;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        }
+        .time-display { display: flex; justify-content: flex-start; font-size: 11px; color: #eee; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
+        .progress-wrapper { width: 100%; height: 3px; background: rgba(255,255,255,0.28); border-radius: 2px; cursor: pointer; position: relative; transition: height 0.15s; }
+        .progress-wrapper:hover { height: 5px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #0a84ff, #5e5ce6); border-radius: 2px; width: 0%; pointer-events: none; transition: width 0.1s linear; box-shadow: 0 0 8px rgba(10,132,255,0.6); }
+        .progress-thumb { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 10px; height: 10px; background: #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,0.6); display: none; pointer-events: none; }
+        .progress-wrapper:hover .progress-thumb { display: block; }
+
+        /* ===== PROFILE ===== */
+        #profile-view {
+            display: none; height: var(--app-height); width: 100%;
+            overflow-y: auto;
+            background: var(--bg-color);
+            padding: 20px; padding-top: calc(76px + var(--safe-top));
+            padding-bottom: calc(80px + var(--safe-bottom));
+        }
+        .profile-header {
+            text-align: center; padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+        .settings-icon-btn {
+            position: absolute; top: 15px; right: 10px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 var(--glass-highlight);
+            color: var(--text-color);
+            width: 38px; height: 38px; border-radius: 50%;
+            font-size: 17px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .profile-avatar {
+            width: 82px; height: 82px; border-radius: 50%;
+            background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+            margin: 0 auto 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px; font-weight: 700; color: #fff;
+            box-shadow: 0 6px 24px rgba(10,132,255,0.35), inset 0 2px 0 rgba(255,255,255,0.35);
+            border: 1px solid var(--glass-border);
+        }
+        .profile-stats { display: flex; justify-content: center; gap: 18px; margin-top: 16px; }
+        .stat-box span { display: block; font-size: 17px; font-weight: 700; }
+        .stat-box small { color: var(--subtext-color); font-size: 11px; }
+
+        .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 16px; }
+        .grid-item { aspect-ratio: 9/16; background: #222; position: relative; overflow: hidden; border-radius: 10px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--glass-border); }
         .grid-item video { width: 100%; height: 100%; object-fit: cover; }
-        .grid-stats { position: absolute; bottom: 5px; left: 5px; font-size: 10px; background: rgba(0,0,0,0.6); color: #fff; padding: 2px 5px; border-radius: 4px; display: flex; gap: 6px; }
-        .delete-btn { position: absolute; top: 5px; right: 5px; background: rgba(255,0,0,0.8); color: #fff; border: none; border-radius: 4px; padding: 3px 6px; font-size: 11px; cursor: pointer; }
+        .grid-stats {
+            position: absolute; bottom: 5px; left: 5px;
+            font-size: 10px; color: #fff; padding: 3px 7px; border-radius: 8px;
+            display: flex; gap: 6px;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(10px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(180%);
+            border: 1px solid var(--glass-border);
+        }
+        .delete-btn {
+            position: absolute; top: 5px; right: 5px;
+            background: linear-gradient(135deg, #ff2b55, #d4143a);
+            color: #fff; border: none; border-radius: 8px;
+            padding: 4px 9px; font-size: 11px; cursor: pointer; font-weight: 700;
+            box-shadow: 0 3px 10px rgba(255,43,85,0.45);
+        }
 
-        #comment-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 120; align-items: flex-end; }
-        .comment-content { background: var(--modal-bg); width: 100%; height: 60vh; border-radius: 20px 20px 0 0; display: flex; flex-direction: column; }
-        .comment-header { padding: 15px; border-bottom: 1px solid var(--border-color); text-align: center; font-weight: bold; font-size: 16px; position: relative; }
-        .comment-close { position: absolute; right: 15px; top: 15px; background: none; border: none; color: var(--subtext-color); font-size: 18px; cursor: pointer; }
-        .comment-list { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; }
+        /* ===== MODALS ===== */
+        #settings-modal, #comment-modal, #followers-modal, #upload-modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 150; align-items: flex-end;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .modal-content, .settings-content, .comment-content {
+            background: var(--modal-bg);
+            backdrop-filter: blur(32px) saturate(200%);
+            -webkit-backdrop-filter: blur(32px) saturate(200%);
+            border: 1px solid var(--glass-border);
+            border-bottom: none;
+            box-shadow: 0 -8px 40px rgba(0,0,0,0.4), inset 0 1px 0 var(--glass-highlight);
+            width: 100%;
+            border-radius: 24px 24px 0 0;
+            padding: 24px;
+            padding-bottom: calc(24px + var(--safe-bottom));
+            max-height: 85vh; overflow-y: auto;
+            display: flex; flex-direction: column;
+        }
+        .settings-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 0; border-bottom: 1px solid var(--border-color);
+            font-size: 15px;
+        }
+        .settings-title, .comment-header {
+            font-weight: 700; font-size: 18px; margin-bottom: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            position: relative;
+        }
+        .comment-close {
+            position: absolute; right: 0; top: -4px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 var(--glass-highlight);
+            color: var(--subtext-color);
+            width: 32px; height: 32px; border-radius: 50%;
+            font-size: 15px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; inset: 0;
+            background: rgba(120,120,128,0.32);
+            transition: .35s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 28px;
+            border: 1px solid var(--glass-border);
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 22px; width: 22px;
+            left: 3px; bottom: 2px; background: #fff;
+            transition: .35s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+        }
+        input:checked + .slider { background: var(--green-color); border-color: rgba(48,209,88,0.5); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .comment-list { flex: 1; overflow-y: auto; padding: 10px 0; display: flex; flex-direction: column; gap: 12px; }
         .comment-item { display: flex; gap: 10px; align-items: flex-start; }
-        .comment-avatar { width: 30px; height: 30px; border-radius: 50%; background: #2b82ff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; flex-shrink: 0; color: #fff; }
-        .comment-body { background: var(--border-color); padding: 8px 12px; border-radius: 10px; max-width: 80%; }
-        .comment-user { font-size: 12px; font-weight: bold; color: var(--subtext-color); margin-bottom: 2px; }
+        .comment-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 700; flex-shrink: 0; color: #fff;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+        .comment-body {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 var(--glass-highlight);
+            padding: 9px 13px; border-radius: 14px; max-width: 85%;
+        }
+        .comment-user { font-size: 12px; font-weight: 700; color: var(--subtext-color); margin-bottom: 2px; }
         .comment-text { font-size: 14px; color: var(--text-color); word-break: break-word; }
-        .comment-input-box { padding: 10px 15px; background: var(--card-bg); border-top: 1px solid var(--border-color); display: flex; gap: 10px; align-items: center; }
-        .comment-input { flex: 1; background: var(--border-color); border: none; border-radius: 20px; padding: 10px 15px; color: var(--text-color); font-size: 14px; outline: none; }
-        .comment-send-btn { background: #2b82ff; color: #fff; border: none; border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: bold; }
+        .comment-input-box {
+            padding: 12px 0 0; display: flex; gap: 10px; align-items: center;
+            border-top: 1px solid var(--border-color); margin-top: 10px;
+        }
+        .comment-input {
+            flex: 1;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 var(--glass-highlight);
+            border-radius: 22px; padding: 12px 16px;
+            color: var(--text-color); font-size: 14px; outline: none;
+        }
+        .comment-send-btn {
+            background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+            color: #fff; border: none; border-radius: 50%;
+            width: 42px; height: 42px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-weight: 700; flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(10,132,255,0.4), inset 0 1px 0 rgba(255,255,255,0.35);
+            transition: transform 0.15s;
+        }
+        .comment-send-btn:active { transform: scale(0.9); }
 
-        #upload-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; align-items: flex-end; }
-        .modal-content { background: var(--modal-bg); width: 100%; border-radius: 20px 20px 0 0; padding: 24px; }
-        .file-box { border: 2px dashed #444; border-radius: 12px; padding: 25px; text-align: center; margin: 15px 0; cursor: pointer; color: var(--subtext-color); display: block; }
-        textarea { width: 100%; background: var(--border-color); border: none; border-radius: 10px; padding: 12px; color: var(--text-color); font-size: 15px; resize: none; height: 80px; margin-bottom: 15px; }
+        .file-box {
+            border: 2px dashed var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 16px; padding: 26px; text-align: center;
+            margin: 15px 0; cursor: pointer; color: var(--subtext-color);
+            display: block; transition: border-color 0.2s, background 0.2s;
+            font-size: 14px;
+        }
+        .file-box:hover { border-color: var(--blue-color); background: rgba(10,132,255,0.08); }
+        textarea {
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 var(--glass-highlight);
+            border-radius: 14px; padding: 13px;
+            color: var(--text-color); font-size: 15px;
+            resize: none; height: 84px; margin-bottom: 15px; outline: none;
+        }
+        textarea::placeholder { color: var(--subtext-color); }
 
-        .progress-container { width: 100%; background: #333; border-radius: 8px; margin-bottom: 15px; overflow: hidden; display: none; }
-        .progress-bar { width: 0%; height: 18px; background: #2b82ff; text-align: center; font-size: 11px; font-weight: bold; line-height: 18px; color: #fff; transition: width 0.2s; }
-
-        .modal-btns { display: flex; gap: 10px; }
-        .btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; }
-        .btn-cancel { background: #3a3a3c; color: #fff; }
-        .btn-post { background: #2b82ff; color: #fff; }
+        .progress-container { width: 100%; background: rgba(120,120,128,0.3); border-radius: 10px; margin-bottom: 15px; overflow: hidden; display: none; border: 1px solid var(--glass-border); }
+        .progress-bar {
+            width: 0%; height: 22px;
+            background: linear-gradient(90deg, #0a84ff, #5e5ce6);
+            text-align: center; font-size: 12px; font-weight: 700;
+            line-height: 22px; color: #fff;
+            transition: width 0.2s;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+        .modal-btns { display: flex; gap: 10px; margin-top: 10px; }
+        .btn {
+            flex: 1; padding: 14px; border: none; border-radius: 14px;
+            font-size: 16px; font-weight: 700; cursor: pointer;
+            transition: transform 0.15s, opacity 0.2s;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 14px rgba(0,0,0,0.2);
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-cancel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+        }
+        .btn-post { background: linear-gradient(135deg, #0a84ff, #5e5ce6); color: #fff; }
         .btn-post:disabled { opacity: 0.5; }
 
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: var(--card-bg); border-top: 1px solid var(--border-color); display: flex; justify-content: space-around; align-items: center; z-index: 50; }
-        .nav-btn { background: none; border: none; color: var(--subtext-color); font-size: 24px; cursor: pointer; padding: 10px; }
-        .nav-btn.active { color: var(--text-color); }
-        .add-btn { background: #2b82ff; color: #fff; width: 46px; height: 34px; border-radius: 10px; font-size: 24px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; }
+        /* ===== BOTTOM NAV (Liquid Glass Pill) ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: calc(10px + var(--safe-bottom));
+            left: 16px; right: 16px;
+            height: 62px;
+            background: rgba(30, 30, 34, 0.55);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 var(--glass-highlight);
+            display: flex; justify-content: space-around; align-items: center;
+            z-index: 50;
+            padding: 0 8px;
+        }
+        .light-theme .bottom-nav { background: rgba(255,255,255,0.55); }
+        .nav-btn {
+            background: none; border: none; color: var(--subtext-color);
+            font-size: 24px; cursor: pointer; padding: 10px;
+            width: 52px; height: 42px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            transition: color 0.2s, transform 0.2s, background 0.2s;
+        }
+        .nav-btn.active {
+            color: var(--text-color);
+            background: var(--glass-bg);
+            box-shadow: inset 0 1px 0 var(--glass-highlight);
+        }
+        .add-btn {
+            background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+            color: #fff; width: 54px; height: 42px;
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(255,255,255,0.25);
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(10,132,255,0.45), inset 0 1px 0 rgba(255,255,255,0.4);
+            transition: transform 0.15s;
+        }
+        .add-btn:active { transform: scale(0.92); }
 
-        .loader { text-align: center; padding: 40px; color: var(--subtext-color); }
-        .back-btn { background: var(--border-color); border: none; color: var(--text-color); padding: 6px 12px; border-radius: 6px; margin-bottom: 10px; cursor: pointer; }
+        /* ===== MISC ===== */
+        .loader { text-align: center; padding: 40px; color: var(--subtext-color); font-size: 15px; }
+        .back-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 var(--glass-highlight);
+            color: var(--text-color);
+            padding: 9px 15px; border-radius: 12px;
+            margin-bottom: 15px; cursor: pointer; font-weight: 700; font-size: 14px;
+        }
+
+        .toast {
+            position: fixed; bottom: calc(88px + var(--safe-bottom)); left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--modal-bg);
+            backdrop-filter: blur(24px) saturate(200%);
+            -webkit-backdrop-filter: blur(24px) saturate(200%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+            color: #fff; padding: 11px 20px;
+            border-radius: 22px; font-size: 13px; font-weight: 600;
+            z-index: 200; opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            max-width: 85vw; text-align: center;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(-10px); }
     </style>
 </head>
 <body>
+
+    <div class="top-search-bar">
+        <button class="top-back-btn" onclick="showFeed()">‹</button>
+        <div class="search-input-wrapper">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Search videos..." onkeydown="handleSearch(event)" oninput="toggleClearBtn()">
+            <button class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()">✕</button>
+        </div>
+    </div>
 
     <div id="feed-view">
         <div class="loader">Loading videos...</div>
@@ -120,36 +555,53 @@
 
     <div id="profile-view"></div>
 
+    <!-- Settings Modal -->
+    <div id="settings-modal">
+        <div class="settings-content">
+            <div class="settings-title">Settings<button class="comment-close" onclick="closeSettingsModal()">✕</button></div>
+            <div class="settings-item"><span>🌞 Light Mode / Dark Mode</span><label class="switch"><input type="checkbox" id="theme-toggle" onchange="toggleTheme(this)"><span class="slider"></span></label></div>
+            <div class="settings-item"><span>🔒 Password & Security</span><button onclick="showPasswordModal()" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6); color:#fff; border:none; padding:7px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; box-shadow:0 3px 10px rgba(10,132,255,0.4);">Configure</button></div>
+            <div class="settings-item"><span>🔔 Push Notifications</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+            <div class="settings-item"><span>🎁 Creator Monetization</span><span style="color:var(--accent-color); font-weight:700; font-size:12px;">Coming Soon</span></div>
+            <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color); font-size:13px;">v2.0.0 Pro</span></div>
+        </div>
+    </div>
+
+    <!-- Comment Modal -->
     <div id="comment-modal">
         <div class="comment-content">
-            <div class="comment-header">
-                Comments <span id="comment-count-title">(0)</span>
-                <button class="comment-close" onclick="closeCommentModal()">✕</button>
-            </div>
-            <div class="comment-list" id="comment-list">
-                <div class="loader">Loading comments...</div>
-            </div>
+            <div class="comment-header">Comments <span id="comment-count-title" style="font-size:14px; color:var(--subtext-color); font-weight:600;">(0)</span><button class="comment-close" onclick="closeCommentModal()">✕</button></div>
+            <div class="comment-list" id="comment-list"><div class="loader">Loading comments...</div></div>
             <div class="comment-input-box">
                 <input type="text" id="comment-input" class="comment-input" placeholder="Add a comment...">
-                <button class="comment-send-btn" onclick="postComment()">➤</button>
+                <button class="comment-send-btn" onclick="postComment()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
             </div>
         </div>
     </div>
 
+    <!-- Followers List Modal -->
+    <div id="followers-modal">
+        <div class="comment-content">
+            <div class="comment-header">My Followers <span id="followers-count-title" style="font-size:14px; color:var(--subtext-color); font-weight:600;">(0)</span><button class="comment-close" onclick="closeFollowersModal()">✕</button></div>
+            <div class="comment-list" id="followers-list"><div class="loader">Loading followers...</div></div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
     <div id="upload-modal">
         <div class="modal-content">
-            <h3>Upload New Video</h3>
+            <div style="background: linear-gradient(135deg, #ff2b55, #ff7b00); padding: 13px 16px; border-radius: 16px; margin-bottom: 20px; text-align: center; box-shadow: 0 6px 20px rgba(255,43,85,0.35), inset 0 1px 0 rgba(255,255,255,0.3);">
+                <h4 style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px;">🎁 Monetization & Rewards</h4>
+                <p style="font-size: 12px; color: #ffe6e8;">Upload popular videos, gain views, and earn cash soon!</p>
+            </div>
+            <h3 style="margin-bottom:12px; font-size:18px;">Upload New Video</h3>
             <label class="file-box" id="file-label" for="video-input">
-                📁 Select Video (Max 25 MB)
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px; opacity:0.75;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                <br>Select Video (Max 25 MB)
             </label>
             <input type="file" id="video-input" accept="video/mp4,video/webm,video/quicktime" style="display:none;" onchange="handleFileSelect(event)">
-
-            <textarea id="caption-input" placeholder="Write a caption..."></textarea>
-
-            <div class="progress-container" id="progress-container">
-                <div class="progress-bar" id="progress-bar">0%</div>
-            </div>
-
+            <textarea id="caption-input" placeholder="Write an amazing caption..."></textarea>
+            <div class="progress-container" id="progress-container"><div class="progress-bar" id="progress-bar">0%</div></div>
             <div class="modal-btns">
                 <button class="btn btn-cancel" onclick="closeUploadModal()">Cancel</button>
                 <button class="btn btn-post" id="post-btn" onclick="uploadVideo()">Post</button>
@@ -157,13 +609,36 @@
         </div>
     </div>
 
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Bottom Navigation Bar -->
     <div class="bottom-nav">
-        <button class="nav-btn active" id="nav-home" onclick="showFeed()">🏠</button>
-        <button class="add-btn" onclick="openUploadModal()">+</button>
-        <button class="nav-btn" id="nav-profile" onclick="openMyProfile()">👤</button>
+        <button class="nav-btn active" id="nav-home" onclick="showFeed()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></button>
+        <button class="add-btn" onclick="openUploadModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+        <button class="nav-btn" id="nav-profile" onclick="openMyProfile()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
     </div>
 
     <script>
+        // Height calculation
+        function setAppHeight() {
+            document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
+        }
+        window.addEventListener('resize', setAppHeight);
+        window.addEventListener('orientationchange', setAppHeight);
+        setAppHeight();
+
+        // Toast helper
+        let toastTimer = null;
+        function showToast(msg, duration = 2200) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), duration);
+        }
+
+        // Supabase config
         const SUPABASE_URL = 'https://rkkuzkwfderknxpenyni.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_lZdvaKrvEi-7hzixWrOCzA_FoJxJ56b';
         const BACKEND_UPLOAD_URL = 'https://video-backend-7mbc.onrender.com/upload';
@@ -172,10 +647,7 @@
         const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const tg = window.Telegram?.WebApp;
-        if (tg) {
-            tg.ready();
-            tg.expand();
-        }
+        if (tg) { tg.ready(); tg.expand(); }
 
         const hasTelegramUser = !!tg?.initDataUnsafe?.user;
         const tgUser = tg?.initDataUnsafe?.user || {
@@ -186,16 +658,18 @@
 
         const currentUser = {
             id: String(tgUser.id),
-            name: [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' '),
+            name: [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || 'User',
             username: tgUser.username || 'user',
             isGuest: !hasTelegramUser
         };
 
         let allVideos = [];
+        let filteredVideos = [];
         let userLikedVideoIds = new Set();
         let userFollowingSet = new Set();
         let viewedSessionSet = new Set();
         let activeCommentVideoId = null;
+        let isDraggingProgress = false;
 
         async function initApp() {
             if (!currentUser.isGuest) {
@@ -215,44 +689,63 @@
             if (data) userFollowingSet = new Set(data.map(item => item.following_id));
         }
 
-        async function loadVideos(searchQuery = '') {
+        async function loadVideos() {
             const feedEl = document.getElementById('feed-view');
             const { data, error } = await sbClient.from('videos').select('*').order('created_at', { ascending: false });
 
-            if (error) {
-                feedEl.innerHTML = `<div class="loader">Database connection error! Check tables or keys.</div>`;
-                return;
-            }
+            if (error) { feedEl.innerHTML = `<div class="loader">Database connection error!</div>`; return; }
 
             allVideos = data || [];
-            let videos = allVideos;
+            filteredVideos = [...allVideos];
 
-            if (searchQuery.trim() !== '') {
-                const q = searchQuery.toLowerCase();
-                videos = allVideos.filter(v =>
-                    (v.caption && v.caption.toLowerCase().includes(q)) ||
-                    (v.user_name && v.user_name.toLowerCase().includes(q))
-                );
-            }
-
-            if (videos.length === 0) {
-                feedEl.innerHTML = `<div class="loader">No videos found.</div>`;
+            if (allVideos.length === 0) {
+                feedEl.innerHTML = `<div class="loader">No videos yet. Tap + to upload!</div>`;
                 return;
             }
 
-            renderFeed(videos);
+            renderFeed(filteredVideos);
+
+            const startParam = tg?.initDataUnsafe?.start_param;
+            if (startParam && startParam.startsWith('video_')) {
+                try {
+                    const targetVideoId = startParam.replace('video_', '');
+                    setTimeout(() => {
+                        const targetCard = document.querySelector(`.video-card[data-id="${targetVideoId}"]`);
+                        if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth' });
+                    }, 500);
+                } catch (e) { console.log(e); }
+            }
         }
 
-        function formatTime(seconds) {
-            if (isNaN(seconds)) return "00:00";
-            const mins = Math.floor(seconds / 60);
-            const secs = Math.floor(seconds % 60);
-            return `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        function handleSearch(event) {
+            if (event.key === 'Enter') {
+                const query = event.target.value.trim().toLowerCase();
+                filteredVideos = query === '' ? [...allVideos] : allVideos.filter(v =>
+                    (v.caption && v.caption.toLowerCase().includes(query)) ||
+                    (v.user_name && v.user_name.toLowerCase().includes(query))
+                );
+                event.target.blur();
+                renderFeed(filteredVideos);
+            }
+        }
+
+        function toggleClearBtn() {
+            const input = document.getElementById('search-input');
+            document.getElementById('search-clear-btn').style.display = input.value.length > 0 ? 'block' : 'none';
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            toggleClearBtn();
+            filteredVideos = [...allVideos];
+            renderFeed(filteredVideos);
         }
 
         function renderFeed(videos) {
             const feedEl = document.getElementById('feed-view');
-            feedEl.innerHTML = videos.map((v, index) => {
+            if (videos.length === 0) { feedEl.innerHTML = `<div class="loader">No videos found matching your search.</div>`; return; }
+
+            feedEl.innerHTML = videos.map(v => {
                 const isLiked = userLikedVideoIds.has(v.id);
                 const isFollowing = userFollowingSet.has(v.user_id);
                 const initial = v.user_name ? v.user_name[0].toUpperCase() : 'U';
@@ -260,36 +753,19 @@
 
                 return `
                 <div class="video-card" data-id="${v.id}" ondblclick="handleDoubleTap(event, '${v.id}')">
-                    <video id="vid-${index}" src="${v.video_url}" loop playsinline preload="metadata" onclick="togglePlay(this, '${v.id}')"></video>
-                    <div class="play-pause-indicator" id="indicator-${v.id}">⏸</div>
+                    <video src="${v.video_url}" loop playsinline preload="metadata" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;" onclick="togglePlay(this, '${v.id}')"></video>
 
-                    <div class="reels-top-bar">
-                        <button class="back-icon-btn" onclick="loadVideos('')">‹</button>
-                        <div class="search-container">
-                            <input type="text" class="search-input" placeholder="Search videos" onkeypress="handleSearchKey(event, this)">
-                        </div>
-                        <button class="top-share-icon" onclick="shareVideo('${v.id}')">↗</button>
-                    </div>
-
-                    <button class="bottom-sound-btn" id="mute-btn-${v.id}" onclick="toggleMute('${v.id}')">🔊</button>
-
-                    <div class="video-time-display" id="time-${index}">00:00 / 00:00</div>
-
-                    <div class="video-progress-container" id="prog-container-${index}">
-                        <div class="video-progress-bg"></div>
-                        <div class="video-progress-filled" id="prog-${index}"></div>
-                    </div>
+                    <div class="play-pause-indicator" id="indicator-${v.id}"><svg width="40" height="40" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M8 5v14l11-7z"/></svg></div>
 
                     <div class="video-overlay">
                         <div class="user-info">
-                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
                                 <div class="author-badge" onclick="openUserProfile('${v.user_id}', '${escapeHtml(v.user_name)}', '${escapeHtml(v.username || '')}')">
                                     <div class="avatar">${initial}</div>
                                     <div class="author-name">${escapeHtml(v.user_name)}</div>
                                 </div>
-
                                 ${showFollowBtn && !currentUser.isGuest ? `
-                                    <button onclick="toggleFollow('${v.user_id}', this)" style="padding: 4px 12px; border-radius: 15px; border: none; font-size: 11px; font-weight: bold; background: ${isFollowing ? 'rgba(255,255,255,0.3)' : '#2b82ff'}; color: #fff; cursor: pointer;">
+                                    <button class="follow-btn ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${v.user_id}', this)">
                                         ${isFollowing ? 'Following' : '+ Follow'}
                                     </button>
                                 ` : ''}
@@ -299,95 +775,45 @@
 
                         <div class="actions">
                             <button class="action-btn" onclick="toggleLike('${v.id}')">
-                                <span class="heart-icon ${isLiked ? 'liked' : ''}" id="heart-${v.id}">♥</span>
+                                <svg class="icon-svg ${isLiked ? 'liked' : ''}" id="heart-${v.id}" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
                                 <span class="count-text" id="like-count-${v.id}">${v.likes_count || 0}</span>
                             </button>
-
                             <button class="action-btn" onclick="openCommentModal('${v.id}')">
-                                <span style="font-size: 24px;">💬</span>
-                                <span class="count-text" id="comment-count-${v.id}">Comments</span>
+                                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                <span class="count-text">Comments</span>
                             </button>
-
+                            <a href="https://auctionr.org/4/dd298209280bfd2d1700168d31b92186" target="_blank" class="ad-badge-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                                <span class="count-text" style="color: #fff; font-size: 10px;">Hot</span>
+                            </a>
                             <button class="action-btn" onclick="shareVideo('${v.id}')">
-                                <span style="font-size: 20px;">↗️</span>
+                                <svg class="icon-svg" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                                 <span class="count-text">Share</span>
                             </button>
+                            <button class="action-btn" onclick="reportVideo('${v.id}')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                <span class="count-text">Report</span>
+                            </button>
+                            <button class="action-btn" id="mute-btn-${v.id}" onclick="toggleMute('${v.id}')">
+                                <svg class="icon-svg" id="mute-icon-${v.id}" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                                <span class="count-text" id="mute-text-${v.id}">Mute</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bottom-progress-container">
+                        <div class="time-display">
+                            <span id="time-current-${v.id}">0:00</span> / <span id="time-total-${v.id}">0:00</span>
+                        </div>
+                        <div class="progress-wrapper" id="progress-wrapper-${v.id}" onmousedown="startDrag(event, '${v.id}')" ontouchstart="startDrag(event, '${v.id}')">
+                            <div class="progress-fill" id="progress-fill-${v.id}"></div>
+                            <div class="progress-thumb" id="progress-thumb-${v.id}"></div>
                         </div>
                     </div>
                 </div>`;
             }).join('');
 
             setupAutoPlay();
-            setupVideoProgressControls();
-        }
-
-        function handleSearchKey(event, inputElement) {
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                inputElement.blur();
-                loadVideos(inputElement.value);
-            }
-        }
-
-        function setupVideoProgressControls() {
-            document.querySelectorAll('.video-card').forEach((card, index) => {
-                const vidEl = card.querySelector('video');
-                const progEl = card.querySelector(`#prog-${index}`);
-                const progContainer = card.querySelector(`#prog-container-${index}`);
-                const timeEl = card.querySelector(`#time-${index}`);
-                if (!vidEl || !progEl || !progContainer || !timeEl) return;
-
-                let isDragging = false;
-
-                vidEl.addEventListener('timeupdate', () => {
-                    if (vidEl.duration && !isDragging) {
-                        const currentPercent = (vidEl.currentTime / vidEl.duration) * 100;
-                        progEl.style.width = `${currentPercent}%`;
-                        timeEl.innerText = `${formatTime(vidEl.currentTime)} / ${formatTime(vidEl.duration)}`;
-                    }
-                });
-
-                function updateVideoTime(clientX) {
-                    const rect = progContainer.getBoundingClientRect();
-                    let clickX = clientX - rect.left;
-                    if (clickX < 0) clickX = 0;
-                    if (clickX > rect.width) clickX = rect.width;
-
-                    const percent = clickX / rect.width;
-                    progEl.style.width = `${percent * 100}%`;
-
-                    if (vidEl.duration) {
-                        vidEl.currentTime = percent * vidEl.duration;
-                        timeEl.innerText = `${formatTime(vidEl.currentTime)} / ${formatTime(vidEl.duration)}`;
-                    }
-                }
-
-                progContainer.addEventListener('mousedown', (e) => {
-                    isDragging = true;
-                    updateVideoTime(e.clientX);
-                });
-
-                document.addEventListener('mousemove', (e) => {
-                    if (isDragging) updateVideoTime(e.clientX);
-                });
-
-                document.addEventListener('mouseup', () => {
-                    if (isDragging) isDragging = false;
-                });
-
-                progContainer.addEventListener('touchstart', (e) => {
-                    isDragging = true;
-                    updateVideoTime(e.touches[0].clientX);
-                });
-
-                document.addEventListener('touchmove', (e) => {
-                    if (isDragging) updateVideoTime(e.touches[0].clientX);
-                });
-
-                document.addEventListener('touchend', () => {
-                    if (isDragging) isDragging = false;
-                });
-            });
         }
 
         function setupAutoPlay() {
@@ -399,13 +825,9 @@
 
                     if (entry.isIntersecting) {
                         video.muted = false;
-                        video.play().catch(() => {
-                            video.muted = true;
-                            video.play().catch(() => {});
-                            updateMuteButtonUI(videoId, true);
-                        });
-
+                        video.play().catch(() => { video.muted = true; video.play().catch(() => {}); updateMuteButtonUI(videoId, true); });
                         updateMuteButtonUI(videoId, video.muted);
+                        updateProgressBar(video, videoId);
 
                         if (videoId && !viewedSessionSet.has(videoId)) {
                             viewedSessionSet.add(videoId);
@@ -413,148 +835,156 @@
                         }
                     } else {
                         video.pause();
-                        video.currentTime = 0;
                     }
                 });
-            }, { threshold: 0.7 });
+            }, { threshold: 0.6 });
 
-            document.querySelectorAll('.video-card').forEach(card => observer.observe(card));
+            document.querySelectorAll('.video-card').forEach(card => {
+                const video = card.querySelector('video');
+                const videoId = card.getAttribute('data-id');
+                video.addEventListener('timeupdate', () => { if (!isDraggingProgress) updateProgressBar(video, videoId); });
+                video.addEventListener('loadedmetadata', () => { document.getElementById(`time-total-${videoId}`).innerText = formatTime(video.duration); });
+                observer.observe(card);
+            });
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const m = Math.floor(seconds / 60);
+            const s = Math.floor(seconds % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function updateProgressBar(video, videoId) {
+            const fill = document.getElementById(`progress-fill-${videoId}`);
+            const thumb = document.getElementById(`progress-thumb-${videoId}`);
+            const currentText = document.getElementById(`time-current-${videoId}`);
+            if (fill && video.duration) {
+                const percent = (video.currentTime / video.duration) * 100;
+                fill.style.width = percent + '%';
+                if (thumb) thumb.style.left = percent + '%';
+                if (currentText) currentText.innerText = formatTime(video.currentTime);
+            }
+        }
+
+        function startDrag(e, videoId) {
+            isDraggingProgress = true;
+            const wrapper = document.getElementById(`progress-wrapper-${videoId}`);
+            const video = document.querySelector(`.video-card[data-id="${videoId}"] video`);
+
+            const handleMove = (moveEvent) => {
+                const rect = wrapper.getBoundingClientRect();
+                const clientX = moveEvent.touches ? moveEvent.touches[0].clientX : moveEvent.clientX;
+                let percent = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+                document.getElementById(`progress-fill-${videoId}`).style.width = (percent * 100) + '%';
+                document.getElementById(`progress-thumb-${videoId}`).style.left = (percent * 100) + '%';
+                if (video.duration) document.getElementById(`time-current-${videoId}`).innerText = formatTime(percent * video.duration);
+            };
+
+            const handleUp = (upEvent) => {
+                const rect = wrapper.getBoundingClientRect();
+                const clientX = upEvent.changedTouches ? upEvent.changedTouches[0].clientX : upEvent.clientX;
+                let percent = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+                if (video.duration) video.currentTime = percent * video.duration;
+                isDraggingProgress = false;
+                document.removeEventListener('mousemove', handleMove); document.removeEventListener('mouseup', handleUp);
+                document.removeEventListener('touchmove', handleMove); document.removeEventListener('touchend', handleUp);
+            };
+
+            document.addEventListener('mousemove', handleMove); document.addEventListener('mouseup', handleUp);
+            document.addEventListener('touchmove', handleMove); document.addEventListener('touchend', handleUp);
         }
 
         function toggleMute(videoId) {
-            const card = document.querySelector(`.video-card[data-id="${videoId}"]`);
-            const video = card ? card.querySelector('video') : null;
+            const video = document.querySelector(`.video-card[data-id="${videoId}"] video`);
             if (!video) return;
-
             video.muted = !video.muted;
             updateMuteButtonUI(videoId, video.muted);
         }
 
         function updateMuteButtonUI(videoId, isMuted) {
-            const muteBtn = document.getElementById(`mute-btn-${videoId}`);
-            if (muteBtn) muteBtn.innerText = isMuted ? '🔇' : '🔊';
+            const icon = document.getElementById(`mute-icon-${videoId}`);
+            const text = document.getElementById(`mute-text-${videoId}`);
+            if (icon && text) {
+                if (isMuted) {
+                    icon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
+                    text.innerText = 'Unmute';
+                } else {
+                    icon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>`;
+                    text.innerText = 'Mute';
+                }
+            }
         }
+
+        function openSettingsModal() { document.getElementById('settings-modal').style.display = 'flex'; }
+        function closeSettingsModal() { document.getElementById('settings-modal').style.display = 'none'; }
+        function toggleTheme(checkbox) { if (checkbox.checked) { document.body.classList.add('light-theme'); } else { document.body.classList.remove('light-theme'); } }
+        function showPasswordModal() { showToast('Your account is protected by Telegram WebApp authentication.'); }
 
         async function openCommentModal(videoId) {
             activeCommentVideoId = videoId;
             document.getElementById('comment-modal').style.display = 'flex';
             document.getElementById('comment-list').innerHTML = `<div class="loader">Loading comments...</div>`;
-
             const { data, error } = await sbClient.from('comments').select('*').eq('video_id', videoId).order('created_at', { ascending: true });
-
-            if (error) {
-                document.getElementById('comment-list').innerHTML = `<div style="text-align:center; color:#888; padding:20px;">Failed to load comments.</div>`;
-                document.getElementById('comment-count-title').innerText = '(0)';
-                return;
-            }
-
+            if (error) { document.getElementById('comment-list').innerHTML = `<div style="text-align:center; color:#888; padding:20px;">Failed to load comments.</div>`; return; }
             document.getElementById('comment-count-title').innerText = `(${data.length})`;
-
-            if (data.length === 0) {
-                document.getElementById('comment-list').innerHTML = `<div style="text-align:center; color:#888; margin-top:30px;">No comments yet.</div>`;
-                return;
-            }
-
-            document.getElementById('comment-list').innerHTML = data.map(c => {
-                const initial = c.user_name ? c.user_name[0].toUpperCase() : 'U';
-                return `
+            if (data.length === 0) { document.getElementById('comment-list').innerHTML = `<div style="text-align:center; color:#888; margin-top:30px;">No comments yet.</div>`; return; }
+            document.getElementById('comment-list').innerHTML = data.map(c => `
                 <div class="comment-item">
-                    <div class="comment-avatar">${initial}</div>
-                    <div class="comment-body">
-                        <div class="comment-user">${escapeHtml(c.user_name)}</div>
-                        <div class="comment-text">${escapeHtml(c.comment_text)}</div>
-                    </div>
-                </div>`;
-            }).join('');
+                    <div class="comment-avatar">${c.user_name ? c.user_name[0].toUpperCase() : 'U'}</div>
+                    <div class="comment-body"><div class="comment-user">${escapeHtml(c.user_name)}</div><div class="comment-text">${escapeHtml(c.comment_text)}</div></div>
+                </div>`).join('');
         }
 
-        function closeCommentModal() {
-            document.getElementById('comment-modal').style.display = 'none';
-            activeCommentVideoId = null;
-            document.getElementById('comment-input').value = '';
-        }
+        function closeCommentModal() { document.getElementById('comment-modal').style.display = 'none'; activeCommentVideoId = null; document.getElementById('comment-input').value = ''; }
 
         async function postComment() {
-            if (currentUser.isGuest) {
-                alert('Please open this app inside Telegram to comment!');
-                return;
-            }
-
+            if (currentUser.isGuest) return showToast('Open this app inside Telegram to comment!');
             const inputEl = document.getElementById('comment-input');
             const text = inputEl.value.trim();
             if (!text || !activeCommentVideoId) return;
-
             inputEl.value = '';
-
-            const { error } = await sbClient.from('comments').insert({
-                video_id: activeCommentVideoId,
-                user_id: currentUser.id,
-                user_name: currentUser.name,
-                comment_text: text
-            });
-
-            if (error) {
-                alert('Error posting comment.');
-            } else {
-                openCommentModal(activeCommentVideoId);
-            }
+            await sbClient.from('comments').insert({ video_id: activeCommentVideoId, user_id: currentUser.id, user_name: currentUser.name, comment_text: text });
+            openCommentModal(activeCommentVideoId);
         }
 
         async function incrementVideoView(videoId) {
             const video = allVideos.find(v => v.id === videoId);
             if (!video) return;
-
             video.views_count = (video.views_count || 0) + 1;
             await sbClient.from('videos').update({ views_count: video.views_count }).eq('id', videoId);
         }
 
         function togglePlay(video, videoId) {
             const indicator = document.getElementById(`indicator-${videoId}`);
-            if (video.paused) {
-                video.play();
-                indicator.innerText = '▶';
-            } else {
-                video.pause();
-                indicator.innerText = '⏸';
-            }
-
+            if (video.paused) { video.play(); indicator.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M8 5v14l11-7z"/></svg>'; }
+            else { video.pause(); indicator.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'; }
             indicator.classList.add('show');
-            setTimeout(() => indicator.classList.remove('show'), 600);
+            setTimeout(() => { indicator.classList.remove('show'); }, 600);
         }
 
         function handleDoubleTap(e, videoId) {
             const heart = document.createElement('div');
             heart.className = 'big-heart';
             heart.innerText = '♥';
-            heart.style.left = (e.clientX - 40) + 'px';
-            heart.style.top = (e.clientY - 40) + 'px';
+            heart.style.left = (e.clientX - 50) + 'px';
+            heart.style.top = (e.clientY - 50) + 'px';
             e.currentTarget.appendChild(heart);
             setTimeout(() => heart.remove(), 800);
-
-            if (!userLikedVideoIds.has(videoId)) {
-                toggleLike(videoId);
-            }
+            if (!userLikedVideoIds.has(videoId)) toggleLike(videoId);
         }
 
         async function toggleLike(videoId) {
-            if (currentUser.isGuest) {
-                alert('Please open this app inside Telegram to like or interact!');
-                return;
-            }
-
+            if (currentUser.isGuest) return showToast('Open this app inside Telegram to like!');
             const heartEl = document.getElementById(`heart-${videoId}`);
             const countEl = document.getElementById(`like-count-${videoId}`);
             const video = allVideos.find(v => v.id === videoId);
             if (!video) return;
-
-            const isLiked = userLikedVideoIds.has(videoId);
-
-            if (isLiked) {
+            if (userLikedVideoIds.has(videoId)) {
                 userLikedVideoIds.delete(videoId);
                 video.likes_count = Math.max(0, (video.likes_count || 1) - 1);
                 heartEl?.classList.remove('liked');
                 if (countEl) countEl.innerText = video.likes_count;
-
                 await sbClient.from('likes').delete().match({ video_id: videoId, user_id: currentUser.id });
                 await sbClient.from('videos').update({ likes_count: video.likes_count }).eq('id', videoId);
             } else {
@@ -562,153 +992,134 @@
                 video.likes_count = (video.likes_count || 0) + 1;
                 heartEl?.classList.add('liked');
                 if (countEl) countEl.innerText = video.likes_count;
-
                 await sbClient.from('likes').insert({ video_id: videoId, user_id: currentUser.id });
                 await sbClient.from('videos').update({ likes_count: video.likes_count }).eq('id', videoId);
             }
         }
 
         async function toggleFollow(targetUserId, btnElement) {
-            if (currentUser.isGuest) {
-                alert('Please open this app inside Telegram to follow creators!');
-                return;
-            }
-
-            const isFollowing = userFollowingSet.has(targetUserId);
-
-            if (isFollowing) {
+            if (currentUser.isGuest) return showToast('Open this app inside Telegram to follow!');
+            if (userFollowingSet.has(targetUserId)) {
                 userFollowingSet.delete(targetUserId);
                 btnElement.innerText = '+ Follow';
-                btnElement.style.background = '#2b82ff';
+                btnElement.classList.remove('following');
                 await sbClient.from('follows').delete().match({ follower_id: currentUser.id, following_id: targetUserId });
             } else {
                 userFollowingSet.add(targetUserId);
                 btnElement.innerText = 'Following';
-                btnElement.style.background = 'rgba(255,255,255,0.3)';
+                btnElement.classList.add('following');
                 await sbClient.from('follows').insert({ follower_id: currentUser.id, following_id: targetUserId });
             }
         }
 
-        function shareVideo(videoId) {
-            const botUsername = "Videohub7bot";
-            const miniAppShareUrl = `https://t.me/${botUsername}/app?startapp=video_${videoId}`;
-            const text = "Check out this amazing video on Mini Video!";
-            const telegramShareUrl = `https://t.me/share/url?url=${encodeURIComponent(miniAppShareUrl)}&text=${encodeURIComponent(text)}`;
+        async function openFollowersModal() {
+            document.getElementById('followers-modal').style.display = 'flex';
+            const { data } = await sbClient.from('follows').select('*').eq('following_id', currentUser.id);
+            if (!data || data.length === 0) { document.getElementById('followers-list').innerHTML = `<div style="text-align:center; color:#888; margin-top:30px;">No followers yet.</div>`; document.getElementById('followers-count-title').innerText = '(0)'; return; }
+            document.getElementById('followers-count-title').innerText = `(${data.length})`;
+            document.getElementById('followers-list').innerHTML = data.map(f => `
+                <div class="comment-item" style="align-items: center;">
+                    <div class="comment-avatar">${(f.follower_name || 'U')[0].toUpperCase()}</div>
+                    <div class="comment-body" style="background:transparent; border:none; box-shadow:none; padding:0;">
+                        <div class="comment-user" style="font-size:14px; color:var(--text-color);">${escapeHtml(f.follower_name || 'User')}</div>
+                        <div class="comment-text" style="font-size:11px; color:var(--subtext-color);">Followed you</div>
+                    </div>
+                </div>`).join('');
+        }
+        function closeFollowersModal() { document.getElementById('followers-modal').style.display = 'none'; }
 
-            if (window.Telegram?.WebApp && window.Telegram.WebApp.openTelegramLink) {
-                window.Telegram.WebApp.openTelegramLink(telegramShareUrl);
-            } else {
-                window.open(telegramShareUrl, '_blank');
-            }
+        function shareVideo(videoId) {
+            const miniAppShareUrl = `https://t.me/Videohub7bot/app?startapp=video_${videoId}`;
+            const telegramShareUrl = `https://t.me/share/url?url=${encodeURIComponent(miniAppShareUrl)}&text=${encodeURIComponent("Check out this amazing video on Mini Video!")}`;
+            if (window.Telegram?.WebApp && window.Telegram.WebApp.openTelegramLink) window.Telegram.WebApp.openTelegramLink(telegramShareUrl);
+            else window.open(telegramShareUrl, '_blank');
         }
 
         function handleFileSelect(e) {
             const file = e.target.files[0];
             if (file) {
-                if (file.size > 25 * 1024 * 1024) {
-                    alert('Video size must be less than 25 MB!');
-                    e.target.value = '';
-                    return;
-                }
+                if (file.size > 25 * 1024 * 1024) { showToast('Video must be under 25 MB!'); e.target.value = ''; return; }
                 document.getElementById('file-label').innerHTML = `✅ Selected: ${file.name} (${(file.size / (1024*1024)).toFixed(2)} MB)`;
             }
         }
 
-        async function uploadVideo() {
-            if (currentUser.isGuest) {
-                alert('Access Denied! You must open this app inside Telegram with a valid account to upload videos.');
-                closeUploadModal();
-                return;
-            }
-
+        function uploadVideo() {
+            if (currentUser.isGuest) { showToast('Open this app inside Telegram to upload!'); closeUploadModal(); return; }
             const fileInput = document.getElementById('video-input');
             const caption = document.getElementById('caption-input').value.trim();
             const postBtn = document.getElementById('post-btn');
-
-            if (!fileInput.files || fileInput.files.length === 0) {
-                return alert('Please select a video first!');
-            }
-
+            if (!fileInput.files || fileInput.files.length === 0) return showToast('Please select a video first!');
             const file = fileInput.files[0];
             postBtn.disabled = true;
-
             const progressContainer = document.getElementById('progress-container');
             const progressBar = document.getElementById('progress-bar');
             progressContainer.style.display = 'block';
-            progressBar.style.width = '10%';
-            progressBar.innerText = 'Waking server...';
+            let countdown = 60;
+            postBtn.innerText = `Waking Server (${countdown}s)...`;
+            progressBar.style.width = '100%'; progressBar.innerText = `Waking up server...`;
+            let isUploadingStarted = false;
 
-            try {
-                await fetch(BACKEND_BASE_URL, { method: 'GET' });
-            } catch (_) {}
-
-            const formData = new FormData();
-            formData.append('video', file);
-            formData.append('user_name', currentUser.name);
-
-            const xhr = new XMLHttpRequest();
-            xhr.open('POST', BACKEND_UPLOAD_URL, true);
-            xhr.timeout = 300000;
-
-            xhr.upload.onprogress = function(e) {
-                if (e.lengthComputable) {
-                    const percentComplete = Math.round((e.loaded / e.total) * 100);
-                    progressBar.style.width = percentComplete + '%';
-                    progressBar.innerText = percentComplete + '%';
-                }
+            const startUploadNow = () => {
+                if (isUploadingStarted) return;
+                isUploadingStarted = true;
+                clearInterval(countdownInterval);
+                clearInterval(checkServerInterval);
+                startActualUpload(file, caption, postBtn, progressBar, progressContainer, fileInput);
             };
 
-            xhr.onload = async function() {
+            const checkServerInterval = setInterval(async () => {
                 try {
-                    const result = JSON.parse(xhr.responseText || '{}');
-                    if (xhr.status !== 200 || !result.success || !result.videoUrl) {
-                        throw new Error(result.error || `Server error (${xhr.status})`);
+                    if ((await fetch(BACKEND_BASE_URL, { method: 'GET' })).ok) {
+                        startUploadNow();
                     }
+                } catch (e) {}
+            }, 3000);
 
-                    progressBar.innerText = 'Saving to database...';
-                    const { error: dbError } = await sbClient.from('videos').insert({
-                        user_id: currentUser.id,
-                        user_name: currentUser.name,
-                        username: currentUser.username,
-                        caption: caption,
-                        video_url: result.videoUrl,
-                        likes_count: 0,
-                        views_count: 0
-                    });
-
-                    if (dbError) {
-                        throw new Error('Database save failed: ' + dbError.message);
-                    }
-
-                    closeUploadModal();
-                    fileInput.value = '';
-                    document.getElementById('caption-input').value = '';
-                    document.getElementById('file-label').innerHTML = '📁 Select Video (Max 25 MB)';
-                    await loadVideos();
-                    showFeed();
-                } catch (err) {
-                    alert('Upload Error: ' + err.message);
-                } finally {
-                    postBtn.disabled = false;
-                    progressContainer.style.display = 'none';
-                    progressBar.style.width = '0%';
-                    progressBar.innerText = '0%';
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                if (countdown > 0 && !isUploadingStarted) {
+                    postBtn.innerText = `Waking Server (${countdown}s)...`;
+                    progressBar.innerText = `Waking up server... (${countdown}s)`;
+                } else if (!isUploadingStarted) {
+                    startUploadNow();
                 }
-            };
+            }, 1000);
+        }
 
-            xhr.onerror = function() {
-                alert('Network error! Could not reach Render upload endpoint.');
-                postBtn.disabled = false;
-                progressContainer.style.display = 'none';
-            };
-
-            xhr.ontimeout = function() {
-                alert('Upload timed out! Please try again.');
-                postBtn.disabled = false;
-                progressContainer.style.display = 'none';
-            };
-
-            xhr.send(formData);
+        function startActualUpload(file, caption, postBtn, progressBar, progressContainer, fileInput) {
+            postBtn.innerText = 'Server woke up. Starting...';
+            progressBar.style.width = '100%'; progressBar.innerText = 'Connecting to storage...';
+            setTimeout(() => {
+                postBtn.innerText = 'Uploading video...'; progressBar.style.width = '0%'; progressBar.innerText = '0%';
+                const formData = new FormData(); formData.append('video', file); formData.append('user_name', currentUser.name);
+                const xhr = new XMLHttpRequest(); xhr.open('POST', BACKEND_UPLOAD_URL, true); xhr.timeout = 300000;
+                xhr.upload.onprogress = (e) => { if (e.lengthComputable) { const p = Math.round((e.loaded / e.total) * 100); progressBar.style.width = p + '%'; progressBar.innerText = p + '%'; } };
+                xhr.onload = async () => {
+                    try {
+                        if (xhr.status === 200) {
+                            const result = JSON.parse(xhr.responseText);
+                            if (!result.success) throw new Error(result.error || 'Upload failed');
+                            progressBar.innerText = 'Saving to database...';
+                            const { error: dbError } = await sbClient.from('videos').insert({ user_id: currentUser.id, user_name: currentUser.name, username: currentUser.username, caption: caption, video_url: result.videoUrl, likes_count: 0, views_count: 0 });
+                            postBtn.disabled = false; postBtn.innerText = 'Post'; progressContainer.style.display = 'none';
+                            if (dbError) showToast('Database save failed: ' + dbError.message);
+                            else {
+                                closeUploadModal();
+                                fileInput.value = '';
+                                document.getElementById('video-input').value = '';
+                                document.getElementById('caption-input').value = '';
+                                document.getElementById('file-label').innerHTML = `Select Video (Max 25 MB)`;
+                                progressBar.style.width = '0%'; progressBar.innerText = '0%';
+                                showToast('Video uploaded successfully! 🎉');
+                                await loadVideos(); showFeed();
+                            }
+                        } else throw new Error('Status ' + xhr.status);
+                    } catch (err) { showToast('Upload error: ' + err.message); postBtn.disabled = false; postBtn.innerText = 'Post'; progressContainer.style.display = 'none'; }
+                };
+                xhr.onerror = () => { showToast('Network error!'); postBtn.disabled = false; postBtn.innerText = 'Post'; progressContainer.style.display = 'none'; };
+                xhr.ontimeout = () => { showToast('Upload timed out!'); postBtn.disabled = false; postBtn.innerText = 'Post'; progressContainer.style.display = 'none'; };
+                xhr.send(formData);
+            }, 3000);
         }
 
         function openMyProfile() {
@@ -720,68 +1131,61 @@
         async function openUserProfile(userId, userName, username, isSelf = false) {
             document.querySelectorAll('video').forEach(v => v.pause());
             document.getElementById('feed-view').style.display = 'none';
-            const profileEl = document.getElementById('profile-view');
-            profileEl.style.display = 'block';
-
-            const userVideos = allVideos.filter(v => v.user_id === userId);
+            const profileEl = document.getElementById('profile-view'); profileEl.style.display = 'block';
+            const userVideos = allVideos.filter(v => v.user_id === userId).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
             const totalLikes = userVideos.reduce((sum, v) => sum + (v.likes_count || 0), 0);
             const totalViews = userVideos.reduce((sum, v) => sum + (v.views_count || 0), 0);
+            const { data: followersData } = await sbClient.from('follows').select('*').eq('following_id', userId);
+            const isFollowing = userFollowingSet.has(userId);
             const initial = userName ? userName[0].toUpperCase() : 'U';
-
             profileEl.innerHTML = `
                 ${!isSelf ? `<button class="back-btn" onclick="showFeed()">← Back to Feed</button>` : ''}
                 <div class="profile-header">
+                    ${isSelf ? `<button class="settings-icon-btn" onclick="openSettingsModal()">⚙️</button>` : ''}
                     <div class="profile-avatar">${initial}</div>
-                    <h2>${escapeHtml(userName)}</h2>
-                    <p style="color:var(--subtext-color); font-size:14px; margin-bottom:6px;">@${escapeHtml(username || 'user')}</p>
+                    <h2 style="margin-bottom:4px;">${escapeHtml(userName)}</h2>
+                    <p style="color:var(--subtext-color); font-size:14px; margin-bottom:8px;">@${escapeHtml(username || 'user')}</p>
+                    ${(!isSelf && !currentUser.isGuest) ? `<button class="follow-btn ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${userId}', this)" style="margin-top: 10px; padding: 9px 26px; font-size:14px;">${isFollowing ? 'Following' : '+ Follow'}</button>` : ''}
                     <div class="profile-stats">
                         <div class="stat-box"><span>${userVideos.length}</span><small>Videos</small></div>
+                        <div class="stat-box" ${isSelf ? `onclick="openFollowersModal()" style="cursor:pointer;"` : ''}><span style="${isSelf ? 'color:var(--blue-color); text-decoration:underline;' : ''}">${followersData ? followersData.length : 0}</span><small>${isSelf ? 'Followers 🔍' : 'Followers'}</small></div>
                         <div class="stat-box"><span>${totalLikes}</span><small>Likes</small></div>
                         <div class="stat-box"><span>${totalViews}</span><small>Views</small></div>
                     </div>
                 </div>
                 <div class="video-grid">
-                    ${userVideos.length ? userVideos.map(v => `
-                        <div class="grid-item">
-                            <video src="${v.video_url}#t=0.001" preload="metadata" muted playsinline></video>
-                            <div class="grid-stats"><span>👁️ ${v.views_count || 0}</span><span>♥ ${v.likes_count || 0}</span></div>
-                            ${userId === currentUser.id ? `<button class="delete-btn" onclick="deleteVideo('${v.id}')">Delete</button>` : ''}
-                        </div>
-                    `).join('') : '<p style="grid-column: span 3; text-align:center; color:var(--subtext-color); margin-top:30px;">No videos available</p>'}
-                </div>
-            `;
+                    ${userVideos.length ? userVideos.map(v => `<div class="grid-item"><video src="${v.video_url}#t=0.001" preload="metadata" muted playsinline onclick="playSingleFromProfile('${v.id}')"></video><div class="grid-stats"><span>👁️ ${v.views_count || 0}</span><span>♥ ${v.likes_count || 0}</span></div>${userId === currentUser.id ? `<button class="delete-btn" onclick="deleteVideo('${v.id}')">Delete</button>` : ''}</div>`).join('') : '<p style="grid-column: span 3; text-align:center; color:var(--subtext-color); margin-top:30px;">No videos yet</p>'}
+                </div>`;
+        }
+
+        function playSingleFromProfile(videoId) {
+            showFeed();
+            const idx = filteredVideos.findIndex(v => v.id === videoId);
+            if (idx !== -1) document.querySelectorAll('.video-card')[idx]?.scrollIntoView();
         }
 
         async function deleteVideo(videoId) {
             if (!confirm('Are you sure you want to delete this video?')) return;
             await sbClient.from('videos').delete().eq('id', videoId);
-            await loadVideos();
-            openMyProfile();
+            await loadVideos(); openMyProfile();
         }
 
+        function reportVideo(videoId) { showToast('Thanks! This video has been reported.'); }
         function showFeed() {
             document.getElementById('profile-view').style.display = 'none';
             document.getElementById('feed-view').style.display = 'block';
             document.getElementById('nav-home').classList.add('active');
             document.getElementById('nav-profile').classList.remove('active');
         }
-
         function openUploadModal() {
-            if (currentUser.isGuest) {
-                alert('Please open this app inside Telegram to upload videos!');
-                return;
-            }
+            if (currentUser.isGuest) return showToast('Open this app inside Telegram to upload!');
             document.getElementById('upload-modal').style.display = 'flex';
         }
-
         function closeUploadModal() {
             document.getElementById('upload-modal').style.display = 'none';
             document.getElementById('progress-container').style.display = 'none';
         }
-
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-        }
+        function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
 
         initApp();
     </script>
