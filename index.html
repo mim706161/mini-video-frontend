@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Mini Video — Liquid Glass v9</title>
+<title>Mini Video — Liquid Glass v10</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src='//libtl.com/sdk.js' data-zone='12214110' data-sdk='show_12214110'></script>
@@ -114,9 +114,10 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .ref-btn.secondary{background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-color);}
 .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:16px;}
 .grid-item{aspect-ratio:9/16;background:#222;position:relative;overflow:hidden;border-radius:10px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--glass-border);}
-.grid-item video,.grid-item img{width:100%;height:100%;object-fit:cover;}
+.grid-item video,.grid-item img{width:100%;height:100%;object-fit:cover;pointer-events:none;}
+.grid-item .paid-corner{position:absolute;top:6px;left:6px;z-index:3;background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.5);}
 .grid-stats{position:absolute;bottom:5px;left:5px;font-size:10px;color:#fff;padding:3px 7px;border-radius:8px;display:flex;gap:6px;background:rgba(0,0,0,.55);border:1px solid var(--glass-border);}
-.delete-btn{position:absolute;top:5px;right:5px;background:linear-gradient(135deg,#ff2b55,#d4143a);color:#fff;border:none;border-radius:8px;padding:4px 9px;font-size:11px;cursor:pointer;font-weight:700;}
+.delete-btn{position:absolute;top:5px;right:5px;background:linear-gradient(135deg,#ff2b55,#d4143a);color:#fff;border:none;border-radius:8px;padding:4px 9px;font-size:11px;cursor:pointer;font-weight:700;z-index:4;}
 
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;align-items:flex-end;backdrop-filter:blur(8px);}
 .modal-backdrop.open{display:flex;}
@@ -252,12 +253,10 @@ textarea::placeholder{color:var(--subtext-color);}
   </div>
 </div>
 
-<!-- Monetization / Tools Modal -->
 <div class="modal-backdrop" id="monetization-modal">
   <div class="modal-content">
     <div class="settings-title">💎 Monetization & Tools<button class="comment-close" onclick="closeModal('monetization-modal')" aria-label="Close">✕</button></div>
 
-    <!-- Wallet -->
     <div class="referral-card" style="background:linear-gradient(135deg,rgba(255,214,10,.10),rgba(255,159,10,.10));border-color:rgba(255,214,10,.3);margin-top:0;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <h4 style="margin:0;">💎 Wallet & Coins</h4>
@@ -270,7 +269,6 @@ textarea::placeholder{color:var(--subtext-color);}
       </div>
     </div>
 
-    <!-- Referral -->
     <div class="referral-card" style="margin-top:12px;">
       <h4>🔗 Invite Friends & Earn Visitors</h4>
       <div class="ref-count" id="monetization-ref-count">0</div>
@@ -281,7 +279,6 @@ textarea::placeholder{color:var(--subtext-color);}
       </div>
     </div>
 
-    <!-- Creator Monetization -->
     <div class="referral-card" style="background:linear-gradient(135deg,rgba(255,214,10,.12),rgba(255,159,10,.12));border-color:rgba(255,214,10,.35);margin-top:12px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <h4 style="margin:0;">🏆 Creator Monetization</h4>
@@ -315,7 +312,7 @@ textarea::placeholder{color:var(--subtext-color);}
     <div class="settings-item"><span>📢 Official Channel</span><button onclick="closeModal('settings-modal');openChannel()" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff;border:none;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Join</button></div>
     <div class="settings-item"><span>💎 Monetization & Tools</span><button onclick="closeModal('settings-modal');openMonetizationModal()" style="background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;border:none;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Open</button></div>
     <div class="settings-item"><span>🔔 Push Notifications</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
-    <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color);font-size:13px;">v9.0.0</span></div>
+    <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color);font-size:13px;">v10.0.0</span></div>
   </div>
 </div>
 
@@ -402,7 +399,7 @@ const BACKEND_UPLOAD_URL='https://video-backend-7mbc.onrender.com/upload';
 const BOT_USERNAME='Videohub7bot';
 const CHANNEL_USERNAME='your_channel_username'; // ← আপনার চ্যানেলের username দিন
 const REQUIRED_FULL_ADS=3,REQUIRED_VALID_SHARES=10;
-const AD_EVERY_N_VIDEOS=4; // প্রতি ৪টি ভিডিও স্ক্রলে ১টি in-app interstitial
+const AD_EVERY_N_VIDEOS=4;
 
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const tg=window.Telegram?.WebApp;
@@ -625,7 +622,53 @@ async function loadVideos(){
   if(target)setTimeout(()=>document.querySelector(`.video-card[data-id="${target}"]`)?.scrollIntoView({behavior:'smooth'}),400);
 }
 
-/* ============ Feed ============ */
+/* ============ 🏠 HOME অ্যালগরিদম ============ */
+// score = recency boost + views weight
+// - নতুন ভিডিও (২৪ ঘণ্টার ভেতর) বোনাস পায়
+// - বেশি ভিউ পাওয়া পুরনো ভিডিও আবার সামনে আসে
+function homeScore(v){
+  const createdMs = new Date(v.created_at||0).getTime();
+  const ageHours = Math.max(0, (Date.now()-createdMs)/3600000);
+  const views = Number(v.views_count||0);
+  const likes = Number(v.likes_count||0);
+  const comments = Number(v.comments_count||0);
+
+  // Recency: নতুন ভিডিও (২৪ ঘণ্টার ভেতর) ৫০০ বোনাস, তারপর ধীরে কমে
+  const recencyBoost = Math.max(0, 500 - ageHours*4);
+  // Engagement: ভিউ × 8, লাইক × 12, কমেন্ট × 6
+  const engagement = views*8 + likes*12 + comments*6;
+  // Age decay: পুরনো ভিডিওর এনগেজমেন্ট সামান্য কমবে (দিনে ০.৫%)
+  const decay = Math.max(0.4, 1 - (ageHours/24)*0.005);
+  return (recencyBoost + engagement) * decay;
+}
+
+function applyFilters(){
+  if(!S.dataLoaded){renderFeed([]);return;}
+  const q=($('search-input')?.value||'').trim().toLowerCase();
+  let list=[...S.allVideos];
+
+  if(S.activeTab==='home'){
+    // ডাইনামিক: নতুন + বেশি ভিউ দুটোই সামনে
+    list.sort((a,b)=>homeScore(b)-homeScore(a));
+  } else if(S.activeTab==='new'){
+    // শুধু নতুন আগে
+    list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  } else if(S.activeTab==='top'){
+    // সবচেয়ে বেশি views + likes×5
+    list.sort((a,b)=>((b.views_count||0)+(b.likes_count||0)*5)-((a.views_count||0)+(a.likes_count||0)*5));
+  } else if(S.activeTab==='follow'){
+    list=list.filter(v=>S.following.has(String(v.user_id)));
+    list.sort((a,b)=>homeScore(b)-homeScore(a));
+  } else if(S.activeTab==='paid'){
+    list=list.filter(isPaid);
+    list.sort((a,b)=>homeScore(b)-homeScore(a));
+  }
+
+  if(q)list=list.filter(v=>(v.caption||'').toLowerCase().includes(q)||(v.user_name||'').toLowerCase().includes(q));
+  S.filteredVideos=list;
+  renderFeed(list);
+}
+
 function switchFeedTab(tabName){
   S.activeTab=tabName;
   document.querySelectorAll('.feed-tab-btn').forEach(b=>b.classList.remove('active'));
@@ -635,19 +678,8 @@ function switchFeedTab(tabName){
 }
 function debouncedSearch(){clearTimeout(S.searchTimer);S.searchTimer=setTimeout(applyFilters,300);$('search-clear-btn').style.display=$('search-input').value?'block':'none';}
 function clearSearch(){$('search-input').value='';$('search-clear-btn').style.display='none';applyFilters();}
-function applyFilters(){
-  if(!S.dataLoaded){renderFeed([]);return;}
-  const q=($('search-input')?.value||'').trim().toLowerCase();
-  let list=[...S.allVideos];
-  if(S.activeTab==='new'){list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));}
-  else if(S.activeTab==='top'){list.sort((a,b)=>((b.views_count||0)+(b.likes_count||0)*5)-((a.views_count||0)+(a.likes_count||0)*5));}
-  else if(S.activeTab==='follow'){list=list.filter(v=>S.following.has(String(v.user_id)));}
-  else if(S.activeTab==='paid'){list=list.filter(isPaid);}
-  else if(S.activeTab==='home'){list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));}
-  if(q)list=list.filter(v=>(v.caption||'').toLowerCase().includes(q)||(v.user_name||'').toLowerCase().includes(q));
-  S.filteredVideos=list;renderFeed(list);
-}
 
+/* ============ Render ============ */
 function renderFeed(videos){
   const el=$('feed-view');
   if(S.observer){S.observer.disconnect();S.observer=null;}
@@ -734,7 +766,7 @@ function setupAutoPlay(){
       if(!video)return;
       if(e.isIntersecting){
         if(!video.src&&video.dataset.src){video.src=video.dataset.src;video.load();}
-        if(v&&!isUnlocked(v)){video.pause();maybeShowScrollAd();return;}
+        if(v&&!isUnlocked(v)){video.pause();return;} // Paid হলে স্ক্রল-অ্যাডও দেখাবে না
         video.muted=S.preferredMuted;
         video.play().catch(()=>{video.muted=true;S.preferredMuted=true;updateMuteUI(vid,true);video.play().catch(()=>{});});
         updateMuteUI(vid,video.muted);
@@ -773,7 +805,13 @@ function updateMuteUI(vid,muted){
 /* ============ Actions ============ */
 function togglePlay(video,vid){
   const v=S.allVideos.find(x=>String(x.id)===String(vid));
-  if(v&&!isUnlocked(v))return showToast('Unlock this paid video first.');
+  if(v&&!isUnlocked(v)){
+    const card=document.querySelector(`.video-card[data-id="${vid}"]`);
+    const overlay=card?.querySelector('.paid-lock-overlay');
+    if(overlay){overlay.style.display='flex';overlay.scrollIntoView({behavior:'smooth',block:'center'});}
+    showToast('💎 This is a paid video. Tap "Watch Full Ad" or "Share" to unlock.');
+    return;
+  }
   const ind=$(`indicator-${vid}`);
   if(video.paused){video.play();ind.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>';}
   else{video.pause();ind.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';}
@@ -871,9 +909,34 @@ async function openUserProfile(uid,name,username,isSelf=false){
       </div>
     </div>
     <div class="video-grid">
-      ${userVideos.length?userVideos.map(v=>`<div class="grid-item">${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="">`:`<video src="${esc(v.video_url)}#t=0.001" preload="metadata" muted playsinline></video>`}<div class="grid-stats"><span>${isPaid(v)?'💎':'🌐'}</span><span>👁️ ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>${String(uid)===currentUser.id?`<button class="delete-btn" onclick="deleteVideo('${v.id}')">Delete</button>`:''}</div>`).join(''):'<p style="grid-column:span 3;text-align:center;color:var(--subtext-color);margin-top:30px;">No videos yet</p>'}
+      ${userVideos.length?userVideos.map(v=>`<div class="grid-item" onclick="playSingleFromProfile('${v.id}')">
+        ${isPaid(v)?`<div class="paid-corner">🔒 PAID</div>`:''}
+        ${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="">`:`<video src="${esc(v.video_url)}#t=0.001" preload="metadata" muted playsinline></video>`}
+        <div class="grid-stats"><span>${isPaid(v)?'💎 Paid':'🌐 Free'}</span><span>👁️ ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
+        ${String(uid)===currentUser.id?`<button class="delete-btn" onclick="event.stopPropagation();deleteVideo('${v.id}')">Delete</button>`:''}
+      </div>`).join(''):'<p style="grid-column:span 3;text-align:center;color:var(--subtext-color);margin-top:30px;">No videos yet</p>'}
     </div>`;
 }
+
+function playSingleFromProfile(videoId){
+  showFeed();
+  let idx=S.filteredVideos.findIndex(v=>String(v.id)===String(videoId));
+  if(idx===-1){
+    idx=S.allVideos.findIndex(v=>String(v.id)===String(videoId));
+    if(idx!==-1){
+      S.activeTab='home';
+      document.querySelectorAll('.feed-tab-btn').forEach(b=>b.classList.remove('active'));
+      $('tab-home')?.classList.add('active');
+      applyFilters();
+      idx=S.filteredVideos.findIndex(v=>String(v.id)===String(videoId));
+    }
+  }
+  setTimeout(()=>{
+    const cards=document.querySelectorAll('.video-card');
+    if(cards[idx])cards[idx].scrollIntoView({behavior:'smooth',block:'start'});
+  },200);
+}
+
 async function deleteVideo(vid){
   const ok=await confirmDialog('Delete video?','This cannot be undone.');
   if(!ok)return;
