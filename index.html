@@ -998,8 +998,8 @@
             const progressBar = document.getElementById('progress-bar');
             progressContainer.style.display = 'block';
             let countdown = 60;
-            postBtn.innerText = `Waking Server (${countdown}s)...`;
-            progressBar.style.width = '100%'; progressBar.innerText = `Waking up server...`;
+            postBtn.innerText = `Preparing...`;
+            progressBar.style.width = '100%'; progressBar.innerText = `Getting ready...`;
             let isUploadingStarted = false;
 
             const startUploadNow = () => {
@@ -1021,8 +1021,8 @@
             const countdownInterval = setInterval(() => {
                 countdown--;
                 if (countdown > 0 && !isUploadingStarted) {
-                    postBtn.innerText = `Waking Server (${countdown}s)...`;
-                    progressBar.innerText = `Waking up server... (${countdown}s)`;
+                    postBtn.innerText = countdown > 50 ? `Preparing...` : `Preparing (${countdown}s)...`;
+                    progressBar.innerText = countdown > 50 ? `Getting ready...` : `Getting ready... (${countdown}s)`;
                 } else if (!isUploadingStarted) {
                     startUploadNow();
                 }
@@ -1030,7 +1030,7 @@
         }
 
         function startActualUpload(file, caption, postBtn, progressBar, progressContainer, fileInput) {
-            postBtn.innerText = 'Server woke up. Starting...';
+            postBtn.innerText = 'Starting...';
             progressBar.style.width = '100%'; progressBar.innerText = 'Connecting to storage...';
             setTimeout(() => {
                 postBtn.innerText = 'Uploading video...'; progressBar.style.width = '0%'; progressBar.innerText = '0%';
@@ -1056,7 +1056,7 @@
                                 showToast('Video uploaded successfully! 🎉');
                                 await loadVideos(); showFeed();
                             }
-                        } else throw new Error('Status ' + xhr.status);
+                        } else { let m = 'Status ' + xhr.status; try { m = JSON.parse(xhr.responseText).error || m; } catch (e) {} throw new Error(m); }
                     } catch (err) { showToast('Upload error: ' + err.message); postBtn.disabled = false; postBtn.innerText = 'Post'; progressContainer.style.display = 'none'; }
                 };
                 xhr.onerror = () => { showToast('Network error!'); postBtn.disabled = false; postBtn.innerText = 'Post'; progressContainer.style.display = 'none'; };
