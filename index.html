@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Mini Video — Liquid Glass v10</title>
+<title>Mini Video — Liquid Glass v11</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src='//libtl.com/sdk.js' data-zone='12214110' data-sdk='show_12214110'></script>
@@ -221,7 +221,7 @@ textarea::placeholder{color:var(--subtext-color);}
 <div class="channel-ad" id="channel-ad">
   <div class="channel-ad-icon">📢</div>
   <div class="channel-ad-text">
-    <strong>Join our Telegram Channel</strong>
+    <strong>Join @videohub4u</strong>
     <small>Get updates on new videos & features</small>
   </div>
   <button class="channel-ad-btn" onclick="openChannel()">Join</button>
@@ -232,7 +232,7 @@ textarea::placeholder{color:var(--subtext-color);}
   <div class="coming-soon-card" style="max-width:340px;">
     <div class="coming-soon-icon">📢</div>
     <span class="coming-soon-badge" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff;">Official Channel</span>
-    <h3>Join Our Telegram Channel</h3>
+    <h3>Join @videohub4u</h3>
     <p>Stay updated with new videos, features and announcements. Join our official channel now!</p>
     <button class="coming-soon-close" onclick="openChannelLink()">📢 Join Channel</button>
     <button class="coming-soon-close" style="margin-top:8px;background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-color);" onclick="closeModal('channel-modal')">Maybe Later</button>
@@ -312,7 +312,7 @@ textarea::placeholder{color:var(--subtext-color);}
     <div class="settings-item"><span>📢 Official Channel</span><button onclick="closeModal('settings-modal');openChannel()" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff;border:none;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Join</button></div>
     <div class="settings-item"><span>💎 Monetization & Tools</span><button onclick="closeModal('settings-modal');openMonetizationModal()" style="background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;border:none;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Open</button></div>
     <div class="settings-item"><span>🔔 Push Notifications</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
-    <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color);font-size:13px;">v10.0.0</span></div>
+    <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color);font-size:13px;">v11.0.0</span></div>
   </div>
 </div>
 
@@ -397,7 +397,7 @@ const SUPABASE_URL='https://rkkuzkwfderknxpenyni.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_lZdvaKrvEi-7hzixWrOCzA_FoJxJ56b';
 const BACKEND_UPLOAD_URL='https://video-backend-7mbc.onrender.com/upload';
 const BOT_USERNAME='Videohub7bot';
-const CHANNEL_USERNAME='your_channel_username'; // ← আপনার চ্যানেলের username দিন
+const CHANNEL_USERNAME='videohub4u';
 const REQUIRED_FULL_ADS=3,REQUIRED_VALID_SHARES=10;
 const AD_EVERY_N_VIDEOS=4;
 
@@ -622,24 +622,29 @@ async function loadVideos(){
   if(target)setTimeout(()=>document.querySelector(`.video-card[data-id="${target}"]`)?.scrollIntoView({behavior:'smooth'}),400);
 }
 
-/* ============ 🏠 HOME অ্যালগরিদম ============ */
-// score = recency boost + views weight
-// - নতুন ভিডিও (২৪ ঘণ্টার ভেতর) বোনাস পায়
-// - বেশি ভিউ পাওয়া পুরনো ভিডিও আবার সামনে আসে
-function homeScore(v){
-  const createdMs = new Date(v.created_at||0).getTime();
-  const ageHours = Math.max(0, (Date.now()-createdMs)/3600000);
-  const views = Number(v.views_count||0);
-  const likes = Number(v.likes_count||0);
-  const comments = Number(v.comments_count||0);
+async function refreshVideosFromDB(){
+  try{const {data,error}=await sb.from('videos').select('*').order('created_at',{ascending:false});if(!error&&data)S.allVideos=data;}catch(e){}
+}
 
-  // Recency: নতুন ভিডিও (২৪ ঘণ্টার ভেতর) ৫০০ বোনাস, তারপর ধীরে কমে
-  const recencyBoost = Math.max(0, 500 - ageHours*4);
-  // Engagement: ভিউ × 8, লাইক × 12, কমেন্ট × 6
-  const engagement = views*8 + likes*12 + comments*6;
-  // Age decay: পুরনো ভিডিওর এনগেজমেন্ট সামান্য কমবে (দিনে ০.৫%)
-  const decay = Math.max(0.4, 1 - (ageHours/24)*0.005);
-  return (recencyBoost + engagement) * decay;
+/* ============ 🏠 TikTok-style Home Algorithm ============ */
+function homeScore(v){
+  const created=new Date(v.created_at||0).getTime();
+  const ageHours=Math.max(0.1,(Date.now()-created)/3600000);
+  const views=Number(v.views_count||0),likes=Number(v.likes_count||0),comments=Number(v.comments_count||0);
+  const freshness=ageHours<=6?1000-ageHours*40:Math.max(0,760-(ageHours-6)*3.5);
+  const velocity=(views/Math.max(1,ageHours))*15;
+  const engagement=views*6+likes*10+comments*5;
+  const decay=Math.max(0.35,1-(ageHours/24)*0.008);
+  const jitter=Math.random()*120;
+  return (freshness+velocity+engagement)*decay+jitter;
+}
+function interleaveByAuthor(list){
+  const result=[];const buckets=new Map();
+  for(const v of list){const k=String(v.user_id);if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(v);}
+  const authors=Array.from(buckets.keys()).sort((a,b)=>(buckets.get(b)[0].views_count||0)-(buckets.get(a)[0].views_count||0));
+  let added=true;
+  while(added){added=false;for(const k of authors){const arr=buckets.get(k);if(arr.length){result.push(arr.shift());added=true;}}}
+  return result;
 }
 
 function applyFilters(){
@@ -648,32 +653,34 @@ function applyFilters(){
   let list=[...S.allVideos];
 
   if(S.activeTab==='home'){
-    // ডাইনামিক: নতুন + বেশি ভিউ দুটোই সামনে
     list.sort((a,b)=>homeScore(b)-homeScore(a));
+    list=interleaveByAuthor(list);
   } else if(S.activeTab==='new'){
-    // শুধু নতুন আগে
     list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
   } else if(S.activeTab==='top'){
-    // সবচেয়ে বেশি views + likes×5
     list.sort((a,b)=>((b.views_count||0)+(b.likes_count||0)*5)-((a.views_count||0)+(a.likes_count||0)*5));
   } else if(S.activeTab==='follow'){
     list=list.filter(v=>S.following.has(String(v.user_id)));
     list.sort((a,b)=>homeScore(b)-homeScore(a));
+    list=interleaveByAuthor(list);
   } else if(S.activeTab==='paid'){
     list=list.filter(isPaid);
     list.sort((a,b)=>homeScore(b)-homeScore(a));
   }
 
   if(q)list=list.filter(v=>(v.caption||'').toLowerCase().includes(q)||(v.user_name||'').toLowerCase().includes(q));
-  S.filteredVideos=list;
-  renderFeed(list);
+  S.filteredVideos=list;renderFeed(list);
 }
 
 function switchFeedTab(tabName){
   S.activeTab=tabName;
   document.querySelectorAll('.feed-tab-btn').forEach(b=>b.classList.remove('active'));
   const btn=$(`tab-${tabName}`);if(btn)btn.classList.add('active');
-  applyFilters();
+  if(tabName==='home'){
+    refreshVideosFromDB().then(()=>applyFilters()).catch(()=>applyFilters());
+  } else {
+    applyFilters();
+  }
   const feed=$('feed-view');if(feed)feed.scrollTop=0;
 }
 function debouncedSearch(){clearTimeout(S.searchTimer);S.searchTimer=setTimeout(applyFilters,300);$('search-clear-btn').style.display=$('search-input').value?'block':'none';}
@@ -686,6 +693,9 @@ function renderFeed(videos){
   if(!videos?.length){
     const msg=S.activeTab==='follow'?'You are not following anyone yet.':S.activeTab==='paid'?'No paid videos available.':'No videos found.';
     el.innerHTML=`<div class="loader">${msg}</div>`;return;
+  }
+  if(S.activeTab==='home'||S.activeTab==='follow'){
+    videos=interleaveByAuthor(videos);
   }
   el.innerHTML=videos.map(v=>{
     const liked=S.liked.has(v.id),followed=S.following.has(String(v.user_id)),initial=(v.user_name||'U')[0].toUpperCase();
@@ -766,7 +776,7 @@ function setupAutoPlay(){
       if(!video)return;
       if(e.isIntersecting){
         if(!video.src&&video.dataset.src){video.src=video.dataset.src;video.load();}
-        if(v&&!isUnlocked(v)){video.pause();return;} // Paid হলে স্ক্রল-অ্যাডও দেখাবে না
+        if(v&&!isUnlocked(v)){video.pause();return;}
         video.muted=S.preferredMuted;
         video.play().catch(()=>{video.muted=true;S.preferredMuted=true;updateMuteUI(vid,true);video.play().catch(()=>{});});
         updateMuteUI(vid,video.muted);
