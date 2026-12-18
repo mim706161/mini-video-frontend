@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Mini Video — Liquid Glass v9.1.3</title>
+<title>Mini Video — Liquid Glass v9.1.4</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src='//libtl.com/sdk.js' data-zone='12214110' data-sdk='show_12214110'></script>
@@ -76,7 +76,8 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .video-overlay{position:absolute;bottom:0;left:0;right:0;padding:48px 15px calc(var(--nav-offset) + 34px) 15px;background:linear-gradient(to top,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 55%,transparent 100%);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:5;}
 .user-info{pointer-events:auto;max-width:66%;display:flex;flex-direction:column;gap:7px;}
 .author-badge{display:flex;align-items:center;gap:8px;cursor:pointer;}
-.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#5e5ce6);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff;border:1px solid var(--glass-border);}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#5e5ce6);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff;border:1px solid var(--glass-border);overflow:hidden;flex-shrink:0;}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;}
 .author-name{font-weight:700;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.9);color:#fff;}
 .caption{font-size:13.5px;color:#f5f5f7;line-height:1.4;word-wrap:break-word;text-shadow:0 1px 3px rgba(0,0,0,.9);overflow-wrap:anywhere;word-break:break-word;}
 .follow-btn{padding:5px 13px;border-radius:20px;border:1px solid var(--glass-border);font-size:12px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,#ff2b55,#ff5e3a);box-shadow:0 4px 14px rgba(255,43,85,.4);}
@@ -100,7 +101,10 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 #profile-view{display:none;height:var(--app-height);width:100%;overflow-y:auto;overflow-x:hidden;background:var(--bg-color);padding:16px;padding-top:calc(76px + var(--safe-top));padding-bottom:calc(96px + var(--safe-bottom));}
 .profile-header{text-align:center;padding:18px 0;border-bottom:1px solid var(--border-color);position:relative;}
 .settings-icon-btn{position:absolute;top:12px;right:6px;background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-color);width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-.profile-avatar{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#5e5ce6);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#fff;border:1px solid var(--glass-border);}
+.profile-avatar-wrap{position:relative;width:88px;height:88px;margin:0 auto 10px;}
+.profile-avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#5e5ce6);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;border:2px solid var(--glass-border);overflow:hidden;box-shadow:0 6px 24px rgba(10,132,255,.35);}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+.avatar-edit-btn{position:absolute;bottom:-2px;right:-2px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#5e5ce6);border:2px solid var(--bg-color);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(10,132,255,.5);}
 .profile-stats{display:flex;justify-content:center;gap:16px;margin-top:14px;flex-wrap:wrap;}
 .stat-box span{display:block;font-size:16px;font-weight:700;}
 .stat-box small{color:var(--subtext-color);font-size:11px;}
@@ -138,7 +142,8 @@ input:checked + .slider{background:var(--green-color);}
 input:checked + .slider:before{transform:translateX(22px);}
 .comment-list{flex:1;overflow-y:auto;padding:8px 0;display:flex;flex-direction:column;gap:10px;}
 .comment-item{display:flex;gap:10px;align-items:flex-start;}
-.comment-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#5e5ce6);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;color:#fff;}
+.comment-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#5e5ce6);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;color:#fff;overflow:hidden;}
+.comment-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
 .comment-body{background:var(--glass-bg);border:1px solid var(--glass-border);padding:9px 13px;border-radius:14px;max-width:85%;width:100%;}
 .comment-user{font-size:12px;font-weight:700;color:var(--subtext-color);margin-bottom:2px;}
 .comment-text{font-size:13.5px;color:var(--text-color);word-break:break-word;}
@@ -328,7 +333,7 @@ textarea::placeholder{color:var(--subtext-color);}
     <div class="settings-item"><span>📢 Official Channel</span><button onclick="closeModal('settings-modal');openChannel()" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff;border:none;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Join</button></div>
     <div class="settings-item"><span>💎 Monetization & Tools</span><button onclick="closeModal('settings-modal');openMonetizationModal()" style="background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;border:none;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Open</button></div>
     <div class="settings-item"><span>🔔 Push Notifications</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
-    <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color);font-size:13px;">v9.1.3</span></div>
+    <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color);font-size:13px;">v9.1.4</span></div>
   </div>
 </div>
 
@@ -429,7 +434,9 @@ const S={
   liked:new Set(),following:new Set(),viewed:new Set(),
   activeCommentVideoId:null,dragging:false,
   unlocks:{},observer:null,searchTimer:null,preferredMuted:false,uploadXhr:null,
-  dataLoaded:false,referralCount:0
+  dataLoaded:false,referralCount:0,
+  avatarsCache:{}, // user_id -> avatar_url
+  myAvatarUrl:null
 };
 
 const videoMuteState=new Map();
@@ -454,7 +461,70 @@ let confirmResolver=null;
 function confirmDialog(title,text){return new Promise(res=>{confirmResolver=res;$('confirm-title').textContent=title;$('confirm-text').textContent=text;$('confirm-modal').classList.add('open');});}
 function resolveConfirm(v){$('confirm-modal').classList.remove('open');if(confirmResolver){confirmResolver(v);confirmResolver=null;}}
 
-/* ============ Monetag — In-App (একবারই সেটআপ) ============ */
+/* ============ Avatar Helpers ============ */
+function getAvatarUrl(userId){
+  if(String(userId)===String(currentUser.id) && S.myAvatarUrl) return S.myAvatarUrl;
+  return S.avatarsCache[String(userId)] || null;
+}
+function avatarHTML(userId, userName, size=38, extraStyle=''){
+  const url=getAvatarUrl(userId);
+  const initial=(userName||'U')[0].toUpperCase();
+  const cls = size>=60 ? 'profile-avatar' : 'avatar';
+  const styles = `width:${size}px;height:${size}px;font-size:${Math.round(size*0.42)}px;${extraStyle}`;
+  if(url){
+    return `<div class="${cls}" style="${styles}"><img src="${esc(url)}" alt="${esc(initial)}" onerror="this.style.display='none';this.parentElement.textContent='${esc(initial)}'"></div>`;
+  }
+  return `<div class="${cls}" style="${styles}">${esc(initial)}</div>`;
+}
+async function loadAvatarsForVideos(videos){
+  const ids=[...new Set(videos.map(v=>String(v.user_id)))];
+  if(!ids.length)return;
+  const need=ids.filter(id=>!S.avatarsCache[id] && id!==String(currentUser.id));
+  if(!need.length)return;
+  try{
+    const {data}=await sb.from('profiles').select('user_id,avatar_url').in('user_id',need);
+    (data||[]).forEach(p=>{ if(p.avatar_url) S.avatarsCache[String(p.user_id)]=p.avatar_url; });
+  }catch(e){}
+}
+async function loadMyAvatar(){
+  if(currentUser.isGuest)return;
+  try{
+    const {data}=await sb.from('profiles').select('avatar_url').eq('user_id',currentUser.id).maybeSingle();
+    if(data?.avatar_url){S.myAvatarUrl=data.avatar_url;S.avatarsCache[currentUser.id]=data.avatar_url;}
+  }catch(e){}
+}
+
+/* ============ Profile Photo Upload ============ */
+function openAvatarPicker(){
+  if(currentUser.isGuest)return showToast('Open inside Telegram to change photo!');
+  $('avatar-input').click();
+}
+async function handleAvatarSelect(e){
+  const f=e.target.files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){showToast('Please select an image file.');e.target.value='';return;}
+  if(f.size>5*1024*1024){showToast('Max 5 MB image!');e.target.value='';return;}
+  showToast('Uploading photo...',3000);
+  try{
+    const ext=(f.name.split('.').pop()||'jpg').toLowerCase();
+    const filePath=`${currentUser.id}_${Date.now()}.${ext}`;
+    const {error:upErr}=await sb.storage.from('avatars').upload(filePath, f, {upsert:true, contentType:f.type});
+    if(upErr)throw upErr;
+    const {data:urlData}=sb.storage.from('avatars').getPublicUrl(filePath);
+    const publicUrl=urlData?.publicUrl;
+    if(!publicUrl)throw new Error('No public URL');
+    const {error:dbErr}=await sb.from('profiles').upsert({user_id:currentUser.id,avatar_url:publicUrl,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+    if(dbErr)throw dbErr;
+    S.myAvatarUrl=publicUrl;
+    S.avatarsCache[currentUser.id]=publicUrl;
+    showToast('Profile photo updated! 🎉',1800);
+    openUserProfile(currentUser.id,currentUser.name,currentUser.username,true);
+  }catch(err){
+    showToast('Error: '+(err.message||'Upload failed'));
+  }
+  e.target.value='';
+}
+
+/* ============ Monetag ============ */
 function monetagReady(){return typeof window.show_12214110==='function';}
 
 function setupInAppAds(){
@@ -463,31 +533,62 @@ function setupInAppAds(){
     return;
   }
   try{
-    // 🔥 গুরুত্বপূর্ণ: inApp সেটআপ একবারই করতে হবে
-    // Monetag নিজেই interval অনুযায়ী অ্যাড দেখাবে
     window.show_12214110({
       type:'inApp',
       inAppSettings:{
-        frequency: 5,    // প্রতি সেশনে সর্বোচ্চ ৫টি অ্যাড
-        capping: 0.5,    // ৩০ মিনিটের মধ্যে
-        interval: 25,    // দুটি অ্যাডের মাঝে ২৫ সেকেন্ড (প্রায় ৪টি ভিডিও)
-        timeout: 10,     // অ্যাপ খোলার ১০ সেকেন্ড পর প্রথম অ্যাড
+        frequency: 5,
+        capping: 0.5,
+        interval: 45,
+        timeout: 10,
         everyPage: false
       }
     }).catch(e=>console.warn('InApp ad error:',e));
-    console.log('✅ Monetag In-App ads configured (interval: 25s)');
+    console.log('✅ Monetag In-App ads configured (interval: 45s)');
   }catch(e){
     console.warn('InApp setup failed:',e);
   }
 }
 
-/* Rewarded Popup — Paid আনলকের জন্য */
+/* Rewarded Interstitial (প্রথমে) */
+function showRewardedInterstitial(){
+  return new Promise((resolve,reject)=>{
+    if(!monetagReady())return reject(new Error('Ad SDK not loaded'));
+    try{
+      // type: 'inApp' নয়, শুধু direct call = Rewarded Interstitial
+      const res = window.show_12214110();
+      if(res && typeof res.then==='function'){
+        res.then(resolve).catch(reject);
+      } else {
+        resolve();
+      }
+    }catch(e){reject(e);}
+  });
+}
+
+/* Rewarded Popup (fallback) */
 function showRewardedPopup(){
   return new Promise((resolve,reject)=>{
     if(!monetagReady())return reject(new Error('Ad SDK not loaded'));
     try{window.show_12214110('pop').then(resolve).catch(reject);}
     catch(e){reject(e);}
   });
+}
+
+/* Paid ভিডিও আনলকে: প্রথমে Rewarded Interstitial → ব্যর্থ হলে Rewarded Popup */
+async function showRewardedAd(){
+  try{
+    await showRewardedInterstitial();
+    return true;
+  }catch(e1){
+    console.warn('Rewarded Interstitial failed:',e1);
+  }
+  try{
+    await showRewardedPopup();
+    return true;
+  }catch(e2){
+    console.warn('Rewarded Popup failed:',e2);
+    return false;
+  }
 }
 
 /* ============ Monetization Tools ============ */
@@ -576,8 +677,9 @@ async function watchFullAdToUnlock(vid){
   if(currentUser.isGuest)return showToast('Open inside Telegram to unlock!');
   if(!monetagReady())return showToast('Ad system not ready. Try again later.');
   showToast('Loading ad...',2000);
+  const ok=await showRewardedAd();
+  if(!ok)return showToast('Ad skipped or failed. Try again.');
   try{
-    await showRewardedPopup();
     const token=genToken();
     const {data,error}=await sb.rpc('record_ad_watch',{v_id:vid,u_id:currentUser.id,ad_token:token});
     if(error)return showToast('Error: '+error.message);
@@ -648,6 +750,7 @@ async function loadVideos(){
     el.innerHTML=`<div class="error-state"><p>No videos yet.</p><p style="font-size:12px;">Tap the + button to upload the first video!</p><button class="retry-btn" onclick="openUploadModal()">Upload Video</button></div>`;
     return;
   }
+  await loadAvatarsForVideos(S.allVideos);
   applyFilters();
   const shareTarget=await processShareVisit();
   const sp=tg?.initDataUnsafe?.start_param;
@@ -656,7 +759,7 @@ async function loadVideos(){
   if(target)setTimeout(()=>document.querySelector(`.video-card[data-id="${target}"]`)?.scrollIntoView({behavior:'smooth'}),400);
 }
 async function refreshVideosFromDB(){
-  try{const {data,error}=await sb.from('videos').select('*').order('created_at',{ascending:false});if(!error&&data)S.allVideos=data;}catch(e){}
+  try{const {data,error}=await sb.from('videos').select('*').order('created_at',{ascending:false});if(!error&&data){S.allVideos=data;await loadAvatarsForVideos(data);}}catch(e){}
 }
 
 /* ============ 🏠 Home Algorithm ============ */
@@ -727,6 +830,10 @@ function renderFeed(videos){
     const paid=isPaid(v),unlocked=isUnlocked(v),rec=getUnlockRec(v.id);
     const showFollow=String(currentUser.id)!==String(v.user_id)&&!currentUser.isGuest;
     const poster=v.thumbnail_url||'';
+    const avUrl=getAvatarUrl(v.user_id);
+    const avatarInner = avUrl
+      ? `<img src="${esc(avUrl)}" alt="${initial}" onerror="this.style.display='none';this.parentElement.textContent='${initial}'">`
+      : esc(initial);
     return `<div class="video-card" data-id="${v.id}">
       ${poster?`<img class="poster-img" src="${esc(poster)}" alt="">`:''}
       <video data-src="${esc(v.video_url)}" loop playsinline preload="none" poster="${esc(poster)}" data-video-id="${v.id}"></video>
@@ -749,7 +856,7 @@ function renderFeed(videos){
         <div class="user-info">
           <div style="display:flex;align-items:center;gap:10px;">
             <div class="author-badge" onclick="openUserProfile('${esc(v.user_id)}','${esc(v.user_name)}','${esc(v.username||'')}')">
-              <div class="avatar">${initial}</div><div class="author-name">${esc(v.user_name)}</div>
+              <div class="avatar">${avatarInner}</div><div class="author-name">${esc(v.user_name)}</div>
             </div>
             ${showFollow?`<button class="follow-btn ${followed?'following':''}" onclick="toggleFollow('${esc(v.user_id)}','${esc(v.user_name)}',this)">${followed?'Following':'+ Follow'}</button>`:''}
           </div>
@@ -1025,11 +1132,29 @@ async function openUserProfile(uid,name,username,isSelf=false){
   const fc=followers?.length||0,isF=S.following.has(String(uid));
   const initial=(name||'U')[0].toUpperCase();
   if(isSelf)await loadReferralCount();
+  // Avatar URL
+  let avatarUrl=null;
+  if(isSelf){
+    if(!S.myAvatarUrl)await loadMyAvatar();
+    avatarUrl=S.myAvatarUrl;
+  } else {
+    avatarUrl=S.avatarsCache[String(uid)]||null;
+    if(!avatarUrl){
+      try{const {data}=await sb.from('profiles').select('avatar_url').eq('user_id',uid).maybeSingle();if(data?.avatar_url){avatarUrl=data.avatar_url;S.avatarsCache[String(uid)]=avatarUrl;}}catch(e){}
+    }
+  }
+  const avatarInner = avatarUrl
+    ? `<img src="${esc(avatarUrl)}" alt="${initial}" onerror="this.style.display='none';this.parentElement.textContent='${initial}'">`
+    : esc(initial);
   p.innerHTML=`
     ${!isSelf?`<button class="back-btn" onclick="showFeed()">← Back to Feed</button>`:''}
     <div class="profile-header">
       ${isSelf?`<button class="settings-icon-btn" onclick="$('settings-modal').classList.add('open')" aria-label="Settings">⚙️</button>`:''}
-      <div class="profile-avatar">${initial}</div>
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" id="profile-avatar-box">${avatarInner}</div>
+        ${isSelf?`<button class="avatar-edit-btn" onclick="openAvatarPicker()" aria-label="Change photo">📷</button>`:''}
+      </div>
+      <input type="file" id="avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarSelect(event)">
       <h2 style="margin-bottom:4px;">${esc(name)}</h2>
       <p style="color:var(--subtext-color);font-size:13.5px;margin-bottom:6px;">@${esc(username||'user')}</p>
       ${!isSelf&&!currentUser.isGuest?`<button class="follow-btn ${isF?'following':''}" onclick="toggleFollow('${esc(uid)}','${esc(name)}',this)" style="margin-top:8px;padding:8px 24px;font-size:13.5px;">${isF?'Following':'+ Follow'}</button>`:''}
@@ -1160,15 +1285,15 @@ function restoreTheme(){if(localStorage.getItem('mv_theme')==='light'){document.
   syncTopTabsVisibility();
   syncUploadAccessUI();
   if(!currentUser.isGuest){
-    try{await Promise.all([fetchUserLikes(),fetchUserFollowing(),loadUnlocks()]);}catch(e){console.warn(e);}
+    try{await Promise.all([fetchUserLikes(),fetchUserFollowing(),loadUnlocks(),loadMyAvatar()]);}catch(e){console.warn(e);}
   }
   await processReferral();
   await loadVideos();
   showChannelAd();
   showChannelWelcomeOnce();
-  setupInAppAds();  // ← নতুন: Monetag In-App একবার সেটআপ
-  console.log('🚀 Mini Video v9.1.3 loaded');
+  setupInAppAds();
+  console.log('🚀 Mini Video v9.1.4 loaded');
 })();
 </script>
 </body>
-</html>
+          </html>
