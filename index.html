@@ -7,6 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src='//libtl.com/sdk.js' data-zone='12214110' data-sdk='show_12214110'></script>
+<link rel="preconnect" href="https://rkkuzkwfderknxpenyni.supabase.co" crossorigin>
 <script>try{if(localStorage.getItem('mv_age_ok')==='1')document.documentElement.classList.add('age-ok');}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;}
@@ -897,11 +898,11 @@ function renderFeed(videos){
     el.innerHTML=`<div class="loader">${msg}</div>`;return;
   }
   if(el.classList.contains('grid-mode')){
-    el.innerHTML=`<div class="paid-grid">${videos.map(v=>{
+    el.innerHTML=`<div class="paid-grid">${videos.map((v,i)=>{
       const pd=isPaid(v),locked=pd&&!isUnlocked(v);
       return `<div class="grid-item ${locked?'paid-blur':''}" onclick="openPaidFromGrid(${jsa(v.id)})">
         ${pd?`<div class="paid-corner">${locked?'💎 PAID':'🔓 UNLOCKED'}</div>`:''}
-        ${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" loading="lazy" alt="">`:(v.video_url&&!locked?`<video src="${esc(v.video_url)}#t=0.5" preload="metadata" muted playsinline></video>`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,#3a3a52,#16161f);"></div>`)}
+        ${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" loading="${i<9?'eager':'lazy'}" decoding="async" alt="">`:(v.video_url&&!locked&&i<9?`<video src="${esc(v.video_url)}#t=0.5" preload="metadata" muted playsinline></video>`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,#3a3a52,#16161f);"></div>`)}
         <div class="grid-stats"><span>👁️ ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
       </div>`;}).join('')}</div>`;
     return;
@@ -1197,6 +1198,11 @@ async function recordView(vid){
   try{const {data,error}=await sb.rpc('record_view',{v_id:String(vid)});if(!error&&data!=null){v.views_count=data;return;}}catch(e){}
   try{const {data}=await sb.from('videos').update({views_count:(v.views_count||0)+1}).eq('id',vid).select().maybeSingle();if(data)v.views_count=data.views_count;}catch(e){}
 }
+async function insertFollow(uid){
+  let r=await sb.from('follows').insert({follower_id:currentUser.id,follower_name:currentUser.name,following_id:uid});
+  if(r.error&&/follower_name/.test(r.error.message||''))r=await sb.from('follows').insert({follower_id:currentUser.id,following_id:uid});
+  return r;
+}
 const followBusy=new Set();
 async function toggleFollow(uid,name,btn){
   if(currentUser.isGuest)return showToast('Open inside Telegram to follow!');
@@ -1206,7 +1212,7 @@ async function toggleFollow(uid,name,btn){
   const paint=f=>{if(f)S.following.add(uid);else S.following.delete(uid);btn.innerText=f?'Following':'+ Follow';btn.classList.toggle('following',f);};
   paint(!was);
   try{
-    const r=was?await sb.from('follows').delete().match({follower_id:currentUser.id,following_id:uid}):await sb.from('follows').insert({follower_id:currentUser.id,follower_name:currentUser.name,following_id:uid});
+    const r=was?await sb.from('follows').delete().match({follower_id:currentUser.id,following_id:uid}):await insertFollow(uid);
     if(r.error&&r.error.code!=='23505')throw r.error;
   }catch(e){paint(was);showToast('Follow failed: '+(e.message||'error'),3500);console.warn(e);}
   finally{followBusy.delete(uid);}
@@ -1476,7 +1482,7 @@ function restoreTheme(){if(localStorage.getItem('mv_theme')==='light'){document.
   showChannelAd();
   showChannelWelcomeOnce();
   setupInAppAds();
-  console.log('🚀 Mini Video v9.1.5 loaded');
+  console.log('🚀 Mini Video v9.1.6 loaded');
 })();
 </script>
 </body>
