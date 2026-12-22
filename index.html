@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Mini Video — Liquid Glass v9.1.4</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src='//libtl.com/sdk.js' data-zone='12214110' data-sdk='show_12214110'></script>
+<script>try{if(localStorage.getItem('mv_age_ok')==='1')document.documentElement.classList.add('age-ok');}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;}
 :root{
@@ -198,9 +199,45 @@ textarea::placeholder{color:var(--subtext-color);}
 .coming-soon-card p{font-size:13px;color:var(--subtext-color);line-height:1.5;margin-bottom:16px;}
 .coming-soon-badge{display:inline-block;background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:10px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;}
 .coming-soon-close{width:100%;padding:12px;border-radius:14px;border:none;background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff;font-weight:700;font-size:14px;cursor:pointer;}
+/* Paid cover: liquid glass — cover stays visible, glass card floats on it */
+.paid-lock-overlay{pointer-events:none;align-items:flex-start;justify-content:flex-end;padding:20px 64px calc(var(--nav-offset) + 150px) 16px;background:linear-gradient(to top,rgba(0,0,0,.38),rgba(0,0,0,0) 60%);backdrop-filter:none;-webkit-backdrop-filter:none;}
+.paid-lock-card{pointer-events:auto;position:relative;max-width:300px;padding:14px 14px 12px;border:none;border-radius:28px;background:radial-gradient(130% 90% at 8% 0%,rgba(255,255,255,.38),rgba(255,255,255,.07) 55%),rgba(255,255,255,.06);backdrop-filter:blur(16px) saturate(200%) brightness(1.1);-webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.1);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.25),inset 0 0 28px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.35);text-shadow:0 1px 6px rgba(0,0,0,.5);}
+.paid-lock-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
+.unlock-btn{padding:9px 12px;margin-top:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55);}
+.unlock-ad-btn{background:linear-gradient(135deg,rgba(48,209,88,.88),rgba(36,138,61,.88));}
+.unlock-share-btn{background:linear-gradient(135deg,rgba(10,132,255,.88),rgba(94,92,230,.88));}
+.grid-item.paid-blur img,.grid-item.paid-blur video{filter:blur(4px) saturate(1.3);transform:scale(1.08);}
+.grid-item.paid-blur::before{content:"";position:absolute;inset:0;z-index:2;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.05));backdrop-filter:blur(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.3);pointer-events:none;}
+/* Cover stays clear; only the text on top is glass */
+.grid-item.paid-blur img,.grid-item.paid-blur video{filter:none;transform:none;}
+.grid-item.paid-blur::before{display:none;}
+.grid-item.paid-blur::after{content:"🔒";top:auto;bottom:6px;left:auto;right:6px;transform:none;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(12px) saturate(190%);-webkit-backdrop-filter:blur(12px) saturate(190%);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.3);filter:none;}
+.grid-item .paid-corner{background:rgba(255,214,10,.2);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(12px) saturate(190%);-webkit-backdrop-filter:blur(12px) saturate(190%);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.3);text-shadow:0 1px 4px rgba(0,0,0,.5);}
+.grid-stats{background:rgba(255,255,255,.14);backdrop-filter:blur(12px) saturate(190%);-webkit-backdrop-filter:blur(12px) saturate(190%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 1px rgba(255,255,255,.6);text-shadow:0 1px 4px rgba(0,0,0,.5);}
+.paid-badge{background:rgba(255,214,10,.22);color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 1px rgba(255,255,255,.7);text-shadow:0 1px 4px rgba(0,0,0,.5);}
+#feed-view.grid-mode{scroll-snap-type:none;scroll-behavior:auto;}
+.paid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:calc(env(safe-area-inset-top,0px) + 124px) 8px calc(var(--nav-offset,82px) + 16px);}
+#age-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 0%,#3a0f24,#000 70%);}
+.age-ok #age-gate{display:none;}
+.age-card{width:100%;max-width:340px;text-align:center;color:#fff;padding:26px 20px 20px;border-radius:28px;background:radial-gradient(130% 90% at 8% 0%,rgba(255,255,255,.28),rgba(255,255,255,.06) 55%),rgba(255,255,255,.05);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(255,255,255,.2),0 20px 50px rgba(0,0,0,.5);}
+.age-badge{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;background:linear-gradient(135deg,rgba(255,43,85,.92),rgba(255,94,58,.92));box-shadow:inset 0 1px 1px rgba(255,255,255,.6);}
+.age-card h2{font-size:20px;margin-bottom:8px;}
+.age-card p{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.8);margin-bottom:18px;}
+.age-btn{display:block;width:100%;padding:13px;border-radius:16px;border:none;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;color:#fff;}
+.age-btn.yes{background:linear-gradient(135deg,rgba(255,43,85,.92),rgba(255,94,58,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.5);}
+.age-btn.no{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);}
 </style>
 </head>
 <body>
+<div id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title">
+  <div class="age-card">
+    <div class="age-badge">18+</div>
+    <h2 id="age-title">Adult Content Warning</h2>
+    <p>This mini app contains adult content intended only for people aged 18 or older. By entering, you confirm that you are at least 18 years old and that viewing adult content is legal where you live.</p>
+    <button id="age-yes" class="age-btn yes">I am 18 or older — Enter</button>
+    <button id="age-no" class="age-btn no">Leave</button>
+  </div>
+</div>
 
 <div class="top-search-bar">
   <div class="top-search-row">
@@ -332,8 +369,7 @@ textarea::placeholder{color:var(--subtext-color);}
     <div class="settings-item"><span>🌞 Light Mode</span><label class="switch"><input type="checkbox" id="theme-toggle" onchange="toggleTheme(this)"><span class="slider"></span></label></div>
     <div class="settings-item"><span>📢 Official Channel</span><button onclick="closeModal('settings-modal');openChannel()" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff;border:none;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Join</button></div>
     <div class="settings-item"><span>💎 Monetization & Tools</span><button onclick="closeModal('settings-modal');openMonetizationModal()" style="background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;border:none;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Open</button></div>
-    <div class="settings-item"><span>🔔 Push Notifications</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
-    <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color);font-size:13px;">v9.1.4</span></div>
+        <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color);font-size:13px;">v9.1.4</span></div>
   </div>
 </div>
 
@@ -421,9 +457,25 @@ const BOT_USERNAME='Videohub7bot';
 const CHANNEL_USERNAME='videohub4u';
 const REQUIRED_FULL_ADS=3,REQUIRED_VALID_SHARES=10;
 
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let TG_JWT=null;
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:(u,o={})=>{const h=new Headers(o.headers||{});if(TG_JWT)h.set('Authorization','Bearer '+TG_JWT);return fetch(u,{...o,headers:h});}}});
+function ageGate(){
+  return new Promise(res=>{
+    if(document.documentElement.classList.contains('age-ok'))return res();
+    $('age-yes').onclick=()=>{try{localStorage.setItem('mv_age_ok','1');}catch(e){}document.documentElement.classList.add('age-ok');res();};
+    $('age-no').onclick=()=>{try{tg?.close();}catch(e){}if(!tg)location.href='about:blank';};
+  });
+}
+async function tgLogin(){
+  if(!tg?.initData)return;
+  try{
+    const r=await fetch(SUPABASE_URL+'/functions/v1/tg-auth',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({initData:tg.initData})});
+    const j=await r.json();
+    if(j.token){TG_JWT=j.token;setTimeout(tgLogin,(j.expires_in-300)*1000);}else throw new Error(j.error);
+  }catch(e){console.warn('login failed',e);showToast('Login failed. Reopen the app.');}
+}
 const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
+if(tg){tg.ready();tg.expand();try{tg.disableVerticalSwipes&&tg.disableVerticalSwipes();}catch(e){}}
 const hasTelegramUser=!!tg?.initDataUnsafe?.user;
 const tgUser=tg?.initDataUnsafe?.user||{id:'guest_'+Math.floor(Math.random()*1e5),first_name:'Guest',username:'guest'};
 const currentUser={id:String(tgUser.id),name:[tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ')||'User',username:tgUser.username||'user',isGuest:!hasTelegramUser};
@@ -433,7 +485,7 @@ const S={
   allVideos:[],filteredVideos:[],activeTab:'home',screen:'feed',
   liked:new Set(),following:new Set(),viewed:new Set(),
   activeCommentVideoId:null,dragging:false,
-  unlocks:{},observer:null,searchTimer:null,preferredMuted:false,uploadXhr:null,
+  unlocks:{},observer:null,searchTimer:null,preferredMuted:false,paidGrid:false,uploadXhr:null,
   dataLoaded:false,referralCount:0,
   avatarsCache:{}, // user_id -> avatar_url
   myAvatarUrl:null
@@ -441,10 +493,11 @@ const S={
 
 const videoMuteState=new Map();
 const seenThisSession=new Map();
-let homeRefreshCount=0;
+let homeRefreshCount=0;const _rm=new Map();const rnd=k=>{if(!_rm.has(k))_rm.set(k,Math.random());return _rm.get(k);};
 
 /* ============ Utils ============ */
 const $=id=>document.getElementById(id);
+const jsa=s=>esc(JSON.stringify(String(s??'')));
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function setAppHeight(){const h=window.visualViewport?window.visualViewport.height:window.innerHeight;document.documentElement.style.setProperty('--app-height',`${h}px`);}
 let resizeRaf;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeRaf);resizeRaf=requestAnimationFrame(setAppHeight);});
@@ -472,7 +525,7 @@ function avatarHTML(userId, userName, size=38, extraStyle=''){
   const cls = size>=60 ? 'profile-avatar' : 'avatar';
   const styles = `width:${size}px;height:${size}px;font-size:${Math.round(size*0.42)}px;${extraStyle}`;
   if(url){
-    return `<div class="${cls}" style="${styles}"><img src="${esc(url)}" alt="${esc(initial)}" onerror="this.style.display='none';this.parentElement.textContent='${esc(initial)}'"></div>`;
+    return `<div class="${cls}" style="${styles}"><img src="${esc(url)}" alt="${esc(initial)}" data-i="${esc(initial)}" onerror="this.parentElement.textContent=this.dataset.i"></div>`;
   }
   return `<div class="${cls}" style="${styles}">${esc(initial)}</div>`;
 }
@@ -550,40 +603,38 @@ function setupInAppAds(){
 }
 
 /* Rewarded Interstitial (প্রথমে) */
-function showRewardedInterstitial(){
+function showRewardedInterstitial(ymid){
   return new Promise((resolve,reject)=>{
     if(!monetagReady())return reject(new Error('Ad SDK not loaded'));
     try{
       // type: 'inApp' নয়, শুধু direct call = Rewarded Interstitial
-      const res = window.show_12214110();
+      const res = window.show_12214110({ymid});
       if(res && typeof res.then==='function'){
         res.then(resolve).catch(reject);
-      } else {
-        resolve();
-      }
+      }else{reject(new Error('No ad promise'));}
     }catch(e){reject(e);}
   });
 }
 
 /* Rewarded Popup (fallback) */
-function showRewardedPopup(){
+function showRewardedPopup(ymid){
   return new Promise((resolve,reject)=>{
     if(!monetagReady())return reject(new Error('Ad SDK not loaded'));
-    try{window.show_12214110('pop').then(resolve).catch(reject);}
+    try{window.show_12214110({type:'pop',ymid}).then(resolve).catch(reject);}
     catch(e){reject(e);}
   });
 }
 
 /* Paid ভিডিও আনলকে: প্রথমে Rewarded Interstitial → ব্যর্থ হলে Rewarded Popup */
-async function showRewardedAd(){
+async function showRewardedAd(ymid){
   try{
-    await showRewardedInterstitial();
+    await showRewardedInterstitial(ymid);
     return true;
   }catch(e1){
     console.warn('Rewarded Interstitial failed:',e1);
   }
   try{
-    await showRewardedPopup();
+    await showRewardedPopup(ymid);
     return true;
   }catch(e2){
     console.warn('Rewarded Popup failed:',e2);
@@ -606,8 +657,7 @@ async function openMonetizationModal(){
   modal.classList.add('open');
   await loadReferralCount();
   const rc=$('monetization-ref-count');if(rc)rc.textContent=S.referralCount||0;
-  const {data:followers}=await sb.from('follows').select('*').eq('following_id',currentUser.id);
-  const fc=followers?.length||0;
+  const {count:fcnt0}=await sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',currentUser.id);const fc=fcnt0||0;
   const myVideos=S.allVideos.filter(v=>String(v.user_id)===String(currentUser.id));
   const totalViews=myVideos.reduce((s,v)=>s+(v.views_count||0),0);
   const ft=$('monetization-followers-txt');if(ft)ft.textContent=`${fc} / 500`;
@@ -626,10 +676,10 @@ function openChannelLink(){
 }
 function openChannelAndClose(){closeModal('channel-welcome-modal');openChannelLink();}
 function hideChannelAd(){$('channel-ad').classList.remove('show');localStorage.setItem('mv_channel_ad_dismissed','1');}
-function showChannelAd(){if(localStorage.getItem('mv_channel_ad_dismissed'))return;setTimeout(()=>$('channel-ad').classList.add('show'),3000);}
+function showChannelAd(){if(localStorage.getItem('mv_channel_ad_dismissed'))return;setTimeout(()=>$('channel-ad').classList.add('show'),25000);}
 function showChannelWelcomeOnce(){
-  if(sessionStorage.getItem('mv_channel_welcome_shown'))return;
-  sessionStorage.setItem('mv_channel_welcome_shown','1');
+  if(localStorage.getItem('mv_channel_welcome_shown'))return;
+  localStorage.setItem('mv_channel_welcome_shown','1');
   setTimeout(()=>{const m=$('channel-welcome-modal');if(m)m.classList.add('open');},800);
 }
 
@@ -638,14 +688,14 @@ function syncTopTabsVisibility(){const bar=$('feed-tabs-bar');if(!bar)return;bar
 
 /* ============ Referral ============ */
 async function loadReferralCount(){
-  try{const {data,error}=await sb.rpc('get_referral_stats',{u_id:currentUser.id});if(!error&&data)S.referralCount=data.referrals||0;}catch(e){}
+  try{const {data,error}=await sb.rpc('get_referral_stats');if(!error&&data)S.referralCount=data.referrals||0;}catch(e){}
 }
 async function processReferral(){
   const sp=tg?.initDataUnsafe?.start_param;
   if(!sp||!sp.startsWith('ref_'))return;
   const referrer=sp.slice(4).trim();
   if(!referrer||referrer===currentUser.id||currentUser.isGuest)return;
-  try{const {data}=await sb.rpc('register_referral',{refr:referrer,refe:currentUser.id});if(data?.success)showToast('Welcome! You joined via referral 🎉');}catch(e){}
+  try{const {data}=await sb.rpc('register_referral',{refr:referrer});if(data?.success)showToast('Welcome! You joined via referral 🎉');}catch(e){}
 }
 function getReferralLink(){return `https://t.me/${BOT_USERNAME}/app?startapp=ref_${encodeURIComponent(currentUser.id)}`;}
 function shareReferralLink(){
@@ -671,26 +721,34 @@ function isUnlocked(v){
 }
 function getUnlockRec(vid){return S.unlocks[vid]||{ads_count:0,shares_count:0,unlocked:false};}
 async function loadUnlocks(){
-  try{const {data}=await sb.from('video_unlocks').select('*').eq('user_id',currentUser.id);S.unlocks={};(data||[]).forEach(r=>S.unlocks[r.video_id]=r);}catch(e){S.unlocks={};}
+  try{const {data}=await sb.from('unlock_progress').select('*').eq('user_id',currentUser.id);S.unlocks={};(data||[]).forEach(r=>S.unlocks[r.video_id]=r);}catch(e){S.unlocks={};}
 }
 async function watchFullAdToUnlock(vid){
   if(currentUser.isGuest)return showToast('Open inside Telegram to unlock!');
   if(!monetagReady())return showToast('Ad system not ready. Try again later.');
+  vid=String(vid);
+  const tk=await sb.rpc('new_ad_token',{v_id:vid});
+  if(tk.error||!tk.data)return showToast('Try again in a minute.');
   showToast('Loading ad...',2000);
-  const ok=await showRewardedAd();
-  if(!ok)return showToast('Ad skipped or failed. Try again.');
-  try{
-    const token=genToken();
-    const {data,error}=await sb.rpc('record_ad_watch',{v_id:vid,u_id:currentUser.id,ad_token:token});
-    if(error)return showToast('Error: '+error.message);
-    if(!data.counted){
-      if(data.unlocked){updateCardLock(vid);return showToast('Already unlocked!');}
-      return showToast('Ad not counted. Try again.');
-    }
-    S.unlocks[vid]={...(S.unlocks[vid]||{}),ads_count:data.ads,unlocked:data.unlocked};
-    if(data.unlocked){showToast('🎉 Unlocked!');updateCardLock(vid);}
-    else{showToast(`Ad counted (${data.ads}/${REQUIRED_FULL_ADS}) — ${REQUIRED_FULL_ADS-data.ads} more to unlock`);refreshCardLockUI(vid);}
-  }catch(e){showToast('Ad skipped or failed. Try again.');}
+  S.rewardedOpen=true;holdPlayback();
+  const adOk=await showRewardedAd(tk.data).catch(()=>false);
+  S.rewardedOpen=false;setTimeout(releasePlayback,300);
+  if(!adOk)return showToast('Ad skipped or failed. Try again.');
+  showToast('Verifying...',1500);
+  let data=null;
+  for(let i=0;i<8;i++){
+    const r=await sb.rpc('record_ad_watch',{v_id:vid,ad_token:tk.data});
+    if(r.error)return showToast('Error: '+r.error.message);
+    data=r.data;if(data.counted||data.unlocked)break;
+    await new Promise(z=>setTimeout(z,1200));
+  }
+  if(!data?.counted){
+    if(data?.unlocked){updateCardLock(vid);return showToast('Already unlocked!');}
+    return showToast('Ad not verified. Try again.');
+  }
+  S.unlocks[vid]={...(S.unlocks[vid]||{}),ads_count:data.ads,unlocked:data.unlocked};
+  if(data.unlocked){showToast('🎉 Unlocked!');updateCardLock(vid);}
+  else{showToast(`Ad counted (${data.ads}/${REQUIRED_FULL_ADS}) — ${REQUIRED_FULL_ADS-data.ads} more to unlock`);refreshCardLockUI(vid);}
 }
 function shareToUnlockPaidVideo(vid){
   if(currentUser.isGuest)return showToast('Open inside Telegram to share!');
@@ -708,7 +766,7 @@ async function processShareVisit(){
   const vid=rest.join('_');
   if(sharer&&sharer!==currentUser.id&&vid){
     try{
-      const {data,error}=await sb.rpc('record_share_visit',{sharer,v_id:vid,visitor:currentUser.id});
+      const {data,error}=await sb.rpc('record_share_visit',{sharer,v_id:vid});
       if(!error&&data?.counted)showToast('Share visit counted! 👍');
       else if(!error&&data?.unlocked)showToast('Video already unlocked!');
     }catch(e){}
@@ -722,10 +780,10 @@ function updateCardLock(vid){
     const ov=card.querySelector('.paid-lock-overlay');
     const unlocked=isUnlocked(v);
     if(ov)ov.style.display=unlocked?'none':'flex';
-    if(unlocked)card.querySelector('video')?.play().catch(()=>{});
+    if(unlocked){const vd=card.querySelector('video');ensureSrc(vd,vid).then(()=>vd.play().catch(()=>{}));}
   }
   const grid=document.querySelector(`.grid-item[onclick*="${vid}"]`);
-  if(grid&&isUnlocked(v))grid.classList.remove('paid-blur');
+  if(grid&&v&&isUnlocked(v))grid.classList.remove('paid-blur');
 }
 function refreshCardLockUI(vid){
   const card=document.querySelector(`.video-card[data-id="${vid}"]`);if(!card)return;
@@ -738,12 +796,12 @@ function refreshCardLockUI(vid){
 }
 
 /* ============ Data ============ */
-async function fetchUserLikes(){const {data}=await sb.from('likes').select('video_id').eq('user_id',currentUser.id);if(data)S.liked=new Set(data.map(x=>x.video_id));}
+async function fetchUserLikes(){const {data}=await sb.from('likes').select('video_id').eq('user_id',currentUser.id);if(data)S.liked=new Set(data.map(x=>String(x.video_id)));}
 async function fetchUserFollowing(){const {data}=await sb.from('follows').select('following_id').eq('follower_id',currentUser.id);if(data)S.following=new Set(data.map(x=>x.following_id));}
 
 async function loadVideos(){
   const el=$('feed-view');
-  const {data,error}=await sb.from('videos').select('*').order('created_at',{ascending:false});
+  const {data,error}=await sb.from('videos').select('*').order('created_at',{ascending:false}).limit(150);
   if(error){el.innerHTML=`<div class="error-state"><p>Could not load videos.</p><button class="retry-btn" onclick="loadVideos()">Retry</button></div>`;return;}
   S.allVideos=data||[];S.dataLoaded=true;
   if(!S.allVideos.length){
@@ -759,7 +817,7 @@ async function loadVideos(){
   if(target)setTimeout(()=>document.querySelector(`.video-card[data-id="${target}"]`)?.scrollIntoView({behavior:'smooth'}),400);
 }
 async function refreshVideosFromDB(){
-  try{const {data,error}=await sb.from('videos').select('*').order('created_at',{ascending:false});if(!error&&data){S.allVideos=data;await loadAvatarsForVideos(data);}}catch(e){}
+  try{const {data,error}=await sb.from('videos').select('*').order('created_at',{ascending:false}).limit(150);if(!error&&data){S.allVideos=data;await loadAvatarsForVideos(data);}}catch(e){}
 }
 
 /* ============ 🏠 Home Algorithm ============ */
@@ -771,8 +829,8 @@ function homeScore(v){
   const engagement=views*25+likes*40;
   const velocity=(views/Math.max(1,ageHours))*30;
   const decay=Math.max(0.4,1-(ageHours/24)*0.005);
-  const baseRandom=Math.random()*20000;
-  const refreshRandom=Math.random()*homeRefreshCount*15000;
+  const baseRandom=rnd(v.id)*20000;
+  const refreshRandom=rnd(v.id+'_r')*homeRefreshCount*15000;
   return (engagement+velocity)*decay+baseRandom+refreshRandom;
 }
 
@@ -797,11 +855,11 @@ function applyFilters(){
   S.filteredVideos=list;renderFeed(list);
 }
 function switchFeedTab(tabName){
-  S.activeTab=tabName;
+  S.activeTab=tabName;S.paidGrid=GRID_TABS.includes(tabName);
   document.querySelectorAll('.feed-tab-btn').forEach(b=>b.classList.remove('active'));
   const btn=$(`tab-${tabName}`);if(btn)btn.classList.add('active');
   if(tabName==='home'){
-    homeRefreshCount++;
+    homeRefreshCount++;_rm.clear();
     refreshVideosFromDB().then(()=>{
       applyFilters();
       const feed=$('feed-view');if(feed)feed.scrollTop=0;
@@ -814,25 +872,48 @@ function switchFeedTab(tabName){
     const feed=$('feed-view');if(feed)feed.scrollTop=0;
   }
 }
+const GRID_TABS=['new','top','follow','paid'];
+function openPaidFromGrid(id){
+  S.paidGrid=false;
+  renderFeed(S.filteredVideos);
+  const idx=S.filteredVideos.findIndex(v=>String(v.id)===String(id));
+  const feed=$('feed-view'),c=feed.querySelectorAll('.video-card')[idx];
+  feed.style.scrollBehavior='auto';
+  if(c)feed.scrollTop=c.offsetTop;
+  requestAnimationFrame(()=>{feed.style.scrollBehavior='';});
+}
 function debouncedSearch(){clearTimeout(S.searchTimer);S.searchTimer=setTimeout(applyFilters,300);$('search-clear-btn').style.display=$('search-input').value?'block':'none';}
 function clearSearch(){$('search-input').value='';$('search-clear-btn').style.display='none';applyFilters();}
 
 /* ============ Render ============ */
 function renderFeed(videos){
   const el=$('feed-view');
-  if(S.observer){S.observer.disconnect();S.observer=null;}
+  el.classList.toggle('grid-mode',GRID_TABS.includes(S.activeTab)&&!!S.paidGrid&&!!videos?.length);
+  el.querySelectorAll('video').forEach(x=>{try{x.pause();}catch(e){}});
+  setTimeout(queueCovers,1500);
+  if(S.observer){S.observer.disconnect();S.observer=null;}if(S.unloader){S.unloader.disconnect();S.unloader=null;}
   if(!videos?.length){
     const msg=S.activeTab==='follow'?'You are not following anyone yet.':S.activeTab==='paid'?'No paid videos available.':'No videos found.';
     el.innerHTML=`<div class="loader">${msg}</div>`;return;
   }
+  if(el.classList.contains('grid-mode')){
+    el.innerHTML=`<div class="paid-grid">${videos.map(v=>{
+      const pd=isPaid(v),locked=pd&&!isUnlocked(v);
+      return `<div class="grid-item ${locked?'paid-blur':''}" onclick="openPaidFromGrid(${jsa(v.id)})">
+        ${pd?`<div class="paid-corner">${locked?'💎 PAID':'🔓 UNLOCKED'}</div>`:''}
+        ${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" loading="lazy" alt="">`:(v.video_url&&!locked?`<video src="${esc(v.video_url)}#t=0.5" preload="metadata" muted playsinline></video>`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,#3a3a52,#16161f);"></div>`)}
+        <div class="grid-stats"><span>👁️ ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
+      </div>`;}).join('')}</div>`;
+    return;
+  }
   el.innerHTML=videos.map(v=>{
-    const liked=S.liked.has(v.id),followed=S.following.has(String(v.user_id)),initial=(v.user_name||'U')[0].toUpperCase();
+    const liked=S.liked.has(String(v.id)),followed=S.following.has(String(v.user_id)),initial=(v.user_name||'U')[0].toUpperCase();
     const paid=isPaid(v),unlocked=isUnlocked(v),rec=getUnlockRec(v.id);
     const showFollow=String(currentUser.id)!==String(v.user_id)&&!currentUser.isGuest;
     const poster=v.thumbnail_url||'';
     const avUrl=getAvatarUrl(v.user_id);
     const avatarInner = avUrl
-      ? `<img src="${esc(avUrl)}" alt="${initial}" onerror="this.style.display='none';this.parentElement.textContent='${initial}'">`
+      ? `<img src="${esc(avUrl)}" alt="" data-i="${esc(initial)}" onerror="this.parentElement.textContent=this.dataset.i">`
       : esc(initial);
     return `<div class="video-card" data-id="${v.id}">
       ${poster?`<img class="poster-img" src="${esc(poster)}" alt="">`:''}
@@ -846,8 +927,8 @@ function renderFeed(videos){
             <span class="progress-pill ${(rec.ads_count||0)>=REQUIRED_FULL_ADS?'done':''}">📺 Ads: ${rec.ads_count||0}/${REQUIRED_FULL_ADS}</span>
             <span class="progress-pill ${(rec.shares_count||0)>=REQUIRED_VALID_SHARES?'done':''}">🔗 Shares: ${rec.shares_count||0}/${REQUIRED_VALID_SHARES}</span>
           </div>
-          <button class="unlock-btn unlock-ad-btn" onclick="watchFullAdToUnlock('${v.id}')">▶ Watch Full Ad (${rec.ads_count||0}/${REQUIRED_FULL_ADS})</button>
-          <button class="unlock-btn unlock-share-btn" onclick="shareToUnlockPaidVideo('${v.id}')">🔗 Share (${rec.shares_count||0}/${REQUIRED_VALID_SHARES})</button>
+          <button class="unlock-btn unlock-ad-btn" onclick="watchFullAdToUnlock(${jsa(v.id)})">▶ Watch Full Ad (${rec.ads_count||0}/${REQUIRED_FULL_ADS})</button>
+          <button class="unlock-btn unlock-share-btn" onclick="shareToUnlockPaidVideo(${jsa(v.id)})">🔗 Share (${rec.shares_count||0}/${REQUIRED_VALID_SHARES})</button>
           <div class="share-note">Shares count only when unique users open your link.</div>
         </div>
       </div>`:''}
@@ -855,32 +936,32 @@ function renderFeed(videos){
       <div class="video-overlay">
         <div class="user-info">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div class="author-badge" onclick="openUserProfile('${esc(v.user_id)}','${esc(v.user_name)}','${esc(v.username||'')}')">
+            <div class="author-badge" onclick="openUserProfile(${jsa(v.user_id)},${jsa(v.user_name)},${jsa(v.username||'')})">
               <div class="avatar">${avatarInner}</div><div class="author-name">${esc(v.user_name)}</div>
             </div>
-            ${showFollow?`<button class="follow-btn ${followed?'following':''}" onclick="toggleFollow('${esc(v.user_id)}','${esc(v.user_name)}',this)">${followed?'Following':'+ Follow'}</button>`:''}
+            ${showFollow?`<button class="follow-btn ${followed?'following':''}" onclick="toggleFollow(${jsa(v.user_id)},${jsa(v.user_name)},this)">${followed?'Following':'+ Follow'}</button>`:''}
           </div>
           ${S.activeTab==='top'?`<div style="display:inline-flex;background:linear-gradient(135deg,rgba(255,107,0,.9),rgba(255,43,85,.9));color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:8px;width:fit-content;">🔥 ${v.views_count||0} views • ${v.likes_count||0} likes</div>`:''}
           <div class="caption">${esc(v.caption||'')}</div>
         </div>
         <div class="actions">
-          <button class="action-btn" onclick="toggleLike('${v.id}')" aria-label="Like">
+          <button class="action-btn" onclick="toggleLike(${jsa(v.id)})" aria-label="Like">
             <svg class="icon-svg ${liked?'liked':''}" id="heart-${v.id}" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             <span class="count-text" id="like-count-${v.id}">${v.likes_count||0}</span>
           </button>
-          <button class="action-btn" onclick="openCommentModal('${v.id}')" aria-label="Comments">
+          <button class="action-btn" onclick="openCommentModal(${jsa(v.id)})" aria-label="Comments">
             <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span class="count-text">${v.comments_count||0}</span>
+            <span class="count-text" id="comment-count-${v.id}">${v.comments_count||0}</span>
           </button>
-          <button class="action-btn" onclick="shareVideo('${v.id}')" aria-label="Share">
+          <button class="action-btn" onclick="shareVideo(${jsa(v.id)})" aria-label="Share">
             <svg class="icon-svg" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             <span class="count-text">Share</span>
           </button>
-          <button class="action-btn" onclick="reportVideo('${v.id}')" aria-label="Report">
+          <button class="action-btn" onclick="reportVideo(${jsa(v.id)})" aria-label="Report">
             <svg class="icon-svg" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <span class="count-text">Report</span>
           </button>
-          <button class="action-btn" id="mute-btn-${v.id}" onclick="toggleMute('${v.id}', event)" aria-label="Mute">
+          <button class="action-btn" id="mute-btn-${v.id}" onclick="toggleMute(${jsa(v.id)}, event)" aria-label="Mute">
             <svg class="icon-svg" id="mute-icon-${v.id}" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
             <span class="count-text" id="mute-text-${v.id}">Mute</span>
           </button>
@@ -891,7 +972,7 @@ function renderFeed(videos){
           <span><span id="time-current-${v.id}">0:00</span> / <span id="time-total-${v.id}">0:00</span></span>
           <span>${v.views_count||0} views</span>
         </div>
-        <div class="progress-wrapper" id="progress-wrapper-${v.id}" onmousedown="startDrag(event,'${v.id}')" ontouchstart="startDrag(event,'${v.id}')">
+        <div class="progress-wrapper" id="progress-wrapper-${v.id}" onmousedown="startDrag(event,${jsa(v.id)})" ontouchstart="startDrag(event,${jsa(v.id)})">
           <div class="progress-fill" id="progress-fill-${v.id}"></div>
           <div class="progress-thumb" id="progress-thumb-${v.id}"></div>
         </div>
@@ -903,23 +984,19 @@ function renderFeed(videos){
 
 /* ============ Single Click / Double Click handlers ============ */
 let tapTimer=null,lastTapTime=0,lastTapX=0,lastTapY=0;
-
 function attachVideoTapHandlers(video,vid){
-  video.addEventListener('pointerdown',(e)=>{
+  let sx=0,sy=0,st=0,down=false;
+  video.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sy=e.clientY;st=Date.now();});
+  video.addEventListener('pointercancel',()=>{down=false;});
+  video.addEventListener('pointerup',e=>{
+    if(!down)return;down=false;
+    if(Math.hypot(e.clientX-sx,e.clientY-sy)>12||Date.now()-st>500)return;
     const v=S.allVideos.find(x=>String(x.id)===String(vid));
     if(v&&!isUnlocked(v))return;
-    if(e.target.closest&&e.target.closest('button,a,.actions,.video-overlay,.paid-lock-overlay'))return;
-    const now=Date.now();
-    const x=e.clientX,y=e.clientY;
-    const dist=Math.hypot(x-lastTapX,y-lastTapY);
-    if(now-lastTapTime<300&&dist<60){
-      clearTimeout(tapTimer);tapTimer=null;lastTapTime=0;
-      handleDoubleTapLike(e,vid);
-      return;
-    }
-    lastTapTime=now;lastTapX=x;lastTapY=y;
-    clearTimeout(tapTimer);
-    tapTimer=setTimeout(()=>{togglePlay(video,vid);tapTimer=null;},300);
+    const now=Date.now(),dist=Math.hypot(e.clientX-lastTapX,e.clientY-lastTapY);
+    if(now-lastTapTime<300&&dist<60){clearTimeout(tapTimer);tapTimer=null;lastTapTime=0;handleDoubleTapLike(e,vid);return;}
+    lastTapTime=now;lastTapX=e.clientX;lastTapY=e.clientY;
+    clearTimeout(tapTimer);tapTimer=setTimeout(()=>{togglePlay(video,vid);tapTimer=null;},250);
   });
 }
 function handleDoubleTapLike(e,vid){
@@ -936,36 +1013,79 @@ function handleDoubleTapLike(e,vid){
   else{showToast('❤️ Liked',1000);}
 }
 
+/* ===== Playback controller ===== */
+const adEls=new Set();
+const adActive=()=>adEls.size>0||!!S.rewardedOpen;
+function holdPlayback(){
+  const cur=S.activeVid&&document.querySelector(`.video-card[data-id="${S.activeVid}"] video`);
+  if(cur&&!cur.paused)S.resumeVid=S.activeVid;
+  document.querySelectorAll('video').forEach(x=>x.pause());
+}
+function releasePlayback(){
+  if(adActive()||document.hidden)return;
+  const id=S.resumeVid;S.resumeVid=null;
+  if(!id||id!==S.activeVid)return;
+  const v=document.querySelector(`.video-card[data-id="${id}"] video`);
+  if(v&&v.getAttribute('src')&&!v.dataset.userPaused)startPlay(v,id);
+}
+function startPlay(video,vid){
+  vid=String(vid);S.activeVid=vid;
+  document.querySelectorAll('.video-card video').forEach(x=>{if(x!==video&&!x.paused)x.pause();});
+  video.muted=S.preferredMuted;if(!video.muted)video.volume=1;
+  const pr=video.play();
+  if(pr)pr.catch(err=>{if(err&&err.name==='NotAllowedError'){video.muted=true;video.play().catch(()=>{});updateMuteUI(vid,true);}});
+  updateMuteUI(vid,video.muted);
+}
+document.addEventListener('visibilitychange',()=>{document.hidden?holdPlayback():releasePlayback();});
+window.addEventListener('pagehide',holdPlayback);
+try{tg?.onEvent?.('deactivated',holdPlayback);tg?.onEvent?.('activated',releasePlayback);}catch(e){}
+const looksLikeAd=n=>{if(n.nodeType!==1)return false;if(n.tagName==='IFRAME')return true;const s=getComputedStyle(n);return s.position==='fixed'&&(parseInt(s.zIndex)||0)>=1000000;};
+const adMO=new MutationObserver(ms=>ms.forEach(m=>{
+  m.addedNodes.forEach(n=>{if(looksLikeAd(n)&&!adEls.has(n)){adEls.add(n);holdPlayback();}});
+  m.removedNodes.forEach(n=>{if(adEls.delete(n)&&!adActive())setTimeout(releasePlayback,300);});
+}));
+adMO.observe(document.documentElement,{childList:true});
+document.addEventListener('DOMContentLoaded',()=>adMO.observe(document.body,{childList:true}));
+if(document.body)adMO.observe(document.body,{childList:true});
+setInterval(()=>{
+  if(!adEls.size)return;let gone=false;
+  adEls.forEach(n=>{const st=n.isConnected&&getComputedStyle(n),r=n.isConnected&&n.getBoundingClientRect();
+    if(!n.isConnected||st.display==='none'||st.visibility==='hidden'||!r.width||!r.height){adEls.delete(n);gone=true;}});
+  if(gone&&!adActive())setTimeout(releasePlayback,300);
+},800);
+
+async function ensureSrc(video,vid){
+  if(!video||video.getAttribute('src'))return;
+  let u=video.dataset.src;
+  if(!u){try{const r=await sb.rpc('get_video_url',{v_id:String(vid)});u=r.data;}catch(e){}}
+  if(u){video.src=u;video.load();}
+}
 function setupAutoPlay(){
+  S.activeVid=null;
   if(S.observer)S.observer.disconnect();
   S.observer=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
+    entries.forEach(async e=>{
       const card=e.target,video=card.querySelector('video'),vid=card.getAttribute('data-id');
       const v=S.allVideos.find(x=>String(x.id)===String(vid));
       if(!video)return;
-      if(e.isIntersecting){
-        if(!video.src&&video.dataset.src){video.src=video.dataset.src;video.load();}
+      if(e.isIntersecting){S.activeVid=String(vid);
         if(v&&!isUnlocked(v)){video.pause();return;}
-        const savedMute=videoMuteState.has(vid)?videoMuteState.get(vid):S.preferredMuted;
-        video.muted=savedMute;
-        if(!video.muted)video.volume=1.0;
-        video.play().catch(()=>{
-          video.muted=true;videoMuteState.set(vid,true);S.preferredMuted=true;
-          updateMuteUI(vid,true);
-          video.play().catch(()=>{});
-        });
-        updateMuteUI(vid,video.muted);
+        if(!video.getAttribute('src'))await ensureSrc(video,vid);if(!video.getAttribute('src')||S.activeVid!==String(vid))return;
+        if(adActive()||document.hidden){S.resumeVid=String(vid);return;}
+        startPlay(video,vid);
         updateProgress(video,vid);
         if(vid&&!S.viewed.has(vid)){S.viewed.add(vid);recordView(vid);}
       }else{video.pause();}
     });
   },{threshold:0.6,root:$('feed-view')});
+  S.unloader=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)return;const vd=e.target.querySelector('video');if(vd&&vd.getAttribute('src')){vd.pause();vd.removeAttribute('src');vd.load();}}),{root:$('feed-view'),rootMargin:'200% 0px'});
   document.querySelectorAll('.video-card').forEach(c=>{
     const v=c.querySelector('video'),vid=c.getAttribute('data-id');
     attachVideoTapHandlers(v,vid);
     v.addEventListener('timeupdate',()=>{if(!S.dragging)updateProgress(v,vid);});
     v.addEventListener('loadedmetadata',()=>{const t=$(`time-total-${vid}`);if(t)t.innerText=fmtTime(v.duration);});
-    S.observer.observe(c);
+    v.addEventListener('play',()=>{if((S.activeVid&&S.activeVid!==String(vid))||adActive()||document.hidden)v.pause();});
+    S.observer.observe(c);S.unloader.observe(c);
   });
 }
 function updateProgress(v,vid){
@@ -984,15 +1104,16 @@ function startDrag(e,vid){
 /* 🔧 Mute/Unmute */
 function toggleMute(vid,e){
   if(e){e.stopPropagation();e.preventDefault();}
-  const card=document.querySelector(`.video-card[data-id="${vid}"]`);
-  const video=card?.querySelector('video');
-  if(!video)return;
-  video.muted=!video.muted;
-  if(!video.muted){video.volume=1.0;video.play().catch(()=>{});}
-  videoMuteState.set(vid,video.muted);
-  S.preferredMuted=video.muted;
-  updateMuteUI(vid,video.muted);
-  showToast(video.muted?'🔇 Muted':'🔊 Unmuted',1200);
+  const cur=document.querySelector(`.video-card[data-id="${vid}"] video`);
+  if(!cur)return;
+  S.preferredMuted=!cur.muted;
+  document.querySelectorAll('.video-card').forEach(c=>{
+    const v=c.querySelector('video');
+    if(v){v.muted=S.preferredMuted;if(!v.muted)v.volume=1;}
+    updateMuteUI(c.getAttribute('data-id'),S.preferredMuted);
+  });
+  if(!S.preferredMuted&&cur.paused&&!cur.dataset.userPaused&&!adActive())cur.play().catch(()=>{});
+  showToast(S.preferredMuted?'🔇 Muted':'🔊 Unmuted',1200);
 }
 function updateMuteUI(vid,muted){
   const btn=$(`mute-btn-${vid}`),icon=$(`mute-icon-${vid}`),text=$(`mute-text-${vid}`);
@@ -1032,14 +1153,7 @@ document.addEventListener('keydown',(e)=>{
     forceUnmuteIfMuted();
   }
 });
-let lastVolResize=0;
-window.addEventListener('resize',()=>{
-  const now=Date.now();
-  if(now-lastVolResize<300)return;
-  lastVolResize=now;
-  const anyPlaying=[...document.querySelectorAll('.video-card video')].some(v=>!v.paused);
-  if(anyPlaying)forceUnmuteIfMuted();
-});
+
 
 /* ============ Actions ============ */
 function togglePlay(video,vid){
@@ -1052,38 +1166,50 @@ function togglePlay(video,vid){
     return;
   }
   const ind=$(`indicator-${vid}`);
-  if(video.paused){video.play();ind.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>';}
-  else{video.pause();ind.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';}
+  if(video.paused){delete video.dataset.userPaused;video.muted=S.preferredMuted;if(!video.muted)video.volume=1;video.play().catch(()=>{});updateMuteUI(vid,video.muted);ind.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>';}
+  else{video.dataset.userPaused='1';video.pause();ind.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';}
   ind.classList.add('show');setTimeout(()=>ind.classList.remove('show'),600);
 }
+const likeBusy=new Set();
 async function toggleLike(vid){
   if(currentUser.isGuest)return showToast('Open inside Telegram to like!');
-  const heart=$(`heart-${vid}`),count=$(`like-count-${vid}`),v=S.allVideos.find(x=>x.id===vid);if(!v)return;
-  if(S.liked.has(vid)){
-    S.liked.delete(vid);heart?.classList.remove('liked');
-    const {error}=await sb.from('likes').delete().match({video_id:vid,user_id:currentUser.id});
-    if(!error){const {data}=await sb.from('videos').update({likes_count:Math.max(0,(v.likes_count||1)-1)}).eq('id',vid).select().maybeSingle();if(data){v.likes_count=data.likes_count;if(count)count.innerText=data.likes_count;}}
-  }else{
-    S.liked.add(vid);heart?.classList.add('liked');
-    const {error}=await sb.from('likes').insert({video_id:vid,user_id:currentUser.id});
-    if(!error){const {data}=await sb.from('videos').update({likes_count:(v.likes_count||0)+1}).eq('id',vid).select().maybeSingle();if(data){v.likes_count=data.likes_count;if(count)count.innerText=data.likes_count;}}
-  }
+  vid=String(vid);
+  const heart=$(`heart-${vid}`),count=$(`like-count-${vid}`),v=S.allVideos.find(x=>String(x.id)===vid);
+  if(!v||likeBusy.has(vid))return;
+  likeBusy.add(vid);
+  const was=S.liked.has(vid),base=v.likes_count||0,next=was?Math.max(0,base-1):base+1;
+  if(was)S.liked.delete(vid);else S.liked.add(vid);
+  heart?.classList.toggle('liked',!was);v.likes_count=next;if(count)count.innerText=next;
+  try{tg?.HapticFeedback?.impactOccurred('light');}catch(e){}
+  try{
+    const r=was?await sb.from('likes').delete().match({video_id:vid,user_id:currentUser.id}):await sb.from('likes').insert({video_id:vid,user_id:currentUser.id});
+    if(r.error)throw r.error;
+    
+  }catch(e){
+    if(was)S.liked.add(vid);else S.liked.delete(vid);
+    heart?.classList.toggle('liked',was);v.likes_count=base;if(count)count.innerText=base;
+    showToast('Failed. Try again.');
+  }finally{likeBusy.delete(vid);}
 }
 async function recordView(vid){
   seenThisSession.set(vid,true);
-  const v=S.allVideos.find(x=>x.id===vid);if(!v)return;
-  try{const {data,error}=await sb.rpc('record_view',{v_id:vid,u_id:currentUser.id});if(!error&&data!=null){v.views_count=data;return;}}catch(e){}
+  const v=S.allVideos.find(x=>String(x.id)===String(vid));if(!v)return;
+  try{const {data,error}=await sb.rpc('record_view',{v_id:String(vid)});if(!error&&data!=null){v.views_count=data;return;}}catch(e){}
   try{const {data}=await sb.from('videos').update({views_count:(v.views_count||0)+1}).eq('id',vid).select().maybeSingle();if(data)v.views_count=data.views_count;}catch(e){}
 }
+const followBusy=new Set();
 async function toggleFollow(uid,name,btn){
   if(currentUser.isGuest)return showToast('Open inside Telegram to follow!');
-  if(S.following.has(String(uid))){
-    S.following.delete(String(uid));btn.innerText='+ Follow';btn.classList.remove('following');
-    await sb.from('follows').delete().match({follower_id:currentUser.id,following_id:uid});
-  }else{
-    S.following.add(String(uid));btn.innerText='Following';btn.classList.add('following');
-    await sb.from('follows').insert({follower_id:currentUser.id,follower_name:currentUser.name,following_id:uid});
-  }
+  uid=String(uid);
+  if(followBusy.has(uid))return;followBusy.add(uid);
+  const was=S.following.has(uid);
+  const paint=f=>{if(f)S.following.add(uid);else S.following.delete(uid);btn.innerText=f?'Following':'+ Follow';btn.classList.toggle('following',f);};
+  paint(!was);
+  try{
+    const r=was?await sb.from('follows').delete().match({follower_id:currentUser.id,following_id:uid}):await sb.from('follows').insert({follower_id:currentUser.id,follower_name:currentUser.name,following_id:uid});
+    if(r.error&&r.error.code!=='23505')throw r.error;
+  }catch(e){paint(was);showToast('Follow failed: '+(e.message||'error'),3500);console.warn(e);}
+  finally{followBusy.delete(uid);}
 }
 function shareVideo(vid){
   const url=`https://t.me/${BOT_USERNAME}/app?startapp=video_${vid}`;
@@ -1101,7 +1227,7 @@ async function openCommentModal(vid){
   S.activeCommentVideoId=vid;$('comment-modal').classList.add('open');
   $('comment-list').innerHTML=`<div class="loader">Loading...</div>`;
   const {data}=await sb.from('comments').select('*').eq('video_id',vid).order('created_at');
-  $('comment-count-title').innerText=`(${data?.length||0})`;
+  $('comment-count-title').innerText=`(${data?.length||0})`;{const cc=$('comment-count-'+vid);if(cc)cc.innerText=data?.length||0;}
   if(!data?.length){$('comment-list').innerHTML=`<div style="text-align:center;color:var(--subtext-color);margin-top:30px;">No comments yet.</div>`;return;}
   $('comment-list').innerHTML=data.map(c=>`<div class="comment-item"><div class="comment-avatar">${esc((c.user_name||'U')[0].toUpperCase())}</div><div class="comment-body"><div class="comment-user">${esc(c.user_name)}</div><div class="comment-text">${esc(c.comment_text)}</div></div></div>`).join('');
 }
@@ -1128,8 +1254,8 @@ async function openUserProfile(uid,name,username,isSelf=false){
   const userVideos=S.allVideos.filter(v=>String(v.user_id)===String(uid)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   const totalLikes=userVideos.reduce((s,v)=>s+(v.likes_count||0),0);
   const totalViews=userVideos.reduce((s,v)=>s+(v.views_count||0),0);
-  const {data:followers}=await sb.from('follows').select('*').eq('following_id',uid);
-  const fc=followers?.length||0,isF=S.following.has(String(uid));
+  const {count:fcnt}=await sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',uid);
+  const fc=fcnt||0,isF=S.following.has(String(uid));
   const initial=(name||'U')[0].toUpperCase();
   if(isSelf)await loadReferralCount();
   // Avatar URL
@@ -1144,7 +1270,7 @@ async function openUserProfile(uid,name,username,isSelf=false){
     }
   }
   const avatarInner = avatarUrl
-    ? `<img src="${esc(avatarUrl)}" alt="${initial}" onerror="this.style.display='none';this.parentElement.textContent='${initial}'">`
+    ? `<img src="${esc(avatarUrl)}" alt="" data-i="${esc(initial)}" onerror="this.parentElement.textContent=this.dataset.i">`
     : esc(initial);
   p.innerHTML=`
     ${!isSelf?`<button class="back-btn" onclick="showFeed()">← Back to Feed</button>`:''}
@@ -1157,7 +1283,7 @@ async function openUserProfile(uid,name,username,isSelf=false){
       <input type="file" id="avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarSelect(event)">
       <h2 style="margin-bottom:4px;">${esc(name)}</h2>
       <p style="color:var(--subtext-color);font-size:13.5px;margin-bottom:6px;">@${esc(username||'user')}</p>
-      ${!isSelf&&!currentUser.isGuest?`<button class="follow-btn ${isF?'following':''}" onclick="toggleFollow('${esc(uid)}','${esc(name)}',this)" style="margin-top:8px;padding:8px 24px;font-size:13.5px;">${isF?'Following':'+ Follow'}</button>`:''}
+      ${!isSelf&&!currentUser.isGuest?`<button class="follow-btn ${isF?'following':''}" onclick="toggleFollow(${jsa(uid)},${jsa(name)},this)" style="margin-top:8px;padding:8px 24px;font-size:13.5px;">${isF?'Following':'+ Follow'}</button>`:''}
       <div class="profile-stats">
         <div class="stat-box"><span>${userVideos.length}</span><small>Videos</small></div>
         <div class="stat-box" ${isSelf?`onclick="openFollowersModal()" style="cursor:pointer;"`:''}><span style="${isSelf?'color:var(--blue-color);text-decoration:underline;':''}">${fc}</span><small>${isSelf?'Followers 🔍':'Followers'}</small></div>
@@ -1169,17 +1295,18 @@ async function openUserProfile(uid,name,username,isSelf=false){
     <div class="video-grid">
       ${userVideos.length?userVideos.map(v=>{
         const locked=isPaid(v)&&!isUnlocked(v);
-        return `<div class="grid-item ${locked?'paid-blur':''}" onclick="playSingleFromProfile('${v.id}')">
+        return `<div class="grid-item ${locked?'paid-blur':''}" onclick="playSingleFromProfile(${jsa(v.id)})">
           ${isPaid(v)?`<div class="paid-corner">🔒 PAID</div>`:''}
-          ${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="">`:`<video src="${esc(v.video_url)}#t=0.001" preload="metadata" muted playsinline></video>`}
+          ${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="">`:(locked||!v.video_url?`<div style="width:100%;height:100%;background:linear-gradient(135deg,#3a3a52,#16161f);"></div>`:`<video src="${esc(v.video_url)}#t=0.001" preload="metadata" muted playsinline></video>`)}
           <div class="grid-stats"><span>${isPaid(v)?'💎 Paid':'🌐 Free'}</span><span>👁️ ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
-          ${String(uid)===currentUser.id?`<button class="delete-btn" onclick="event.stopPropagation();deleteVideo('${v.id}')">Delete</button>`:''}
+          ${String(uid)===currentUser.id?`<button class="delete-btn" onclick="event.stopPropagation();deleteVideo(${jsa(v.id)})">Delete</button>`:''}
         </div>`;
       }).join(''):'<p style="grid-column:span 3;text-align:center;color:var(--subtext-color);margin-top:30px;">No videos yet</p>'}
     </div>`;
 }
 function playSingleFromProfile(videoId){
   showFeed();
+  if(GRID_TABS.includes(S.activeTab)&&S.paidGrid){S.paidGrid=false;applyFilters();}
   let idx=S.filteredVideos.findIndex(v=>String(v.id)===String(videoId));
   if(idx===-1){
     idx=S.allVideos.findIndex(v=>String(v.id)===String(videoId));
@@ -1241,6 +1368,61 @@ function handleFileSelect(e){
   if(f.size>25*1024*1024){showToast('Max 25 MB!');e.target.value='';return;}
   $('file-label').innerHTML=`✅ ${esc(f.name)} (${(f.size/1048576).toFixed(2)} MB)`;
 }
+function makeCover(src,isUrl){
+  return new Promise(res=>{
+    const v=document.createElement('video'),u=isUrl?src:URL.createObjectURL(src);
+    let fin=false;
+    const done=b=>{if(fin)return;fin=true;if(!isUrl)URL.revokeObjectURL(u);v.removeAttribute('src');res(b);};
+    v.muted=true;v.playsInline=true;v.preload='auto';
+    if(isUrl)v.crossOrigin='anonymous';
+    v.onloadeddata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/2);};
+    v.onseeked=()=>{try{const w=480,h=Math.round(w*v.videoHeight/v.videoWidth)||854,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(v,0,0,w,h);c.toBlob(done,'image/jpeg',.8);}catch(e){done(null);}};
+    v.onerror=()=>done(null);
+    v.src=u;setTimeout(()=>done(null),isUrl?20000:8000);
+  });
+}
+const coverTried=new Set(),coverQ=[];let coverBusy=false;
+function queueCovers(){
+  if(currentUser.isGuest||!TG_JWT)return;
+  S.allVideos.forEach(v=>{const id=String(v.id);if(!v.thumbnail_url&&!coverTried.has(id)&&coverTried.size<40){coverTried.add(id);coverQ.push(v);}});
+  runCoverQ();
+}
+async function runCoverQ(){
+  if(coverBusy)return;coverBusy=true;
+  while(coverQ.length){
+    const v=coverQ.shift();
+    try{
+      let u=v.video_url;
+      if(!u){const r=await sb.rpc('get_video_url',{v_id:String(v.id)});u=r.data;}
+      if(!u)continue;
+      const blob=await makeCover(u,true);
+      if(!blob)continue;
+      const path=`${currentUser.id}_${Date.now()}_${v.id}.jpg`;
+      const up=await sb.storage.from('covers').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+      const url=sb.storage.from('covers').getPublicUrl(path).data.publicUrl;
+      const r2=await sb.rpc('set_cover',{v_id:String(v.id),cover_url:url});if(r2.error)throw r2.error;
+      v.thumbnail_url=url;applyCoverToDom(v);
+    }catch(e){console.warn('cover failed',e);}
+  }
+  coverBusy=false;
+}
+function applyCoverToDom(v){
+  const id=String(v.id);
+  document.querySelectorAll(`.grid-item[onclick*="${id}"]`).forEach(g=>{
+    const ph=g.querySelector(':scope>div[style*="gradient"],:scope>video');
+    if(ph){const im=document.createElement('img');im.src=v.thumbnail_url;im.loading='lazy';im.alt='';ph.replaceWith(im);}
+  });
+  const c=document.querySelector(`.video-card[data-id="${id}"]`);
+  if(c&&!c.querySelector('.poster-img')){const im=document.createElement('img');im.className='poster-img';im.src=v.thumbnail_url;im.alt='';c.prepend(im);const vd=c.querySelector('video');if(vd)vd.poster=v.thumbnail_url;}
+}
+async function uploadCover(file){
+  try{
+    const b=await makeCover(file);if(!b)return null;
+    const path=`${currentUser.id}_${Date.now()}.jpg`;
+    const {error}=await sb.storage.from('covers').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;
+    return sb.storage.from('covers').getPublicUrl(path).data.publicUrl;
+  }catch(e){return null;}
+}
 function uploadVideo(){
   if(currentUser.isGuest)return showToast('Open inside Telegram!');
   const f=$('video-input').files[0];if(!f)return showToast('Select a video first!');
@@ -1260,12 +1442,12 @@ function uploadVideo(){
       if(xhr.status!==200)throw new Error('HTTP '+xhr.status);
       const res=JSON.parse(xhr.responseText);if(!res.success)throw new Error(res.error||'Upload failed');
       pb.innerText='Saving...';
-      const {error}=await sb.from('videos').insert({user_id:currentUser.id,user_name:currentUser.name,username:currentUser.username,caption,video_url:res.videoUrl,thumbnail_url:res.thumbnailUrl||null,is_paid:isPaidV,likes_count:0,views_count:0});
+      const {error}=await sb.from('videos').insert({user_id:currentUser.id,user_name:currentUser.name,username:currentUser.username,caption,video_url:res.videoUrl,thumbnail_url:res.thumbnailUrl||await uploadCover(f)||null,is_paid:isPaidV});
       if(error)throw new Error(error.message);
       btn.disabled=false;btn.innerText='Post';pc.style.display='none';pb.style.width='0%';pb.innerText='0%';
       closeUploadModal();$('video-input').value='';$('caption-input').value='';$('file-label').innerHTML='Select Video (Max 25 MB)';$('public-video-radio').checked=true;syncUploadAccessUI();
       showToast('Video uploaded successfully! 🎉');
-      homeRefreshCount++;
+      homeRefreshCount++;_rm.clear();
       await loadVideos();
       showFeed();
     }catch(err){showToast('Error: '+err.message);btn.disabled=false;btn.innerText='Post';pc.style.display='none';}
@@ -1281,6 +1463,8 @@ function restoreTheme(){if(localStorage.getItem('mv_theme')==='light'){document.
 
 /* ============ Init ============ */
 (async function init(){
+  await ageGate();
+  await tgLogin();
   restoreTheme();
   syncTopTabsVisibility();
   syncUploadAccessUI();
@@ -1292,8 +1476,8 @@ function restoreTheme(){if(localStorage.getItem('mv_theme')==='light'){document.
   showChannelAd();
   showChannelWelcomeOnce();
   setupInAppAds();
-  console.log('🚀 Mini Video v9.1.4 loaded');
+  console.log('🚀 Mini Video v9.1.5 loaded');
 })();
 </script>
 </body>
-          </html>
+</html>
