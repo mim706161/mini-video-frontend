@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mini Video — Neon Glass v10.1</title>
+<title>Video Hub — Neon Glass v10.1</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
-<script src="//libtl.com/sdk.js" data-zone="12214110" data-sdk="show_12214110"></script>
 <link rel="preconnect" href="https://rkkuzkwfderknxpenyni.supabase.co" crossorigin>
+<script src="//libtl.com/sdk.js" data-zone="12214110" data-sdk="show_12214110"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;}
 :root{
@@ -133,7 +133,7 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .grid-item.paid-blur img,.grid-item.paid-blur video{filter:blur(9px) saturate(1.25);transform:scale(1.14);}
 .grid-item .paid-corner{position:absolute;top:6px;left:6px;z-index:3;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:9px;font-weight:900;padding:3px 7px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.45);}
 .grid-item .paid-corner.unlocked{background:rgba(48,209,88,.9);color:#000;}
-.grid-item.paid-blur::after{content:"🔒";position:absolute;bottom:6px;right:6px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(7,11,24,.78);border:1px solid rgba(255,214,10,.6);z-index:4;pointer-events:none;}
+.grid-item.is-locked-card::after{content:"🔒 Unlock";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;padding:6px 12px;border-radius:999px;background:rgba(7,11,24,.78);border:1px solid rgba(255,214,10,.75);color:#ffd60a;font-size:11px;font-weight:800;letter-spacing:.2px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap;}
 .grid-stats{position:absolute;bottom:5px;left:5px;font-size:10px;color:#fff;padding:3px 6px;border-radius:8px;background:rgba(7,11,24,.75);display:flex;gap:5px;z-index:3;}
 .delete-btn{position:absolute;top:5px;right:5px;background:#ff2b55;color:#fff;border:none;border-radius:8px;padding:4px 8px;font-size:10px;cursor:pointer;font-weight:700;z-index:5;}
 
@@ -206,13 +206,23 @@ input:checked + .slider:before{transform:translateX(22px);}
 .loader,.error-state{text-align:center;padding:50px 20px;color:var(--subtext-color);font-size:14px;}
 .retry-btn{margin-top:12px;padding:10px 22px;border-radius:14px;border:none;background:var(--neon-grad);color:#fff;font-weight:700;cursor:pointer;}
 .back-btn{background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-color);padding:8px 14px;border-radius:12px;margin-bottom:10px;cursor:pointer;font-weight:700;}
+
+.member-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;}
+.member-card{background:linear-gradient(135deg,rgba(255,214,10,.14),rgba(123,47,247,.18));border:1px solid rgba(255,214,10,.45);border-radius:18px;padding:14px;margin-bottom:12px;}
+.plan-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;}
+.plan-box{background:var(--glass-bg);border:1.5px solid var(--glass-border);border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.plan-box.featured{border-color:rgba(255,214,10,.75);background:linear-gradient(135deg,rgba(255,214,10,.12),rgba(0,198,255,.1));}
+.plan-price{font-size:16px;font-weight:900;color:var(--gold-color);}
+.plan-btn{padding:9px 14px;border-radius:12px;border:none;background:var(--neon-grad);color:#fff;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap;}
+.plan-btn.gold{background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;}
+
 </style>
 </head>
 <body>
 
 <div id="splash-screen">
   <div class="splash-logo"><svg width="44" height="44" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
-  <div class="splash-title">Mini Video</div>
+  <div class="splash-title">Video Hub</div>
   <div class="splash-sub">Watch • Share • Earn</div>
   <div class="splash-pill">Loading Amazing Videos...</div>
 </div>
@@ -241,13 +251,14 @@ input:checked + .slider:before{transform:translateX(22px);}
   <button class="drawer-item" onclick="toggleDrawer(false);openMyProfile()">👤 Profile</button>
   <button class="drawer-item" onclick="toggleDrawer(false);showFeed();switchFeedTab('follow')">👥 Following</button>
   <button class="drawer-item" onclick="toggleDrawer(false);showFeed();switchFeedTab('paid')">💎 Paid Videos</button>
+  <button class="drawer-item" onclick="toggleDrawer(false);openMembershipModal()">👑 VIP Membership</button>
   <button class="drawer-item" onclick="toggleDrawer(false);openMonetizationModal()">🪙 Wallet & Tools</button>
   <button class="drawer-item" onclick="toggleDrawer(false);$('settings-modal').classList.add('open')">⚙️ Settings</button>
   <button class="drawer-item" onclick="toggleDrawer(false);openChannel()">📢 Official Channel</button>
   <button class="drawer-item" onclick="toggleDrawer(false);shareReferralLink()">🔗 Share App</button>
   <div class="drawer-promo">
     <div class="brand-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
-    <div><div style="font-weight:800;font-size:13px;">Mini Video</div><div style="font-size:11px;color:var(--subtext-color);">Watch • Share • Earn</div></div>
+    <div><div style="font-weight:800;font-size:13px;">Video Hub</div><div style="font-size:11px;color:var(--subtext-color);">Watch • Share • Earn</div></div>
   </div>
 </aside>
 
@@ -256,10 +267,10 @@ input:checked + .slider:before{transform:translateX(22px);}
     <button class="icon-circle-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
     <div class="brand-wrap" onclick="showFeed()">
       <div class="brand-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
-      <span class="brand-name">Mini Video</span>
+      <span class="brand-name">Video Hub</span>
     </div>
     <button class="icon-circle-btn" onclick="toggleSearchBox()" aria-label="Search">🔍</button>
-    <button class="icon-circle-btn" onclick="openChannel()" aria-label="Channel">🔔<span class="badge-dot">3</span></button>
+    <button class="icon-circle-btn" id="notif-btn" onclick="openNotificationsModal()" aria-label="Notifications">🔔<span class="badge-dot" id="notif-badge" style="display:none;">0</span></button>
   </div>
   <div class="search-box-expand" id="search-box-expand">
     <input type="text" id="search-input" class="search-input" placeholder="Search videos or creators..." oninput="debouncedSearch()">
@@ -316,7 +327,7 @@ input:checked + .slider:before{transform:translateX(22px);}
     <div class="settings-item"><span>🌞 Appearance (Light Mode)</span><label class="switch"><input type="checkbox" id="theme-toggle" onchange="toggleTheme(this)"><span class="slider"></span></label></div>
     <div class="settings-item" onclick="closeModal('settings-modal');openChannel()" style="cursor:pointer;"><span>📢 Official Channel</span><span style="color:var(--blue-color);">Join ›</span></div>
     <div class="settings-item" onclick="closeModal('settings-modal');openMonetizationModal()" style="cursor:pointer;"><span>🪙 Wallet & Tools</span><span style="color:var(--gold-color);">Open ›</span></div>
-    <div class="settings-item"><span>ℹ️ About App</span><span style="color:var(--subtext-color);font-size:12.5px;">Mini Video v10.1</span></div>
+    <div class="settings-item"><span>ℹ️ About App</span><span style="color:var(--subtext-color);font-size:12.5px;">Video Hub v10.1</span></div>
   </div>
 </div>
 
@@ -357,7 +368,7 @@ input:checked + .slider:before{transform:translateX(22px);}
         </label>
       </div>
       <div id="paid-option-hint" style="display:none;margin-top:8px;padding:10px;border-radius:12px;background:rgba(123,47,247,.16);border:1px solid rgba(123,47,247,.4);font-size:11.5px;color:#e9d5ff;">
-        <b>💎 Paid Video selected:</b> Watch <b>3 full ads</b> OR invite <b>10 unique visitors</b> to unlock.
+        <b>💎 Paid Video selected:</b> Non-VIP watches <b>3 full ads</b> OR invites <b>10 visitors</b>. VIP has <b>no ads</b>.
       </div>
     </div>
     <div class="progress-container" id="progress-container"><div class="progress-bar" id="progress-bar">0%</div></div>
@@ -365,6 +376,71 @@ input:checked + .slider:before{transform:translateX(22px);}
       <button class="btn btn-cancel" onclick="cancelUpload()">Cancel</button>
       <button class="btn btn-post" id="post-btn" onclick="uploadVideo()">🚀 Upload</button>
     </div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="membership-modal">
+  <div class="modal-content">
+    <div class="settings-title">👑 VIP Membership <button class="comment-close" onclick="closeModal('membership-modal')">✕</button></div>
+    <div class="member-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:12px;color:var(--subtext-color);">Current Status</div>
+          <div id="membership-status-txt" style="font-size:18px;font-weight:900;margin-top:2px;">Free Account</div>
+        </div>
+        <span id="membership-expiry-badge" style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.1);">Inactive</span>
+      </div>
+      <div style="font-size:12px;color:var(--subtext-color);margin-top:8px;">VIP    <b>Paid  </b>, <b>Unlock    </b>   <b>VIP </b></div>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-box">
+        <div>
+          <div style="font-weight:800;font-size:14px;">7 Days VIP</div>
+          <div style="font-size:11.5px;color:var(--subtext-color);">Unlock all Paid videos</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="plan-price">⭐ 50</div>
+          <button class="plan-btn" onclick="activateMembership('7d',7,50)">Activate</button>
+        </div>
+      </div>
+      <div class="plan-box featured">
+        <div>
+          <div style="font-weight:800;font-size:14px;">30 Days VIP <span class="member-badge">POPULAR</span></div>
+          <div style="font-size:11.5px;color:var(--subtext-color);"> Paid  + Priority Access</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="plan-price">⭐ 150</div>
+          <button class="plan-btn gold" onclick="activateMembership('30d',30,150)">Activate</button>
+        </div>
+      </div>
+      <div class="plan-box">
+        <div>
+          <div style="font-weight:800;font-size:14px;">Lifetime VIP</div>
+          <div style="font-size:11.5px;color:var(--subtext-color);">   VIP</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="plan-price">⭐ 450</div>
+          <button class="plan-btn" onclick="activateMembership('life',36500,450)">Activate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="notifications-modal">
+  <div class="modal-content">
+    <div class="settings-title">🔔 Notifications <div style="display:flex;gap:8px;align-items:center;"><button class="ref-btn secondary" style="padding:6px 10px;font-size:11px;" onclick="markAllNotificationsRead()">Mark read</button><button class="comment-close" onclick="closeModal('notifications-modal')">✕</button></div></div>
+    <div class="comment-list" id="notifications-list"><div class="loader">Loading notifications...</div></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="inbox-modal">
+  <div class="modal-content">
+    <div class="settings-title">📢 Channel Updates (@videohub4u) <div style="display:flex;gap:8px;align-items:center;"><button class="ref-btn primary" style="padding:6px 10px;font-size:11px;" onclick="openChannelLink()">Open</button><button class="comment-close" onclick="closeModal('inbox-modal')">✕</button></div></div>
+    <div style="font-size:12px;color:var(--subtext-color);margin-bottom:10px;">New posts from the channel appear here via Webhook → Supabase <code>channel_updates</code>.</div>
+    <div class="comment-list" id="channel-updates-list"><div class="loader">Loading channel updates...</div></div>
   </div>
 </div>
 
@@ -384,14 +460,14 @@ input:checked + .slider:before{transform:translateX(22px);}
   <button class="nav-btn active" id="nav-home" onclick="showFeed();switchFeedTab('home')">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span>
   </button>
-  <button class="nav-btn" onclick="showFeed();switchFeedTab('top')">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Shorts</span>
+  <button class="nav-btn" id="nav-vip" onclick="openMembershipModal()">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8l4 10h12l4-10-5 4-5-6-5 6-5-4z"/><path d="M6 20h12"/></svg><span>VIP</span>
   </button>
   <button class="add-btn" onclick="openUploadModal()" aria-label="Upload">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
   </button>
-  <button class="nav-btn" onclick="openChannel()">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>Inbox</span>
+  <button class="nav-btn" id="nav-inbox" onclick="openInboxModal()" style="position:relative;">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>Inbox</span><span class="badge-dot" id="inbox-badge" style="display:none;top:2px;right:6px;">0</span>
   </button>
   <button class="nav-btn" id="nav-profile" onclick="openMyProfile()">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span>
@@ -431,14 +507,83 @@ async function tgLogin(){if(!tg?.initData)return;try{const r=await fetch(SUPABAS
 
 const MT_FN=(document.querySelector('script[data-sdk]')||{dataset:{}}).dataset.sdk||'';
 function monetagReady(){return !!MT_FN&&typeof window[MT_FN]==='function';}
-function setupInAppAds(){if(!monetagReady())return;try{window[MT_FN]({type:'inApp',inAppSettings:{frequency:2,capping:0.1,interval:30,timeout:5,everyPage:false}}).catch(()=>{});}catch(e){}}
-async function showRewardedAd(ymid){try{await window[MT_FN]({ymid});return true;}catch(e1){try{await window[MT_FN]({type:'pop',ymid});return true;}catch(e2){return false;}}}
+function setupInAppAds(){if(hasActiveMembership())return;if(!monetagReady())return;try{window[MT_FN]({type:'inApp',inAppSettings:{frequency:2,capping:0.1,interval:30,timeout:5,everyPage:false}}).catch(()=>{});}catch(e){}}
+async function showRewardedAd(ymid){if(hasActiveMembership())return true;try{await window[MT_FN]({ymid});return true;}catch(e1){try{await window[MT_FN]({type:'pop',ymid});return true;}catch(e2){return false;}}}
 
 function isPaid(v){return !!(v.is_paid||v.is_premium||/\[(paid|premium|vip)\]/i.test(v.caption||''));}
-function isUnlocked(v){if(!isPaid(v)||String(v.user_id)===currentUser.id)return true;return !!(S.unlocks[v.id]?.unlocked);}
+function isUnlocked(v){if(!isPaid(v)||String(v.user_id)===currentUser.id||hasActiveMembership())return true;return !!(S.unlocks[v.id]?.unlocked);}
+
+S.membership = null;
+function hasActiveMembership(){
+  const m = S.membership;
+  if(!m) return false;
+  if(m.plan === 'life') return true;
+  return Number(m.expires_at || 0) > Date.now();
+}
+function loadMembershipLocal(){
+  try{
+    const raw = localStorage.getItem('mv_membership_' + currentUser.id);
+    if(raw) S.membership = JSON.parse(raw);
+  }catch(e){}
+}
+async function syncMembershipFromDB(){
+  loadMembershipLocal();
+  if(currentUser.isGuest) return updateMembershipUI();
+  try{
+    const {data} = await sb.from('memberships').select('*').eq('user_id', currentUser.id).maybeSingle();
+    if(data && data.expires_at){
+      const exp = new Date(data.expires_at).getTime();
+      if(exp > Date.now() || data.plan === 'life'){
+        S.membership = {plan: data.plan || '30d', expires_at: data.plan === 'life' ? 0 : exp, stars: data.stars || 0};
+        localStorage.setItem('mv_membership_' + currentUser.id, JSON.stringify(S.membership));
+      }
+    }
+  }catch(e){}
+  updateMembershipUI();
+}
+function updateMembershipUI(){
+  const active = hasActiveMembership();
+  const st = $('membership-status-txt'), ex = $('membership-expiry-badge');
+  if(st) st.textContent = active ? (S.membership.plan === 'life' ? 'Lifetime VIP' : 'Active VIP Member') : 'Free Account';
+  if(ex){
+    if(!active){ ex.textContent = 'Inactive'; ex.style.background = 'rgba(255,255,255,.1)'; ex.style.color = '#fff'; }
+    else if(S.membership.plan === 'life'){ ex.textContent = 'Lifetime'; ex.style.background = 'rgba(255,214,10,.25)'; ex.style.color = '#ffd60a'; }
+    else {
+      const d = new Date(S.membership.expires_at);
+      ex.textContent = 'Until ' + d.toLocaleDateString();
+      ex.style.background = 'rgba(48,209,88,.25)';
+      ex.style.color = '#4ade80';
+    }
+  }
+}
+function openMembershipModal(){
+  updateMembershipUI();
+  $('membership-modal').classList.add('open');
+}
+async function activateMembership(plan, days, stars){
+  if(currentUser.isGuest) return showToast('Open inside Telegram to activate membership!');
+  const expiresAt = plan === 'life' ? 0 : Date.now() + days * 86400000;
+  const record = {plan, expires_at: expiresAt, stars, activated_at: Date.now()};
+  S.membership = record;
+  localStorage.setItem('mv_membership_' + currentUser.id, JSON.stringify(record));
+  try{
+    await sb.from('memberships').upsert({
+      user_id: currentUser.id,
+      plan,
+      stars,
+      expires_at: plan === 'life' ? '2099-12-31T23:59:59Z' : new Date(expiresAt).toISOString()
+    }, {onConflict: 'user_id'});
+  }catch(e){}
+  updateMembershipUI();
+  applyFilters();
+  showToast('👑 VIP Membership activated!');
+  closeModal('membership-modal');
+}
+
 function getUnlockRec(vid){return S.unlocks[vid]||{ads_count:0,shares_count:0,unlocked:false};}
 async function loadUnlocks(){try{const {data}=await sb.from('unlock_progress').select('*').eq('user_id',currentUser.id);S.unlocks={};(data||[]).forEach(r=>S.unlocks[r.video_id]=r);}catch(e){}}
 async function watchFullAdToUnlock(vid){
+  if(hasActiveMembership()){updateCardLock(vid);return showToast('👑 VIP Active — No ads needed!');}
   if(currentUser.isGuest)return showToast('Open inside Telegram to unlock!');
   if(!monetagReady())return showToast('Ad system not ready.');
   vid=String(vid);const tk=await sb.rpc('new_ad_token',{v_id:vid});if(tk.error||!tk.data)return showToast('Try again later.');
@@ -494,7 +639,7 @@ function renderFeed(videos){
     el.innerHTML=`<div class="paid-grid">${videos.map((v,i)=>{
       const pd=isPaid(v),locked=pd&&!isUnlocked(v);
       const badge=pd?(locked?'🔒 PAID':'🔓 PAID'):'';
-      return `<div class="grid-item" onclick="openPaidFromGrid(${jsa(v.id)})">
+      return `<div class="grid-item ${locked?'is-locked-card':''}" onclick="openPaidFromGrid(${jsa(v.id)})">
         ${pd?`<div class="paid-corner ${locked?'':'unlocked'}">${badge}</div>`:''}
         ${renderGridMedia(v,locked,i<9)}
         <div class="grid-stats"><span>${pd?'💎':'🌐'}</span><span>👁 ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
@@ -507,7 +652,7 @@ function renderFeed(videos){
     return `<div class="video-card" data-id="${v.id}">
       ${v.thumbnail_url?`<img class="poster-img" src="${esc(v.thumbnail_url)}" alt="">`:''}
       <video data-src="${esc(v.video_url)}" loop playsinline preload="none" poster="${esc(v.thumbnail_url||'')}" data-video-id="${v.id}"></video>
-      ${paid?`<div class="paid-lock-overlay" style="display:${locked?'flex':'none'};"><div class="paid-lock-card"><span class="paid-badge">${locked?'🔒 Paid Video':'🔓 Paid Unlocked'}</span><h4 style="margin-bottom:6px;">Unlock to Watch</h4><p style="font-size:12px;color:var(--subtext-color);">Watch ${REQUIRED_FULL_ADS} full ads OR invite ${REQUIRED_VALID_SHARES} visitors.</p><button class="unlock-btn unlock-ad-btn" onclick="watchFullAdToUnlock(${jsa(v.id)})">▶ Watch Full Ad (${rec.ads_count||0}/${REQUIRED_FULL_ADS})</button><button class="unlock-btn unlock-share-btn" onclick="shareToUnlockPaidVideo(${jsa(v.id)})">🔗 Share (${rec.shares_count||0}/${REQUIRED_VALID_SHARES})</button></div></div>`:''}
+      ${paid?`<div class="paid-lock-overlay" style="display:${locked?'flex':'none'};"><div class="paid-lock-card"><span class="paid-badge">${locked?'🔒 Paid Video':'🔓 Paid Unlocked'}</span><h4 style="margin-bottom:6px;">Unlock to Watch</h4><p style="font-size:12px;color:var(--subtext-color);">Watch ${REQUIRED_FULL_ADS} full ads OR invite ${REQUIRED_VALID_SHARES} visitors — or skip ads with VIP.</p><button class="unlock-btn unlock-ad-btn" onclick="watchFullAdToUnlock(${jsa(v.id)})">▶ Watch Full Ad (${rec.ads_count||0}/${REQUIRED_FULL_ADS})</button><button class="unlock-btn unlock-share-btn" onclick="shareToUnlockPaidVideo(${jsa(v.id)})">🔗 Share (${rec.shares_count||0}/${REQUIRED_VALID_SHARES})</button><button class="unlock-btn" style="background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;" onclick="openMembershipModal()">👑 VIP (No Ads)</button></div></div>`:''}
       <div class="play-pause-indicator" id="indicator-${v.id}"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
       <div class="video-overlay">
         <div class="user-info">
@@ -576,19 +721,43 @@ async function runCoverQ(){
 }
 
 function toggleMute(vid,e){if(e)e.stopPropagation();S.preferredMuted=!S.preferredMuted;document.querySelectorAll('video').forEach(v=>v.muted=S.preferredMuted);showToast(S.preferredMuted?'🔇 Muted':'🔊 Unmuted',1200);}
-async function toggleLike(vid){if(currentUser.isGuest)return showToast('Open inside Telegram to like!');vid=String(vid);const was=S.liked.has(vid),v=S.allVideos.find(x=>String(x.id)===vid);if(!v)return;if(was)S.liked.delete(vid);else S.liked.add(vid);v.likes_count=Math.max(0,(v.likes_count||0)+(was?-1:1));$(`heart-${vid}`)?.classList.toggle('liked',!was);if($(`like-count-${vid}`))$(`like-count-${vid}`).innerText=v.likes_count;was?await sb.from('likes').delete().match({video_id:vid,user_id:currentUser.id}):await sb.from('likes').insert({video_id:vid,user_id:currentUser.id});}
-async function toggleFollow(uid,name,btn){if(currentUser.isGuest)return showToast('Open inside Telegram to follow!');uid=String(uid);const was=S.following.has(uid);if(was)S.following.delete(uid);else S.following.add(uid);btn.innerText=was?'Follow':'Following';btn.classList.toggle('following',!was);was?await sb.from('follows').delete().match({follower_id:currentUser.id,following_id:uid}):await sb.from('follows').insert({follower_id:currentUser.id,following_id:uid});}
+async function toggleLike(vid){if(currentUser.isGuest)return showToast('Open inside Telegram to like!');vid=String(vid);const was=S.liked.has(vid),v=S.allVideos.find(x=>String(x.id)===vid);if(!v)return;if(was)S.liked.delete(vid);else S.liked.add(vid);v.likes_count=Math.max(0,(v.likes_count||0)+(was?-1:1));$(`heart-${vid}`)?.classList.toggle('liked',!was);if($(`like-count-${vid}`))$(`like-count-${vid}`).innerText=v.likes_count;was?await sb.from('likes').delete().match({video_id:vid,user_id:currentUser.id}):(await sb.from('likes').insert({video_id:vid,user_id:currentUser.id}),createNotification(v.user_id,'like',`${currentUser.name} liked your video`,vid));}
+async function toggleFollow(uid,name,btn){if(currentUser.isGuest)return showToast('Open inside Telegram to follow!');uid=String(uid);const was=S.following.has(uid);if(was)S.following.delete(uid);else S.following.add(uid);btn.innerText=was?'Follow':'Following';btn.classList.toggle('following',!was);was?await sb.from('follows').delete().match({follower_id:currentUser.id,following_id:uid}):(await sb.from('follows').insert({follower_id:currentUser.id,following_id:uid}),createNotification(uid,'follow',`${currentUser.name} started following you`));}
 function shareVideo(vid){const url=`https://t.me/${BOT_USERNAME}/app?startapp=video_${vid}`,share=`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent('Check this out!')}`;if(tg?.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank');}
 function openChannel(){$('channel-modal').classList.add('open');}
 function openChannelLink(){const u=`https://t.me/${CHANNEL_USERNAME}`;if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');closeModal('channel-modal');}
 function getReferralLink(){return `https://t.me/${BOT_USERNAME}/app?startapp=ref_${encodeURIComponent(currentUser.id)}`;}
-function shareReferralLink(){const l=getReferralLink();if(tg?.openTelegramLink)tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(l)}&text=${encodeURIComponent('Join Mini Video!')}`);else window.open(l,'_blank');}
+function shareReferralLink(){const l=getReferralLink();if(tg?.openTelegramLink)tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(l)}&text=${encodeURIComponent('Join Video Hub!')}`);else window.open(l,'_blank');}
 function copyReferralLink(){navigator.clipboard?.writeText(getReferralLink()).then(()=>showToast('Referral link copied!'));}
 async function openMonetizationModal(){$('monetization-modal').classList.add('open');const {count}=await sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',currentUser.id);const fc=count||0,tv=S.allVideos.filter(v=>String(v.user_id)===currentUser.id).reduce((s,v)=>s+(v.views_count||0),0);$('monetization-followers-txt').textContent=`${fc} / 500`;$('monetization-followers-bar').style.width=Math.min(100,(fc/500)*100)+'%';$('monetization-views-txt').textContent=`${tv} / 5,000`;$('monetization-views-bar').style.width=Math.min(100,(tv/5000)*100)+'%';}
 
 async function openCommentModal(vid){S.activeCommentVideoId=vid;$('comment-modal').classList.add('open');const {data}=await sb.from('comments').select('*').eq('video_id',vid).order('created_at');$('comment-count-title').innerText=`(${data?.length||0})`;$('comment-list').innerHTML=data?.length?data.map(c=>`<div class="comment-item"><div class="comment-avatar">${esc((c.user_name||'U')[0].toUpperCase())}</div><div class="comment-body"><div class="comment-user">${esc(c.user_name)}</div><div class="comment-text">${esc(c.comment_text)}</div></div></div>`).join(''):`<div class="loader">No comments yet.</div>`;}
 function closeCommentModal(){closeModal('comment-modal');S.activeCommentVideoId=null;}
-async function postComment(){const text=$('comment-input').value.trim();if(!text||!S.activeCommentVideoId)return;$('comment-input').value='';await sb.from('comments').insert({video_id:S.activeCommentVideoId,user_id:currentUser.id,user_name:currentUser.name,comment_text:text});openCommentModal(S.activeCommentVideoId);}
+async function postComment(){const text=$('comment-input').value.trim();if(!text||!S.activeCommentVideoId)return;$('comment-input').value='';await sb.from('comments').insert({video_id:S.activeCommentVideoId,user_id:currentUser.id,user_name:currentUser.name,comment_text:text});const _cv=S.allVideos.find(x=>String(x.id)===String(S.activeCommentVideoId));if(_cv)createNotification(_cv.user_id,'comment',`${currentUser.name} commented: ${text.slice(0,60)}`,S.activeCommentVideoId);openCommentModal(S.activeCommentVideoId);}
+
+async function uploadAvatar(e){
+  const f = e?.target?.files?.[0];
+  if(!f) return;
+  if(currentUser.isGuest) return showToast('Open inside Telegram to update photo!');
+  if(f.size > 5 * 1024 * 1024) return showToast('Max 5 MB image!');
+  try{
+    showToast('Uploading photo...');
+    const ext = (f.name.split('.').pop() || 'jpg').toLowerCase();
+    const path = `${currentUser.id}_${Date.now()}.${ext}`;
+    const up = await sb.storage.from('avatars').upload(path, f, {contentType: f.type || 'image/jpeg', upsert: true});
+    if(up.error) throw up.error;
+    const url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+    S.myAvatarUrl = url;
+    S.avatarsCache[currentUser.id] = url;
+    try{ await sb.from('profiles').upsert({user_id: currentUser.id, avatar_url: url}, {onConflict: 'user_id'}); }catch(_){}
+    showToast('Profile photo updated! 📷');
+    openMyProfile();
+  }catch(err){
+    showToast('Upload failed: ' + (err?.message || 'Error'));
+  }finally{
+    if(e?.target) e.target.value = '';
+  }
+}
 
 function openMyProfile(){$('nav-home').classList.remove('active');$('nav-profile').classList.add('active');openUserProfile(currentUser.id,currentUser.name,currentUser.username,true);}
 async function openUserProfile(uid,name,username,isSelf=false){
@@ -596,9 +765,9 @@ async function openUserProfile(uid,name,username,isSelf=false){
   const p=$('profile-view');p.style.display='block';
   const uvs=S.allVideos.filter(v=>String(v.user_id)===String(uid)),tl=uvs.reduce((s,v)=>s+(v.likes_count||0),0),tv=uvs.reduce((s,v)=>s+(v.views_count||0),0);
   const {count}=await sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',uid);
-  p.innerHTML=`${!isSelf?`<button class="back-btn" onclick="showFeed()">← Back</button>`:''}<div class="profile-header">${isSelf?`<button class="settings-icon-btn" onclick="$('settings-modal').classList.add('open')">⚙️</button>`:''}<div class="profile-avatar-wrap"><div class="profile-avatar">${esc((name||'U')[0].toUpperCase())}</div></div><h2>${esc(name)}</h2><p style="color:var(--subtext-color);font-size:13px;">@${esc(username||'user')}</p><div class="profile-stats"><div class="stat-box"><span>${uvs.length}</span><small>Videos</small></div><div class="stat-box" onclick="${isSelf?'openFollowersModal()':''}"><span>${count||0}</span><small>Followers</small></div><div class="stat-box"><span>${tl}</span><small>Likes</small></div><div class="stat-box"><span>${tv}</span><small>Views</small></div></div>${isSelf?`<div class="creator-level-card" onclick="openMonetizationModal()"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;"><span>👑 Creator Level</span><span style="color:var(--blue-color);">Wallet & Tools ›</span></div></div>`:''}</div><div class="video-grid">${uvs.map(v=>{
+  p.innerHTML=`${!isSelf?`<button class="back-btn" onclick="showFeed()">← Back</button>`:''}<div class="profile-header">${isSelf?`<button class="settings-icon-btn" onclick="$('settings-modal').classList.add('open')">⚙️</button>`:''}<div class="profile-avatar-wrap"><div class="profile-avatar">${(isSelf && S.myAvatarUrl) || S.avatarsCache[uid] ? `<img src="${esc((isSelf && S.myAvatarUrl) || S.avatarsCache[uid])}" alt="">` : esc((name||'U')[0].toUpperCase())}</div>${isSelf?`<button class="avatar-edit-btn" type="button" title="Change profile photo" aria-label="Change profile photo" onclick="$('avatar-input').click()">📷</button>`:``}</div>${isSelf?`<input type="file" id="avatar-input" accept="image/*" style="display:none;" onchange="uploadAvatar(event)">`:``}<h2>${esc(name)}${(isSelf&&hasActiveMembership())?'<span class="member-badge">👑 VIP</span>':''}</h2><p style="color:var(--subtext-color);font-size:13px;">@${esc(username||'user')}</p><div class="profile-stats"><div class="stat-box"><span>${uvs.length}</span><small>Videos</small></div><div class="stat-box" onclick="${isSelf?'openFollowersModal()':''}"><span>${count||0}</span><small>Followers</small></div><div class="stat-box"><span>${tl}</span><small>Likes</small></div><div class="stat-box"><span>${tv}</span><small>Views</small></div></div>${isSelf?`<div class="creator-level-card" onclick="openMonetizationModal()"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;"><span>👑 Creator Level</span><span style="color:var(--blue-color);">Wallet & Tools ›</span></div></div>`:''}</div><div class="video-grid">${uvs.map(v=>{
     const paid=isPaid(v),locked=paid&&!isUnlocked(v);
-    return `<div class="grid-item" onclick="showFeed();openPaidFromGrid(${jsa(v.id)})">
+    return `<div class="grid-item ${locked?'is-locked-card':''}" onclick="showFeed();openPaidFromGrid(${jsa(v.id)})">
       ${paid?`<div class="paid-corner ${locked?'':'unlocked'}">${locked?'🔒 PAID':'🔓 PAID'}</div>`:''}
       ${renderGridMedia(v,locked,false)}
       <div class="grid-stats"><span>${paid?'💎':'🌐'}</span><span>👁 ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
@@ -609,7 +778,8 @@ async function openUserProfile(uid,name,username,isSelf=false){
 }
 async function openFollowersModal(){$('followers-modal').classList.add('open');const {data}=await sb.from('follows').select('*').eq('following_id',currentUser.id);$('followers-count-title').innerText=`(${data?.length||0})`;$('followers-list').innerHTML=data?.length?data.map(f=>`<div class="comment-item"><div class="comment-avatar">${esc((f.follower_name||'U')[0].toUpperCase())}</div><div class="comment-body"><div class="comment-user">${esc(f.follower_name||'User')}</div></div></div>`).join(''):`<div class="loader">No followers yet.</div>`;}
 let confirmResolver=null;function confirmDialog(t,txt){return new Promise(res=>{confirmResolver=res;$('confirm-title').textContent=t;$('confirm-text').textContent=txt;$('confirm-modal').classList.add('open');});}function resolveConfirm(v){$('confirm-modal').classList.remove('open');if(confirmResolver){confirmResolver(v);confirmResolver=null;}}
-async function deleteVideo(vid){if(!await confirmDialog('Delete video?','This cannot be undone.'))return;await sb.from('videos').delete().eq('id',vid);await loadVideos();openMyProfile();}
+async function deleteVideo(vid){if(!await confirmDialog('Delete video?','This cannot be undone.'))return;await sb.from('videos').delete().eq('id',vid);await syncMembershipFromDB();
+  await loadVideos();openMyProfile();}
 function showFeed(){S.screen='feed';$('feed-tabs-bar').style.display='flex';$('profile-view').style.display='none';$('feed-view').style.display='block';$('nav-home').classList.add('active');$('nav-profile').classList.remove('active');}
 
 function openUploadModal(){if(currentUser.isGuest)return showToast('Open inside Telegram to upload!');$('upload-modal').classList.add('open');}
@@ -630,13 +800,166 @@ function uploadVideo(){
 function toggleTheme(cb){document.body.classList.toggle('light-theme',cb.checked);localStorage.setItem('mv_theme',cb.checked?'light':'dark');}
 async function loadVideos(){const res=videosPre?await videosPre:await sb.from('videos').select('*').order('created_at',{ascending:false}).limit(150);videosPre=null;if(res?.data){S.allVideos=res.data;S.dataLoaded=true;applyFilters();}}
 
+
+S.notifications = [];
+S.channelUpdates = [];
+let notifRealtime = null, inboxRealtime = null;
+
+function setBadge(id, count){
+  const el = $(id);
+  if(!el) return;
+  const n = Number(count || 0);
+  el.textContent = n > 99 ? '99+' : String(n);
+  el.style.display = n > 0 ? 'flex' : 'none';
+}
+
+async function loadNotifications(){
+  if(currentUser.isGuest){ setBadge('notif-badge', 0); return; }
+  try{
+    const {data, error} = await sb.from('notifications').select('*').eq('user_id', currentUser.id).order('created_at', {ascending:false}).limit(40);
+    if(error) throw error;
+    S.notifications = data || [];
+    setBadge('notif-badge', S.notifications.filter(x => !x.is_read).length);
+    renderNotificationsList();
+  }catch(e){
+    setBadge('notif-badge', 0);
+    renderNotificationsList();
+  }
+}
+
+function renderNotificationsList(){
+  const el = $('notifications-list');
+  if(!el) return;
+  if(!S.notifications.length){
+    el.innerHTML = `<div class="loader">No notifications yet.</div>`;
+    return;
+  }
+  el.innerHTML = S.notifications.map(n => `
+    <div class="comment-item" style="opacity:${n.is_read ? '.72' : '1'};">
+      <div class="comment-avatar">${n.type === 'like' ? '♥' : n.type === 'comment' ? '💬' : n.type === 'follow' ? '➕' : '🔔'}</div>
+      <div class="comment-body">
+        <div class="comment-user">${esc(n.actor_name || 'System')}</div>
+        <div class="comment-text">${esc(n.message || n.type || 'New activity')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function openNotificationsModal(){
+  $('notifications-modal').classList.add('open');
+  await loadNotifications();
+}
+
+async function markAllNotificationsRead(){
+  S.notifications = S.notifications.map(n => ({...n, is_read: true}));
+  setBadge('notif-badge', 0);
+  renderNotificationsList();
+  if(!currentUser.isGuest){
+    try{ await sb.from('notifications').update({is_read: true}).eq('user_id', currentUser.id).eq('is_read', false); }catch(e){}
+  }
+  showToast('All notifications marked as read');
+}
+
+async function createNotification(targetUserId, type, message, videoId=null){
+  if(!targetUserId || String(targetUserId) === String(currentUser.id) || currentUser.isGuest) return;
+  try{
+    await sb.from('notifications').insert({
+      user_id: String(targetUserId),
+      actor_id: String(currentUser.id),
+      actor_name: currentUser.name,
+      type,
+      message,
+      video_id: videoId ? String(videoId) : null,
+      is_read: false
+    });
+  }catch(e){}
+}
+
+async function loadChannelUpdates(){
+  try{
+    const {data, error} = await sb.from('channel_updates').select('*').order('created_at', {ascending:false}).limit(30);
+    if(error) throw error;
+    S.channelUpdates = data || [];
+    const lastSeen = Number(localStorage.getItem('mv_channel_seen_id') || 0);
+    const unread = S.channelUpdates.filter(u => Number(u.message_id || u.id || 0) > lastSeen).length;
+    setBadge('inbox-badge', unread);
+    renderChannelUpdatesList();
+  }catch(e){
+    setBadge('inbox-badge', 0);
+    renderChannelUpdatesList();
+  }
+}
+
+function renderChannelUpdatesList(){
+  const el = $('channel-updates-list');
+  if(!el) return;
+  if(!S.channelUpdates.length){
+    el.innerHTML = `<div class="loader">No channel updates yet.<br><small>Connect Bot Webhook → Supabase <code>channel_updates</code> to show live posts from @${esc(CHANNEL_USERNAME)}.</small></div>`;
+    return;
+  }
+  el.innerHTML = S.channelUpdates.map(u => `
+    <div class="comment-item" onclick="${u.url ? `openExternalUrl(${jsa(u.url)})` : 'openChannelLink()'}" style="cursor:pointer;">
+      <div class="comment-avatar">📢</div>
+      <div class="comment-body">
+        <div class="comment-user">@${esc(CHANNEL_USERNAME)}</div>
+        <div class="comment-text">${esc(u.text || 'New channel update')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openExternalUrl(url){
+  if(tg?.openTelegramLink && url.includes('t.me/')) tg.openTelegramLink(url);
+  else window.open(url, '_blank');
+}
+
+async function openInboxModal(){
+  $('inbox-modal').classList.add('open');
+  await loadChannelUpdates();
+  if(S.channelUpdates.length){
+    const maxId = Math.max(...S.channelUpdates.map(u => Number(u.message_id || u.id || 0)));
+    localStorage.setItem('mv_channel_seen_id', String(maxId));
+    setBadge('inbox-badge', 0);
+  }
+}
+
+function setupRealtimeInboxAndNotifs(){
+  if(currentUser.isGuest) return;
+  try{
+    if(notifRealtime) sb.removeChannel(notifRealtime);
+    notifRealtime = sb.channel('notif_' + currentUser.id)
+      .on('postgres_changes', {event:'INSERT', schema:'public', table:'notifications', filter:'user_id=eq.' + currentUser.id}, payload => {
+        S.notifications.unshift(payload.new);
+        setBadge('notif-badge', S.notifications.filter(x => !x.is_read).length);
+        renderNotificationsList();
+        showToast('🔔 New notification');
+      })
+      .subscribe();
+  }catch(e){}
+  try{
+    if(inboxRealtime) sb.removeChannel(inboxRealtime);
+    inboxRealtime = sb.channel('channel_updates_live')
+      .on('postgres_changes', {event:'INSERT', schema:'public', table:'channel_updates'}, payload => {
+        S.channelUpdates.unshift(payload.new);
+        const lastSeen = Number(localStorage.getItem('mv_channel_seen_id') || 0);
+        const unread = S.channelUpdates.filter(u => Number(u.message_id || u.id || 0) > lastSeen).length;
+        setBadge('inbox-badge', unread);
+        renderChannelUpdatesList();
+        showToast('📢 New update in @' + CHANNEL_USERNAME);
+      })
+      .subscribe();
+  }catch(e){}
+}
+
 (async function init(){
   if(localStorage.getItem('mv_theme')==='light'){document.body.classList.add('light-theme');if($('theme-toggle'))$('theme-toggle').checked=true;}
   await tgLogin();
   if(!currentUser.isGuest){try{const [l,f]=await Promise.all([sb.from('likes').select('video_id').eq('user_id',currentUser.id),sb.from('follows').select('following_id').eq('follower_id',currentUser.id),loadUnlocks()]);if(l.data)S.liked=new Set(l.data.map(x=>String(x.video_id)));if(f.data)S.following=new Set(f.data.map(x=>x.following_id));}catch(e){}}
   await loadVideos();
+  await Promise.all([loadNotifications(), loadChannelUpdates()]);
+  setupRealtimeInboxAndNotifs();
   setupInAppAds();
-  setTimeout(()=>{ $('splash-screen')?.classList.add('hide'); ageGate(); }, 900);
+  setTimeout(()=>{ $('splash-screen')?.classList.add('hide'); setTimeout(()=>ageGate(), 350); }, 900);
 })();
 </script>
 </body>
