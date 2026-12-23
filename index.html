@@ -3,49 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mini Video — Neon Glass v10.0</title>
+<title>Mini Video — Neon Glass v10.1</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
-<script src='//libtl.com/sdk.js' data-zone='12214110' data-sdk='show_12214110'></script>
+<script src="//libtl.com/sdk.js" data-zone="12214110" data-sdk="show_12214110"></script>
 <link rel="preconnect" href="https://rkkuzkwfderknxpenyni.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;}
 :root{
-  --bg-color:#070b18;--text-color:#fff;--modal-bg:rgba(14,20,40,.94);--border-color:rgba(255,255,255,.12);
-  --subtext-color:rgba(255,255,255,.62);--accent-color:#ff2b55;--blue-color:#00c6ff;--purple-color:#7b2ff7;
+  --bg-color:#070b18;--text-color:#fff;--modal-bg:rgba(14,20,40,.95);--border-color:rgba(255,255,255,.12);
+  --subtext-color:rgba(255,255,255,.64);--accent-color:#ff2b55;--blue-color:#00c6ff;--purple-color:#7b2ff7;
   --green-color:#30d158;--gold-color:#ffd60a;
   --neon-grad:linear-gradient(135deg,#00c6ff 0%,#7b2ff7 100%);
-  --neon-glow:0 8px 28px rgba(0,198,255,.28),0 4px 16px rgba(123,47,247,.26);
-  --glass-bg:rgba(20,28,52,.58);--glass-border:rgba(255,255,255,.16);--glass-highlight:rgba(255,255,255,.28);
-  --glass-shadow:0 8px 32px rgba(0,0,0,.45);--glass-inner:inset 0 1px 0 var(--glass-highlight);
-  --top-bar-bg:linear-gradient(to bottom,rgba(7,11,24,.92) 60%,transparent);
+  --neon-glow:0 8px 28px rgba(0,198,255,.26),0 4px 16px rgba(123,47,247,.24);
+  --glass-bg:rgba(20,28,52,.62);--glass-border:rgba(255,255,255,.16);
+  --top-bar-bg:linear-gradient(to bottom,rgba(7,11,24,.94) 64%,transparent);
   --app-height:100dvh;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
   --nav-offset:calc(78px + var(--safe-bottom));
 }
 body.light-theme{
-  --bg-color:#f0f4ff;--text-color:#0f172a;--modal-bg:rgba(255,255,255,.94);--border-color:rgba(15,23,42,.1);
-  --subtext-color:rgba(15,23,42,.62);--glass-bg:rgba(255,255,255,.78);--glass-border:rgba(15,23,42,.12);
-  --glass-highlight:rgba(255,255,255,.98);--glass-shadow:0 8px 28px rgba(15,23,42,.1);
-  --top-bar-bg:linear-gradient(to bottom,rgba(240,244,255,.94) 68%,transparent);
+  --bg-color:#f0f4ff;--text-color:#0f172a;--modal-bg:rgba(255,255,255,.96);--border-color:rgba(15,23,42,.1);
+  --subtext-color:rgba(15,23,42,.64);--glass-bg:rgba(255,255,255,.82);--glass-border:rgba(15,23,42,.12);
+  --top-bar-bg:linear-gradient(to bottom,rgba(240,244,255,.95) 68%,transparent);
 }
 html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden;background:var(--bg-color);color:var(--text-color);-webkit-font-smoothing:antialiased;}
 
 /* Splash Screen */
-#splash-screen{position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 35%,rgba(123,47,247,.38),#070b18 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .45s ease,visibility .45s ease;}
+#splash-screen{position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 35%,rgba(123,47,247,.38),#070b18 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s ease,visibility .4s ease;}
 #splash-screen.hide{opacity:0;visibility:hidden;pointer-events:none;}
-.splash-logo{width:96px;height:96px;border-radius:28px;background:var(--neon-grad);display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(0,198,255,.45),0 0 80px rgba(123,47,247,.35);animation:pulseGlow 2s infinite ease-in-out;}
+.splash-logo{width:92px;height:92px;border-radius:28px;background:var(--neon-grad);display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(0,198,255,.45),0 0 80px rgba(123,47,247,.35);animation:pulseGlow 2s infinite ease-in-out;}
 @keyframes pulseGlow{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
-.splash-title{font-size:32px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(90deg,#fff,#00c6ff,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.splash-title{font-size:30px;font-weight:900;background:linear-gradient(90deg,#fff,#00c6ff,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 .splash-sub{font-size:13px;color:var(--subtext-color);letter-spacing:1.2px;}
-.splash-pill{margin-top:16px;padding:10px 22px;border-radius:24px;background:var(--glass-bg);border:1px solid var(--glass-border);font-size:12.5px;font-weight:600;color:#fff;box-shadow:var(--neon-glow);}
+.splash-pill{margin-top:12px;padding:10px 22px;border-radius:24px;background:var(--glass-bg);border:1px solid var(--glass-border);font-size:12.5px;font-weight:600;color:#fff;box-shadow:var(--neon-glow);}
 
 /* Top Header */
 .top-search-bar{position:fixed;top:0;left:0;right:0;padding:calc(var(--safe-top) + 8px) 12px 8px;display:flex;flex-direction:column;gap:8px;z-index:60;background:var(--top-bar-bg);}
 .top-search-row{display:flex;align-items:center;gap:8px;width:100%;}
 .icon-circle-btn{width:36px;height:36px;border-radius:50%;background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);color:var(--text-color);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;position:relative;}
-.brand-wrap{display:flex;align-items:center;gap:6px;flex:1;min-width:0;}
+.brand-wrap{display:flex;align-items:center;gap:7px;flex:1;min-width:0;cursor:pointer;}
 .brand-dot{width:26px;height:26px;border-radius:8px;background:var(--neon-grad);display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(0,198,255,.45);}
-.brand-name{font-size:16px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;}
+.brand-name{font-size:16px;font-weight:800;white-space:nowrap;}
 .badge-dot{position:absolute;top:-2px;right:-2px;background:#ff2b55;color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px;}
 .search-box-expand{display:none;width:100%;position:relative;}
 .search-box-expand.open{display:flex;align-items:center;}
@@ -58,14 +56,14 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .feed-tab-btn.active{background:var(--neon-grad);color:#fff;border-color:transparent;box-shadow:var(--neon-glow);}
 .feed-tab-btn.paid-tab.active{background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;}
 
-/* Side Navigation Drawer */
+/* Side Drawer */
 #drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:220;backdrop-filter:blur(6px);}
 #drawer-backdrop.open{display:block;}
 #side-drawer{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:82vw;background:linear-gradient(180deg,#0c142a,#070b18);border-right:1px solid var(--glass-border);z-index:230;transform:translateX(-100%);transition:transform .28s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:calc(var(--safe-top) + 18px) 16px calc(var(--safe-bottom) + 18px);}
 #side-drawer.open{transform:translateX(0);}
 .drawer-header{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--border-color);margin-bottom:12px;}
 .drawer-close{margin-left:auto;background:none;border:none;color:var(--subtext-color);font-size:20px;cursor:pointer;}
-.drawer-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;background:none;border:none;width:100%;text-align:left;transition:background .15s;}
+.drawer-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;background:none;border:none;width:100%;text-align:left;}
 .drawer-item:hover,.drawer-item.active{background:var(--neon-grad);box-shadow:var(--neon-glow);}
 .drawer-promo{margin-top:auto;padding:14px;border-radius:18px;background:radial-gradient(circle at 20% 0%,rgba(0,198,255,.28),rgba(123,47,247,.25));border:1px solid rgba(0,198,255,.35);display:flex;align-items:center;gap:10px;}
 
@@ -74,6 +72,7 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 #feed-view::-webkit-scrollbar{display:none;}
 .video-card{height:var(--app-height);width:100vw;scroll-snap-align:start;position:relative;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;}
 .video-card video,.video-card .poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;}
+.video-card.is-locked .poster-img,.video-card.is-locked video{filter:blur(14px) saturate(1.25);transform:scale(1.12);}
 .video-overlay{position:absolute;bottom:0;left:0;right:0;padding:48px 14px calc(var(--nav-offset) + 36px);background:linear-gradient(to top,rgba(7,11,24,.78) 0%,rgba(7,11,24,.22) 55%,transparent 100%);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:5;}
 .user-info{pointer-events:auto;max-width:68%;display:flex;flex-direction:column;gap:7px;}
 .author-badge{display:flex;align-items:center;gap:8px;cursor:pointer;}
@@ -103,9 +102,9 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .progress-thumb{position:absolute;top:50%;left:0%;transform:translate(-50%,-50%);width:12px;height:12px;background:#fff;border-radius:50%;box-shadow:0 0 8px #00c6ff;pointer-events:none;}
 
 /* Paid Lock Overlay */
-.paid-lock-overlay{position:absolute;inset:0;z-index:12;background:rgba(7,11,24,.48);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;}
-.paid-lock-card{background:rgba(14,20,40,.92);border:1.5px solid rgba(0,198,255,.45);border-radius:24px;padding:18px 16px;max-width:320px;width:100%;box-shadow:0 16px 40px rgba(0,0,0,.65),0 0 24px rgba(123,47,247,.25);}
-.paid-badge{display:inline-block;background:var(--neon-grad);color:#fff;font-size:10.5px;font-weight:800;padding:4px 11px;border-radius:12px;margin-bottom:8px;text-transform:uppercase;}
+.paid-lock-overlay{position:absolute;inset:0;z-index:12;background:rgba(7,11,24,.45);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;}
+.paid-lock-card{background:rgba(14,20,40,.92);border:1.5px solid rgba(255,214,10,.55);border-radius:24px;padding:18px 16px;max-width:320px;width:100%;box-shadow:0 16px 40px rgba(0,0,0,.65),0 0 24px rgba(123,47,247,.25);}
+.paid-badge{display:inline-block;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:10.5px;font-weight:900;padding:4px 11px;border-radius:12px;margin-bottom:8px;text-transform:uppercase;}
 .unlock-btn{width:100%;padding:11px 14px;border-radius:14px;border:none;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px;color:#fff;}
 .unlock-ad-btn{background:linear-gradient(135deg,#30d158,#16a34a);}
 .unlock-share-btn{background:var(--neon-grad);}
@@ -130,11 +129,13 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .paid-grid{padding:calc(var(--safe-top) + 114px) 8px calc(var(--nav-offset) + 16px);margin-top:0;}
 #feed-view.grid-mode{scroll-snap-type:none;scroll-behavior:auto;background:var(--bg-color);}
 .grid-item{aspect-ratio:9/16;background:#111827;position:relative;overflow:hidden;border-radius:12px;cursor:pointer;border:1px solid var(--glass-border);}
-.grid-item video,.grid-item img{width:100%;height:100%;object-fit:cover;}
-.grid-item.paid-blur img,.grid-item.paid-blur video{filter:blur(9px) saturate(1.2);transform:scale(1.12);}
-.grid-item .paid-corner{position:absolute;top:6px;left:6px;z-index:3;background:rgba(123,47,247,.88);color:#fff;font-size:9px;font-weight:800;padding:3px 7px;border-radius:8px;}
-.grid-stats{position:absolute;bottom:5px;left:5px;font-size:10px;color:#fff;padding:3px 6px;border-radius:8px;background:rgba(7,11,24,.7);display:flex;gap:5px;}
-.delete-btn{position:absolute;top:5px;right:5px;background:#ff2b55;color:#fff;border:none;border-radius:8px;padding:4px 8px;font-size:10px;cursor:pointer;font-weight:700;z-index:4;}
+.grid-item video,.grid-item img{width:100%;height:100%;object-fit:cover;display:block;}
+.grid-item.paid-blur img,.grid-item.paid-blur video{filter:blur(9px) saturate(1.25);transform:scale(1.14);}
+.grid-item .paid-corner{position:absolute;top:6px;left:6px;z-index:3;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:9px;font-weight:900;padding:3px 7px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.45);}
+.grid-item .paid-corner.unlocked{background:rgba(48,209,88,.9);color:#000;}
+.grid-item.paid-blur::after{content:"🔒";position:absolute;bottom:6px;right:6px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(7,11,24,.78);border:1px solid rgba(255,214,10,.6);z-index:4;pointer-events:none;}
+.grid-stats{position:absolute;bottom:5px;left:5px;font-size:10px;color:#fff;padding:3px 6px;border-radius:8px;background:rgba(7,11,24,.75);display:flex;gap:5px;z-index:3;}
+.delete-btn{position:absolute;top:5px;right:5px;background:#ff2b55;color:#fff;border:none;border-radius:8px;padding:4px 8px;font-size:10px;cursor:pointer;font-weight:700;z-index:5;}
 
 /* Modals */
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:150;align-items:flex-end;backdrop-filter:blur(8px);}
@@ -176,8 +177,8 @@ input:checked + .slider:before{transform:translateX(22px);}
 .comment-input{flex:1;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:22px;padding:11px 16px;color:var(--text-color);font-size:14px;outline:none;}
 .comment-send-btn{background:var(--neon-grad);color:#fff;border:none;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
 
-/* Bottom Navigation Bar (5-item Neon Dock) */
-.bottom-nav{position:fixed;bottom:calc(10px + var(--safe-bottom));left:12px;right:12px;height:62px;background:rgba(12,18,38,.86);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:28px;box-shadow:0 12px 32px rgba(0,0,0,.5);display:flex;justify-content:space-around;align-items:center;z-index:50;padding:0 6px;}
+/* Bottom Navigation Bar */
+.bottom-nav{position:fixed;bottom:calc(10px + var(--safe-bottom));left:12px;right:12px;height:62px;background:rgba(12,18,38,.88);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:28px;box-shadow:0 12px 32px rgba(0,0,0,.5);display:flex;justify-content:space-around;align-items:center;z-index:50;padding:0 6px;}
 .nav-btn{background:none;border:none;color:var(--subtext-color);font-size:10px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;width:54px;}
 .nav-btn.active{color:var(--blue-color);}
 .add-btn{background:var(--neon-grad);color:#fff;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.3);cursor:pointer;box-shadow:var(--neon-glow);margin-top:-12px;}
@@ -209,17 +210,13 @@ input:checked + .slider:before{transform:translateX(22px);}
 </head>
 <body>
 
-<!-- Splash Screen -->
 <div id="splash-screen">
-  <div class="splash-logo">
-    <svg width="46" height="46" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
-  </div>
+  <div class="splash-logo"><svg width="44" height="44" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
   <div class="splash-title">Mini Video</div>
   <div class="splash-sub">Watch • Share • Earn</div>
   <div class="splash-pill">Loading Amazing Videos...</div>
 </div>
 
-<!-- 18+ Age Gate -->
 <div id="age-gate" role="dialog" aria-modal="true">
   <div class="age-card">
     <div class="age-badge">18+</div>
@@ -230,7 +227,6 @@ input:checked + .slider:before{transform:translateX(22px);}
   </div>
 </div>
 
-<!-- Side Drawer -->
 <div id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
 <aside id="side-drawer">
   <div class="drawer-header">
@@ -251,14 +247,10 @@ input:checked + .slider:before{transform:translateX(22px);}
   <button class="drawer-item" onclick="toggleDrawer(false);shareReferralLink()">🔗 Share App</button>
   <div class="drawer-promo">
     <div class="brand-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
-    <div>
-      <div style="font-weight:800;font-size:13px;">Mini Video</div>
-      <div style="font-size:11px;color:var(--subtext-color);">Watch • Share • Earn</div>
-    </div>
+    <div><div style="font-weight:800;font-size:13px;">Mini Video</div><div style="font-size:11px;color:var(--subtext-color);">Watch • Share • Earn</div></div>
   </div>
 </aside>
 
-<!-- Top Header -->
 <div class="top-search-bar">
   <div class="top-search-row">
     <button class="icon-circle-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
@@ -282,11 +274,9 @@ input:checked + .slider:before{transform:translateX(22px);}
   </div>
 </div>
 
-<!-- Main Views -->
 <div id="feed-view"><div class="loader">Loading videos...</div></div>
 <div id="profile-view"></div>
 
-<!-- Channel Modal -->
 <div class="modal-backdrop" id="channel-modal" style="align-items:center;justify-content:center;">
   <div class="coming-soon-card">
     <div style="font-size:44px;margin-bottom:8px;">📢</div>
@@ -297,15 +287,11 @@ input:checked + .slider:before{transform:translateX(22px);}
   </div>
 </div>
 
-<!-- Monetization & Wallet Tools Modal -->
 <div class="modal-backdrop" id="monetization-modal">
   <div class="modal-content">
     <div class="settings-title">🪙 Wallet & Tools <button class="comment-close" onclick="closeModal('monetization-modal')">✕</button></div>
     <div class="referral-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h4>🔗 Invite Friends</h4>
-        <span style="font-size:11px;color:var(--blue-color);font-weight:700;">Earn Visitors</span>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><h4>🔗 Invite Friends</h4><span style="font-size:11px;color:var(--blue-color);font-weight:700;">Earn Visitors</span></div>
       <div id="monetization-ref-count" style="font-size:28px;font-weight:900;color:var(--blue-color);margin:4px 0;">0</div>
       <div style="font-size:12px;color:var(--subtext-color);">people joined via your referral link</div>
       <div class="ref-actions">
@@ -314,10 +300,7 @@ input:checked + .slider:before{transform:translateX(22px);}
       </div>
     </div>
     <div class="referral-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <h4>👑 Creator Monetization</h4>
-        <span style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:10px;background:rgba(255,214,10,.2);color:var(--gold-color);">Coming Soon</span>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><h4>👑 Creator Monetization</h4><span style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:10px;background:rgba(255,214,10,.2);color:var(--gold-color);">Coming Soon</span></div>
       <div style="font-size:12px;color:var(--subtext-color);margin-bottom:10px;">Reach <b>500 Followers</b> & <b>5,000 Views</b> to unlock creator monetization.</div>
       <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:4px;"><span>👥 Followers</span><span id="monetization-followers-txt">0 / 500</span></div>
       <div style="height:7px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:10px;"><div id="monetization-followers-bar" style="height:100%;background:var(--neon-grad);width:0%;"></div></div>
@@ -327,18 +310,16 @@ input:checked + .slider:before{transform:translateX(22px);}
   </div>
 </div>
 
-<!-- Settings Modal -->
 <div class="modal-backdrop" id="settings-modal">
   <div class="modal-content">
     <div class="settings-title">⚙️ Settings <button class="comment-close" onclick="closeModal('settings-modal')">✕</button></div>
     <div class="settings-item"><span>🌞 Appearance (Light Mode)</span><label class="switch"><input type="checkbox" id="theme-toggle" onchange="toggleTheme(this)"><span class="slider"></span></label></div>
     <div class="settings-item" onclick="closeModal('settings-modal');openChannel()" style="cursor:pointer;"><span>📢 Official Channel</span><span style="color:var(--blue-color);">Join ›</span></div>
     <div class="settings-item" onclick="closeModal('settings-modal');openMonetizationModal()" style="cursor:pointer;"><span>🪙 Wallet & Tools</span><span style="color:var(--gold-color);">Open ›</span></div>
-    <div class="settings-item"><span>ℹ️ About App</span><span style="color:var(--subtext-color);font-size:12.5px;">Mini Video v10.0</span></div>
+    <div class="settings-item"><span>ℹ️ About App</span><span style="color:var(--subtext-color);font-size:12.5px;">Mini Video v10.1</span></div>
   </div>
 </div>
 
-<!-- Comments Modal -->
 <div class="modal-backdrop" id="comment-modal">
   <div class="modal-content">
     <div class="comment-header">Comments <span id="comment-count-title" style="font-size:14px;color:var(--subtext-color);">(0)</span><button class="comment-close" onclick="closeCommentModal()">✕</button></div>
@@ -350,7 +331,6 @@ input:checked + .slider:before{transform:translateX(22px);}
   </div>
 </div>
 
-<!-- Followers Modal -->
 <div class="modal-backdrop" id="followers-modal">
   <div class="modal-content">
     <div class="comment-header">Followers <span id="followers-count-title" style="font-size:14px;color:var(--subtext-color);">(0)</span><button class="comment-close" onclick="closeModal('followers-modal')">✕</button></div>
@@ -358,7 +338,6 @@ input:checked + .slider:before{transform:translateX(22px);}
   </div>
 </div>
 
-<!-- Upload Modal -->
 <div class="modal-backdrop" id="upload-modal">
   <div class="modal-content">
     <div class="settings-title">Upload Video <button class="comment-close" onclick="cancelUpload()">✕</button></div>
@@ -401,7 +380,6 @@ input:checked + .slider:before{transform:translateX(22px);}
   </div>
 </div>
 
-<!-- 5-Item Bottom Navigation -->
 <div class="bottom-nav">
   <button class="nav-btn active" id="nav-home" onclick="showFeed();switchFeedTab('home')">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span>
@@ -412,7 +390,7 @@ input:checked + .slider:before{transform:translateX(22px);}
   <button class="add-btn" onclick="openUploadModal()" aria-label="Upload">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
   </button>
-  <button class="nav-btn" onclick="openChannel()" style="position:relative;">
+  <button class="nav-btn" onclick="openChannel()">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>Inbox</span>
   </button>
   <button class="nav-btn" id="nav-profile" onclick="openMyProfile()">
@@ -469,7 +447,15 @@ async function watchFullAdToUnlock(vid){
   if(r.data){S.unlocks[vid]={...(S.unlocks[vid]||{}),ads_count:r.data.ads,unlocked:r.data.unlocked};if(r.data.unlocked){showToast('🎉 Unlocked!');updateCardLock(vid);}else{showToast(`Ad counted (${r.data.ads}/${REQUIRED_FULL_ADS})`);refreshCardLockUI(vid);}}
 }
 function shareToUnlockPaidVideo(vid){const url=`https://t.me/${BOT_USERNAME}/app?startapp=unlock_${encodeURIComponent(currentUser.id)}_${vid}`;const share=`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent('Watch this exclusive video!')}`;if(tg?.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank');}
-function updateCardLock(vid){const v=S.allVideos.find(x=>String(x.id)===String(vid)),c=document.querySelector(`.video-card[data-id="${vid}"]`);if(v&&c){const ov=c.querySelector('.paid-lock-overlay');if(ov)ov.style.display=isUnlocked(v)?'none':'flex';if(isUnlocked(v))c.querySelector('video')?.play().catch(()=>{});}}
+function updateCardLock(vid){
+  const v=S.allVideos.find(x=>String(x.id)===String(vid)),c=document.querySelector(`.video-card[data-id="${vid}"]`);
+  if(v&&c){
+    const locked=isPaid(v)&&!isUnlocked(v);
+    c.classList.toggle('is-locked',locked);
+    const ov=c.querySelector('.paid-lock-overlay');if(ov)ov.style.display=locked?'flex':'none';
+    if(!locked)c.querySelector('video')?.play().catch(()=>{});
+  }
+}
 function refreshCardLockUI(vid){const c=document.querySelector(`.video-card[data-id="${vid}"]`);if(!c)return;const r=getUnlockRec(vid),b=c.querySelector('.unlock-ad-btn');if(b)b.textContent=`▶ Watch Full Ad (${r.ads_count||0}/${REQUIRED_FULL_ADS})`;}
 
 function homeScore(v){const created=new Date(v.created_at||0).getTime(),ageHours=Math.max(0.1,(Date.now()-created)/3600000),views=Number(v.views_count||0),likes=Number(v.likes_count||0);return (views*25+likes*40)+(ageHours<=24?100000-ageHours*2000:rnd(v.id)*20000+homeRefreshCount*1000);}
@@ -491,19 +477,37 @@ function openPaidFromGrid(id){S.paidGrid=false;renderFeed(S.filteredVideos);cons
 function debouncedSearch(){clearTimeout(S.searchTimer);S.searchTimer=setTimeout(applyFilters,300);$('search-clear-btn').style.display=$('search-input').value?'block':'none';}
 function clearSearch(){$('search-input').value='';$('search-clear-btn').style.display='none';applyFilters();}
 
+function renderGridMedia(v,locked,eager=false){
+  if(v.thumbnail_url){
+    return `<img src="${esc(v.thumbnail_url)}" loading="${eager?'eager':'lazy'}" decoding="async" alt="">`;
+  }
+  if(v.video_url){
+    return `<video src="${esc(v.video_url)}#t=0.5" preload="metadata" muted playsinline></video>`;
+  }
+  return `<div style="width:100%;height:100%;background:var(--neon-grad);"></div>`;
+}
+
 function renderFeed(videos){
   const el=$('feed-view');el.classList.toggle('grid-mode',GRID_TABS.includes(S.activeTab)&&!!S.paidGrid&&!!videos?.length);
   if(!videos?.length){el.innerHTML=`<div class="loader">No videos found.</div>`;return;}
   if(el.classList.contains('grid-mode')){
-    el.innerHTML=`<div class="paid-grid">${videos.map(v=>{const pd=isPaid(v),locked=pd&&!isUnlocked(v);return `<div class="grid-item ${locked?'paid-blur':''}" onclick="openPaidFromGrid(${jsa(v.id)})">${pd?`<div class="paid-corner">${locked?'💎 PAID':'UNLOCKED'}</div>`:''}${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" loading="lazy" alt="">`:`<div style="width:100%;height:100%;background:var(--neon-grad);"></div>`}<div class="grid-stats"><span>👁 ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div></div>`;}).join('')}</div>`;
+    el.innerHTML=`<div class="paid-grid">${videos.map((v,i)=>{
+      const pd=isPaid(v),locked=pd&&!isUnlocked(v);
+      const badge=pd?(locked?'🔒 PAID':'🔓 PAID'):'';
+      return `<div class="grid-item" onclick="openPaidFromGrid(${jsa(v.id)})">
+        ${pd?`<div class="paid-corner ${locked?'':'unlocked'}">${badge}</div>`:''}
+        ${renderGridMedia(v,locked,i<9)}
+        <div class="grid-stats"><span>${pd?'💎':'🌐'}</span><span>👁 ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
+      </div>`;
+    }).join('')}</div>`;
     return;
   }
   el.innerHTML=videos.map(v=>{
-    const liked=S.liked.has(String(v.id)),followed=S.following.has(String(v.user_id)),paid=isPaid(v),unlocked=isUnlocked(v),rec=getUnlockRec(v.id),init=(v.user_name||'U')[0].toUpperCase();
+    const liked=S.liked.has(String(v.id)),followed=S.following.has(String(v.user_id)),paid=isPaid(v),unlocked=isUnlocked(v),locked=paid&&!unlocked,rec=getUnlockRec(v.id),init=(v.user_name||'U')[0].toUpperCase();
     return `<div class="video-card" data-id="${v.id}">
       ${v.thumbnail_url?`<img class="poster-img" src="${esc(v.thumbnail_url)}" alt="">`:''}
       <video data-src="${esc(v.video_url)}" loop playsinline preload="none" poster="${esc(v.thumbnail_url||'')}" data-video-id="${v.id}"></video>
-      ${paid?`<div class="paid-lock-overlay" style="display:${unlocked?'none':'flex'};"><div class="paid-lock-card"><span class="paid-badge">💎 Paid Video</span><h4 style="margin-bottom:6px;">Unlock to Watch</h4><p style="font-size:12px;color:var(--subtext-color);">Watch ${REQUIRED_FULL_ADS} full ads OR invite ${REQUIRED_VALID_SHARES} visitors.</p><button class="unlock-btn unlock-ad-btn" onclick="watchFullAdToUnlock(${jsa(v.id)})">▶ Watch Full Ad (${rec.ads_count||0}/${REQUIRED_FULL_ADS})</button><button class="unlock-btn unlock-share-btn" onclick="shareToUnlockPaidVideo(${jsa(v.id)})">🔗 Share (${rec.shares_count||0}/${REQUIRED_VALID_SHARES})</button></div></div>`:''}
+      ${paid?`<div class="paid-lock-overlay" style="display:${locked?'flex':'none'};"><div class="paid-lock-card"><span class="paid-badge">${locked?'🔒 Paid Video':'🔓 Paid Unlocked'}</span><h4 style="margin-bottom:6px;">Unlock to Watch</h4><p style="font-size:12px;color:var(--subtext-color);">Watch ${REQUIRED_FULL_ADS} full ads OR invite ${REQUIRED_VALID_SHARES} visitors.</p><button class="unlock-btn unlock-ad-btn" onclick="watchFullAdToUnlock(${jsa(v.id)})">▶ Watch Full Ad (${rec.ads_count||0}/${REQUIRED_FULL_ADS})</button><button class="unlock-btn unlock-share-btn" onclick="shareToUnlockPaidVideo(${jsa(v.id)})">🔗 Share (${rec.shares_count||0}/${REQUIRED_VALID_SHARES})</button></div></div>`:''}
       <div class="play-pause-indicator" id="indicator-${v.id}"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
       <div class="video-overlay">
         <div class="user-info">
@@ -511,7 +515,7 @@ function renderFeed(videos){
             <div class="author-badge" onclick="openUserProfile(${jsa(v.user_id)},${jsa(v.user_name)},${jsa(v.username||'')})"><div class="avatar">${esc(init)}</div><div class="author-name">${esc(v.user_name)}</div></div>
             ${String(currentUser.id)!==String(v.user_id)?`<button class="follow-btn ${followed?'following':''}" onclick="toggleFollow(${jsa(v.user_id)},${jsa(v.user_name)},this)">${followed?'Following':'Follow'}</button>`:''}
           </div>
-          <div class="caption">${esc(v.caption||'')}</div>
+          <div class="caption">${paid?`<span style="display:inline-block;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:10px;font-weight:900;padding:1px 6px;border-radius:6px;margin-right:5px;">${locked?'🔒 PAID':'🔓 PAID'}</span>`:''}${esc(v.caption||'')}</div>
         </div>
         <div class="actions">
           <button class="action-btn" onclick="toggleLike(${jsa(v.id)})"><svg class="icon-svg ${liked?'liked':''}" id="heart-${v.id}" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="count-text" id="like-count-${v.id}">${v.likes_count||0}</span></button>
@@ -524,12 +528,51 @@ function renderFeed(videos){
     </div>`;
   }).join('');
   setupAutoPlay();
+  queueCovers();
 }
 
 function setupAutoPlay(){
   if(S.observer)S.observer.disconnect();
   S.observer=new IntersectionObserver(entries=>{entries.forEach(e=>{const card=e.target,vd=card.querySelector('video'),vid=card.getAttribute('data-id'),v=S.allVideos.find(x=>String(x.id)===String(vid));if(!vd)return;if(e.isIntersecting){if(v&&!isUnlocked(v)){vd.pause();return;}if(!vd.getAttribute('src')&&vd.dataset.src){vd.src=vd.dataset.src;vd.load();}vd.muted=S.preferredMuted;vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{});});if(vid&&!S.viewed.has(vid)){S.viewed.add(vid);sb.rpc('record_view',{v_id:String(vid)}).catch(()=>{});}}else{vd.pause();}});},{threshold:0.6,root:$('feed-view')});
   document.querySelectorAll('.video-card').forEach(c=>{const vd=c.querySelector('video'),vid=c.getAttribute('data-id');vd.onclick=()=>{if(vd.paused)vd.play().catch(()=>{});else vd.pause();};vd.ontimeupdate=()=>{const f=$(`progress-fill-${vid}`),t=$(`progress-thumb-${vid}`),tc=$(`time-current-${vid}`);if(f&&vd.duration){const p=(vd.currentTime/vd.duration)*100;f.style.width=p+'%';if(t)t.style.left=p+'%';if(tc)tc.innerText=fmtTime(vd.currentTime);}};vd.onloadedmetadata=()=>{const tt=$(`time-total-${vid}`);if(tt)tt.innerText=fmtTime(vd.duration);};S.observer.observe(c);});
+}
+
+function makeCover(src,isUrl){
+  return new Promise(res=>{
+    const v=document.createElement('video'),u=isUrl?src:URL.createObjectURL(src);
+    let fin=false;
+    const done=b=>{if(fin)return;fin=true;if(!isUrl)URL.revokeObjectURL(u);v.removeAttribute('src');res(b);};
+    v.muted=true;v.playsInline=true;v.preload='metadata';
+    if(isUrl)v.crossOrigin='anonymous';
+    v.onloadeddata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/2);};
+    v.onseeked=()=>{try{const w=480,h=Math.round(w*v.videoHeight/v.videoWidth)||854,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(v,0,0,w,h);c.toBlob(done,'image/jpeg',.8);}catch(e){done(null);}};
+    v.onerror=()=>done(null);
+    v.src=u;setTimeout(()=>done(null),isUrl?18000:8000);
+  });
+}
+const coverTried=new Set(),coverQ=[];let coverBusy=false,coverDone=0;
+function queueCovers(){
+  if(currentUser.isGuest||!TG_JWT)return;
+  const mine=String(currentUser.id);
+  [...S.allVideos].sort((a,b)=>(String(b.user_id)===mine)-(String(a.user_id)===mine)).forEach(v=>{const id=String(v.id);if(!v.thumbnail_url&&!coverTried.has(id)&&coverTried.size<40){coverTried.add(id);coverQ.push(v);}});
+  runCoverQ();
+}
+async function runCoverQ(){
+  if(coverBusy)return;coverBusy=true;
+  while(coverQ.length&&coverDone<10){
+    const v=coverQ.shift();
+    try{
+      if(!v.video_url)continue;
+      const blob=await makeCover(v.video_url,true);if(!blob)continue;
+      const path=`${currentUser.id}_${Date.now()}_${v.id}.jpg`;
+      const up=await sb.storage.from('covers').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+      const url=sb.storage.from('covers').getPublicUrl(path).data.publicUrl;
+      await sb.rpc('set_cover',{v_id:String(v.id),cover_url:url});
+      v.thumbnail_url=url;coverDone++;
+      await new Promise(z=>setTimeout(z,2000));
+    }catch(e){}
+  }
+  coverBusy=false;
 }
 
 function toggleMute(vid,e){if(e)e.stopPropagation();S.preferredMuted=!S.preferredMuted;document.querySelectorAll('video').forEach(v=>v.muted=S.preferredMuted);showToast(S.preferredMuted?'🔇 Muted':'🔊 Unmuted',1200);}
@@ -553,7 +596,16 @@ async function openUserProfile(uid,name,username,isSelf=false){
   const p=$('profile-view');p.style.display='block';
   const uvs=S.allVideos.filter(v=>String(v.user_id)===String(uid)),tl=uvs.reduce((s,v)=>s+(v.likes_count||0),0),tv=uvs.reduce((s,v)=>s+(v.views_count||0),0);
   const {count}=await sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',uid);
-  p.innerHTML=`${!isSelf?`<button class="back-btn" onclick="showFeed()">← Back</button>`:''}<div class="profile-header">${isSelf?`<button class="settings-icon-btn" onclick="$('settings-modal').classList.add('open')">⚙️</button>`:''}<div class="profile-avatar-wrap"><div class="profile-avatar">${esc((name||'U')[0].toUpperCase())}</div></div><h2>${esc(name)}</h2><p style="color:var(--subtext-color);font-size:13px;">@${esc(username||'user')}</p><div class="profile-stats"><div class="stat-box"><span>${uvs.length}</span><small>Videos</small></div><div class="stat-box" onclick="${isSelf?'openFollowersModal()':''}"><span>${count||0}</span><small>Followers</small></div><div class="stat-box"><span>${tl}</span><small>Likes</small></div><div class="stat-box"><span>${tv}</span><small>Views</small></div></div>${isSelf?`<div class="creator-level-card" onclick="openMonetizationModal()"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;"><span>👑 Creator Level</span><span style="color:var(--blue-color);">Wallet & Tools ›</span></div></div>`:''}</div><div class="video-grid">${uvs.map(v=>`<div class="grid-item" onclick="showFeed();openPaidFromGrid(${jsa(v.id)})">${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="">`:`<div style="width:100%;height:100%;background:var(--neon-grad);"></div>`}<div class="grid-stats"><span>👁 ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>${isSelf?`<button class="delete-btn" onclick="event.stopPropagation();deleteVideo(${jsa(v.id)})">Del</button>`:''}</div>`).join('')}</div>`;
+  p.innerHTML=`${!isSelf?`<button class="back-btn" onclick="showFeed()">← Back</button>`:''}<div class="profile-header">${isSelf?`<button class="settings-icon-btn" onclick="$('settings-modal').classList.add('open')">⚙️</button>`:''}<div class="profile-avatar-wrap"><div class="profile-avatar">${esc((name||'U')[0].toUpperCase())}</div></div><h2>${esc(name)}</h2><p style="color:var(--subtext-color);font-size:13px;">@${esc(username||'user')}</p><div class="profile-stats"><div class="stat-box"><span>${uvs.length}</span><small>Videos</small></div><div class="stat-box" onclick="${isSelf?'openFollowersModal()':''}"><span>${count||0}</span><small>Followers</small></div><div class="stat-box"><span>${tl}</span><small>Likes</small></div><div class="stat-box"><span>${tv}</span><small>Views</small></div></div>${isSelf?`<div class="creator-level-card" onclick="openMonetizationModal()"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;"><span>👑 Creator Level</span><span style="color:var(--blue-color);">Wallet & Tools ›</span></div></div>`:''}</div><div class="video-grid">${uvs.map(v=>{
+    const paid=isPaid(v),locked=paid&&!isUnlocked(v);
+    return `<div class="grid-item" onclick="showFeed();openPaidFromGrid(${jsa(v.id)})">
+      ${paid?`<div class="paid-corner ${locked?'':'unlocked'}">${locked?'🔒 PAID':'🔓 PAID'}</div>`:''}
+      ${renderGridMedia(v,locked,false)}
+      <div class="grid-stats"><span>${paid?'💎':'🌐'}</span><span>👁 ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
+      ${isSelf?`<button class="delete-btn" onclick="event.stopPropagation();deleteVideo(${jsa(v.id)})">Del</button>`:''}
+    </div>`;
+  }).join('')}</div>`;
+  queueCovers();
 }
 async function openFollowersModal(){$('followers-modal').classList.add('open');const {data}=await sb.from('follows').select('*').eq('following_id',currentUser.id);$('followers-count-title').innerText=`(${data?.length||0})`;$('followers-list').innerHTML=data?.length?data.map(f=>`<div class="comment-item"><div class="comment-avatar">${esc((f.follower_name||'U')[0].toUpperCase())}</div><div class="comment-body"><div class="comment-user">${esc(f.follower_name||'User')}</div></div></div>`).join(''):`<div class="loader">No followers yet.</div>`;}
 let confirmResolver=null;function confirmDialog(t,txt){return new Promise(res=>{confirmResolver=res;$('confirm-title').textContent=t;$('confirm-text').textContent=txt;$('confirm-modal').classList.add('open');});}function resolveConfirm(v){$('confirm-modal').classList.remove('open');if(confirmResolver){confirmResolver(v);confirmResolver=null;}}
