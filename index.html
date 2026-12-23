@@ -102,7 +102,8 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .progress-thumb{position:absolute;top:50%;left:0%;transform:translate(-50%,-50%);width:12px;height:12px;background:#fff;border-radius:50%;box-shadow:0 0 8px #00c6ff;pointer-events:none;}
 
 /* Paid Lock Overlay */
-.paid-lock-overlay{position:absolute;inset:0;z-index:12;background:rgba(7,11,24,.45);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;}
+.paid-lock-overlay{position:absolute;inset:0;z-index:12;pointer-events:none;}
+.paid-lock-card{pointer-events:auto;background:rgba(7,11,24,.45);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;}
 .paid-lock-card{background:rgba(14,20,40,.92);border:1.5px solid rgba(255,214,10,.55);border-radius:24px;padding:18px 16px;max-width:320px;width:100%;box-shadow:0 16px 40px rgba(0,0,0,.65),0 0 24px rgba(123,47,247,.25);}
 .paid-badge{display:inline-block;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:10.5px;font-weight:900;padding:4px 11px;border-radius:12px;margin-bottom:8px;text-transform:uppercase;}
 .unlock-btn{width:100%;padding:11px 14px;border-radius:14px;border:none;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px;color:#fff;}
@@ -586,7 +587,12 @@ async function watchFullAdToUnlock(vid){
   if(hasActiveMembership()){updateCardLock(vid);return showToast('👑 VIP Active — No ads needed!');}
   if(currentUser.isGuest)return showToast('Open inside Telegram to unlock!');
   if(!monetagReady())return showToast('Ad system not ready.');
-  vid=String(vid);const tk=await sb.rpc('new_ad_token',{v_id:vid});if(tk.error||!tk.data)return showToast('Try again later.');
+  vid=String(vid);
+  const tk=await sb.rpc('new_ad_token',{v_id:vid});
+  if(tk.error||!tk.data){
+    console.warn('new_ad_token error:',tk.error);
+    return showToast(tk.error?.message ? ('RPC error: '+tk.error.message) : 'Try again later.');
+  }
   const adOk=await showRewardedAd(tk.data);if(!adOk)return showToast('Ad skipped or failed.');
   const r=await sb.rpc('record_ad_watch',{v_id:vid,ad_token:tk.data});
   if(r.data){S.unlocks[vid]={...(S.unlocks[vid]||{}),ads_count:r.data.ads,unlocked:r.data.unlocked};if(r.data.unlocked){showToast('🎉 Unlocked!');updateCardLock(vid);}else{showToast(`Ad counted (${r.data.ads}/${REQUIRED_FULL_ADS})`);refreshCardLockUI(vid);}}
@@ -678,8 +684,30 @@ function renderFeed(videos){
 
 function setupAutoPlay(){
   if(S.observer)S.observer.disconnect();
-  S.observer=new IntersectionObserver(entries=>{entries.forEach(e=>{const card=e.target,vd=card.querySelector('video'),vid=card.getAttribute('data-id'),v=S.allVideos.find(x=>String(x.id)===String(vid));if(!vd)return;if(e.isIntersecting){if(v&&!isUnlocked(v)){vd.pause();return;}if(!vd.getAttribute('src')&&vd.dataset.src){vd.src=vd.dataset.src;vd.load();}vd.muted=S.preferredMuted;vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{});});if(vid&&!S.viewed.has(vid)){S.viewed.add(vid);sb.rpc('record_view',{v_id:String(vid)}).catch(()=>{});}}else{vd.pause();}});},{threshold:0.6,root:$('feed-view')});
-  document.querySelectorAll('.video-card').forEach(c=>{const vd=c.querySelector('video'),vid=c.getAttribute('data-id');vd.onclick=()=>{if(vd.paused)vd.play().catch(()=>{});else vd.pause();};vd.ontimeupdate=()=>{const f=$(`progress-fill-${vid}`),t=$(`progress-thumb-${vid}`),tc=$(`time-current-${vid}`);if(f&&vd.duration){const p=(vd.currentTime/vd.duration)*100;f.style.width=p+'%';if(t)t.style.left=p+'%';if(tc)tc.innerText=fmtTime(vd.currentTime);}};vd.onloadedmetadata=()=>{const tt=$(`time-total-${vid}`);if(tt)tt.innerText=fmtTime(vd.duration);};S.observer.observe(c);});
+  S.observer=new IntersectionObserver(entries=>{entries.forEach(e=>{const card=e.target,vd=card.querySelector('video'),vid=card.getAttribute('data-id'),v=S.allVideos.find(x=>String(x.id)===String(vid));if(!vd)return;if(e.isIntersecting){if(v&&!isUnlocked(v)){vd.pause();return;}if(!vd.getAttribute('src')&&vd.dataset.src){vd.src=vd.dataset.src;vd.load();}vd.muted=S.preferredMuted;vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{});});if(vid&&!S.viewed.has(vid)){
+      S.viewed.add(vid);
+      const vv=S.allVideos.find(x=>String(x.id)===String(vid));
+      if(vv){vv.views_count=(Number(vv.views_count)||0)+1;const vt=card.querySelector('.time-display span:last-child');if(vt)vt.textContent=vv.views_count+' views';}
+      sb.rpc('record_view',{v_id:String(vid)}).then(({error})=>{if(error)console.warn('record_view error:',error.message);}).catch(e=>console.warn('record_view:',e));
+    }}else{vd.pause();}});},{threshold:0.6,root:$('feed-view')});
+  document.querySelectorAll('.video-card').forEach(c=>{
+    const vd=c.querySelector('video'),vid=c.getAttribute('data-id');
+    let lastTap=0,tapTimer=null;
+    const onTap=(e)=>{
+      if(e.target.closest('.actions,.user-info,.paid-lock-overlay,.bottom-progress-container'))return;
+      const now=Date.now();
+      if(now-lastTap<320){
+        clearTimeout(tapTimer);lastTap=0;
+        const pt=e.touches?.[0]||e;
+        spawnBigHeart(pt.clientX||window.innerWidth/2,pt.clientY||window.innerHeight/2);
+        if(!S.liked.has(String(vid)))toggleLike(vid);
+      }else{
+        lastTap=now;
+        tapTimer=setTimeout(()=>{if(vd.paused)vd.play().catch(()=>{});else vd.pause();},220);
+      }
+    };
+    vd.onclick=null;
+    c.addEventListener('click',onTap);vd.ontimeupdate=()=>{const f=$(`progress-fill-${vid}`),t=$(`progress-thumb-${vid}`),tc=$(`time-current-${vid}`);if(f&&vd.duration){const p=(vd.currentTime/vd.duration)*100;f.style.width=p+'%';if(t)t.style.left=p+'%';if(tc)tc.innerText=fmtTime(vd.currentTime);}};vd.onloadedmetadata=()=>{const tt=$(`time-total-${vid}`);if(tt)tt.innerText=fmtTime(vd.duration);};S.observer.observe(c);});
 }
 
 function makeCover(src,isUrl){
@@ -718,6 +746,17 @@ async function runCoverQ(){
     }catch(e){}
   }
   coverBusy=false;
+}
+
+
+function spawnBigHeart(x, y){
+  const h = document.createElement('div');
+  h.className = 'big-heart';
+  h.textContent = '♥';
+  h.style.left = (x - 50) + 'px';
+  h.style.top = (y - 50) + 'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(), 820);
 }
 
 function toggleMute(vid,e){if(e)e.stopPropagation();S.preferredMuted=!S.preferredMuted;document.querySelectorAll('video').forEach(v=>v.muted=S.preferredMuted);showToast(S.preferredMuted?'🔇 Muted':'🔊 Unmuted',1200);}
