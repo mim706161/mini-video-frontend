@@ -500,7 +500,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&
 function fmtTime(s){if(isNaN(s))return'0:00';const m=Math.floor(s/60),sec=Math.floor(s%60);return `${m}:${sec<10?'0':''}${sec}`;}
 function closeModal(id){$(id).classList.remove('open');}
 let toastTimer;function showToast(m,d=2400){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),d);}
-function toggleDrawer(open){$('side-drawer').classList.toggle('open',open);$('drawer-backdrop').classList.toggle('open',open);if(open){$('drawer-name').textContent=currentUser.name;$('drawer-username').textContent='@'+currentUser.username;$('drawer-avatar').textContent=(currentUser.name||'U')[0].toUpperCase();}}
+function toggleDrawer(open){$('side-drawer').classList.toggle('open',open);$('drawer-backdrop').classList.toggle('open',open);if(open){$('drawer-name').textContent=currentUser.name;$('drawer-username').textContent='@'+currentUser.username;const dAv = S.myAvatarUrl || S.avatarsCache[currentUser.id];
+  $('drawer-avatar').innerHTML = dAv ? `<img src="${esc(dAv)}" alt="">` : (currentUser.name||'U')[0].toUpperCase();}}
 function toggleSearchBox(){const b=$('search-box-expand');b.classList.toggle('open');if(b.classList.contains('open'))$('search-input').focus();}
 
 function ageGate(){return new Promise(res=>{if(document.documentElement.classList.contains('age-ok'))return res();$('age-yes').onclick=()=>{document.documentElement.classList.add('age-ok');res();};$('age-no').onclick=()=>{try{tg?.close();}catch(e){}};});}
@@ -663,7 +664,7 @@ function renderFeed(videos){
       <div class="video-overlay">
         <div class="user-info">
           <div style="display:flex;align-items:center;gap:8px;">
-            <div class="author-badge" onclick="openUserProfile(${jsa(v.user_id)},${jsa(v.user_name)},${jsa(v.username||'')})"><div class="avatar">${esc(init)}</div><div class="author-name">${esc(v.user_name)}</div></div>
+            <div class="author-badge" onclick="openUserProfile(${jsa(v.user_id)},${jsa(v.user_name)},${jsa(v.username||'')})"><div class="avatar">${(S.avatarsCache[String(v.user_id)]||(String(v.user_id)===String(currentUser.id)?S.myAvatarUrl:''))?`<img src="${esc(S.avatarsCache[String(v.user_id)]||S.myAvatarUrl)}" alt="">`:esc(init)}</div><div class="author-name">${esc(v.user_name)}</div></div>
             ${String(currentUser.id)!==String(v.user_id)?`<button class="follow-btn ${followed?'following':''}" onclick="toggleFollow(${jsa(v.user_id)},${jsa(v.user_name)},this)">${followed?'Following':'Follow'}</button>`:''}
           </div>
           <div class="caption">${paid?`<span style="display:inline-block;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:10px;font-weight:900;padding:1px 6px;border-radius:6px;margin-right:5px;">${locked?'🔒 PAID':'🔓 PAID'}</span>`:''}${esc(v.caption||'')}</div>
@@ -707,7 +708,47 @@ function setupAutoPlay(){
       }
     };
     vd.onclick=null;
-    c.addEventListener('click',onTap);vd.ontimeupdate=()=>{const f=$(`progress-fill-${vid}`),t=$(`progress-thumb-${vid}`),tc=$(`time-current-${vid}`);if(f&&vd.duration){const p=(vd.currentTime/vd.duration)*100;f.style.width=p+'%';if(t)t.style.left=p+'%';if(tc)tc.innerText=fmtTime(vd.currentTime);}};vd.onloadedmetadata=()=>{const tt=$(`time-total-${vid}`);if(tt)tt.innerText=fmtTime(vd.duration);};S.observer.observe(c);});
+    c.addEventListener('click',onTap);vd.ontimeupdate=()=>{const f=$(`progress-fill-${vid}`),t=$(`progress-thumb-${vid}`),tc=$(`time-current-${vid}`);if(f&&vd.duration){const p=(vd.currentTime/vd.duration)*100;f.style.width=p+'%';if(t)t.style.left=p+'%';if(tc)tc.innerText=fmtTime(vd.currentTime);}};vd.onloadedmetadata=()=>{const tt=$(`time-total-${vid}`);if(tt)tt.innerText=fmtTime(vd.duration);};
+    const pw=c.querySelector('.progress-wrapper');
+    if(pw){
+      let scrubbing=false,wasPlaying=false;
+      const seekTo=(clientX)=>{
+        const rect=pw.getBoundingClientRect();
+        if(!rect.width)return;
+        const ratio=Math.max(0,Math.min(1,(clientX-rect.left)/rect.width));
+        const pct=ratio*100;
+        const f=$(`progress-fill-${vid}`),t=$(`progress-thumb-${vid}`),tc=$(`time-current-${vid}`);
+        if(f)f.style.width=pct+'%';
+        if(t)t.style.left=pct+'%';
+        if(Number.isFinite(vd.duration)&&vd.duration>0){
+          vd.currentTime=ratio*vd.duration;
+          if(tc)tc.innerText=fmtTime(vd.currentTime);
+        }
+      };
+      pw.addEventListener('pointerdown',(e)=>{
+        e.stopPropagation();
+        scrubbing=true;
+        wasPlaying=!vd.paused;
+        vd.pause();
+        pw.setPointerCapture?.(e.pointerId);
+        seekTo(e.clientX);
+      });
+      pw.addEventListener('pointermove',(e)=>{
+        if(!scrubbing)return;
+        e.stopPropagation();
+        seekTo(e.clientX);
+      });
+      const endScrub=(e)=>{
+        if(!scrubbing)return;
+        e.stopPropagation();
+        scrubbing=false;
+        seekTo(e.clientX);
+        if(wasPlaying)vd.play().catch(()=>{});
+      };
+      pw.addEventListener('pointerup',endScrub);
+      pw.addEventListener('pointercancel',endScrub);
+    }
+    S.observer.observe(c);});
 }
 
 function makeCover(src,isUrl){
@@ -788,7 +829,11 @@ async function uploadAvatar(e){
     const url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
     S.myAvatarUrl = url;
     S.avatarsCache[currentUser.id] = url;
-    try{ await sb.from('profiles').upsert({user_id: currentUser.id, avatar_url: url}, {onConflict: 'user_id'}); }catch(_){}
+    try{ localStorage.setItem('mv_avatar_' + currentUser.id, url); }catch(_){}
+    try{
+      const {error: pErr} = await sb.from('profiles').upsert({user_id: currentUser.id, avatar_url: url}, {onConflict: 'user_id'});
+      if(pErr) await sb.from('profiles').upsert({id: currentUser.id, avatar_url: url}, {onConflict: 'id'});
+    }catch(_){}
     showToast('Profile photo updated! 📷');
     openMyProfile();
   }catch(err){
@@ -803,6 +848,7 @@ async function openUserProfile(uid,name,username,isSelf=false){
   S.screen='profile';$('feed-tabs-bar').style.display='none';document.querySelectorAll('video').forEach(v=>v.pause());$('feed-view').style.display='none';
   const p=$('profile-view');p.style.display='block';
   const uvs=S.allVideos.filter(v=>String(v.user_id)===String(uid)),tl=uvs.reduce((s,v)=>s+(v.likes_count||0),0),tv=uvs.reduce((s,v)=>s+(v.views_count||0),0);
+  await hydrateProfileAvatars([uid,currentUser.id]);
   const {count}=await sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',uid);
   p.innerHTML=`${!isSelf?`<button class="back-btn" onclick="showFeed()">← Back</button>`:''}<div class="profile-header">${isSelf?`<button class="settings-icon-btn" onclick="$('settings-modal').classList.add('open')">⚙️</button>`:''}<div class="profile-avatar-wrap"><div class="profile-avatar">${(isSelf && S.myAvatarUrl) || S.avatarsCache[uid] ? `<img src="${esc((isSelf && S.myAvatarUrl) || S.avatarsCache[uid])}" alt="">` : esc((name||'U')[0].toUpperCase())}</div>${isSelf?`<button class="avatar-edit-btn" type="button" title="Change profile photo" aria-label="Change profile photo" onclick="$('avatar-input').click()">📷</button>`:``}</div>${isSelf?`<input type="file" id="avatar-input" accept="image/*" style="display:none;" onchange="uploadAvatar(event)">`:``}<h2>${esc(name)}${(isSelf&&hasActiveMembership())?'<span class="member-badge">👑 VIP</span>':''}</h2><p style="color:var(--subtext-color);font-size:13px;">@${esc(username||'user')}</p><div class="profile-stats"><div class="stat-box"><span>${uvs.length}</span><small>Videos</small></div><div class="stat-box" onclick="${isSelf?'openFollowersModal()':''}"><span>${count||0}</span><small>Followers</small></div><div class="stat-box"><span>${tl}</span><small>Likes</small></div><div class="stat-box"><span>${tv}</span><small>Views</small></div></div>${isSelf?`<div class="creator-level-card" onclick="openMonetizationModal()"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;"><span>👑 Creator Level</span><span style="color:var(--blue-color);">Wallet & Tools ›</span></div></div>`:''}</div><div class="video-grid">${uvs.map(v=>{
     const paid=isPaid(v),locked=paid&&!isUnlocked(v);
@@ -837,7 +883,52 @@ function uploadVideo(){
 }
 
 function toggleTheme(cb){document.body.classList.toggle('light-theme',cb.checked);localStorage.setItem('mv_theme',cb.checked?'light':'dark');}
-async function loadVideos(){const res=videosPre?await videosPre:await sb.from('videos').select('*').order('created_at',{ascending:false}).limit(150);videosPre=null;if(res?.data){S.allVideos=res.data;S.dataLoaded=true;applyFilters();}}
+
+async function loadMyProfileAvatar(){
+  try{
+    const saved = localStorage.getItem('mv_avatar_' + currentUser.id);
+    if(saved){ S.myAvatarUrl = saved; S.avatarsCache[currentUser.id] = saved; }
+  }catch(_){}
+  if(currentUser.isGuest)return;
+  try{
+    let {data,error} = await sb.from('profiles').select('avatar_url').eq('user_id',currentUser.id).maybeSingle();
+    if(error){
+      const alt = await sb.from('profiles').select('avatar_url').eq('id',currentUser.id).maybeSingle();
+      data = alt.data;
+    }
+    if(data?.avatar_url){
+      S.myAvatarUrl = data.avatar_url;
+      S.avatarsCache[currentUser.id] = data.avatar_url;
+      try{ localStorage.setItem('mv_avatar_' + currentUser.id, data.avatar_url); }catch(_){}
+    }
+  }catch(_){}
+}
+
+
+async function hydrateProfileAvatars(userIds = []){
+  const ids = [...new Set((userIds || []).map(String).filter(Boolean))];
+  if(!ids.length) return;
+  try{
+    let {data, error} = await sb.from('profiles').select('user_id, avatar_url').in('user_id', ids);
+    if(error || !data){
+      const alt = await sb.from('profiles').select('id, avatar_url').in('id', ids);
+      data = alt.data;
+    }
+    if(!data) return;
+    for(const row of data){
+      const uid = String(row.user_id || row.id || '');
+      if(uid && row.avatar_url){
+        S.avatarsCache[uid] = row.avatar_url;
+        if(uid === String(currentUser.id)){
+          S.myAvatarUrl = row.avatar_url;
+          try{ localStorage.setItem('mv_avatar_' + currentUser.id, row.avatar_url); }catch(_){}
+        }
+      }
+    }
+  }catch(_){}
+}
+
+async function loadVideos(){const res=videosPre?await videosPre:await sb.from('videos').select('*').order('created_at',{ascending:false}).limit(150);videosPre=null;if(res?.data){S.allVideos=res.data;S.dataLoaded=true;const uids=res.data.map(v=>v.user_id);await hydrateProfileAvatars([...uids,currentUser.id]);applyFilters();}}
 
 
 S.notifications = [];
@@ -993,6 +1084,7 @@ function setupRealtimeInboxAndNotifs(){
 (async function init(){
   if(localStorage.getItem('mv_theme')==='light'){document.body.classList.add('light-theme');if($('theme-toggle'))$('theme-toggle').checked=true;}
   await tgLogin();
+  await loadMyProfileAvatar();
   if(!currentUser.isGuest){try{const [l,f]=await Promise.all([sb.from('likes').select('video_id').eq('user_id',currentUser.id),sb.from('follows').select('following_id').eq('follower_id',currentUser.id),loadUnlocks()]);if(l.data)S.liked=new Set(l.data.map(x=>String(x.video_id)));if(f.data)S.following=new Set(f.data.map(x=>x.following_id));}catch(e){}}
   await loadVideos();
   await Promise.all([loadNotifications(), loadChannelUpdates()]);
