@@ -490,12 +490,13 @@ function ageGate(){
   });
 }
 async function tgLogin(){
-  if(!tg?.initData)return;
+  if(!tg?.initData){S.loginErr='no Telegram initData (open the app from the bot menu)';return;}
   try{
     const r=await fetch(SUPABASE_URL+'/functions/v1/tg-auth',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({initData:tg.initData})});
-    const j=await r.json();
-    if(j.token){TG_JWT=j.token;setTimeout(tgLogin,(j.expires_in-300)*1000);}else throw new Error(j.error);
-  }catch(e){console.warn('login failed',e);showToast('Login failed. Reopen the app.');}
+    const txt=await r.text();let j={};try{j=JSON.parse(txt);}catch(e){}
+    if(j.token){TG_JWT=j.token;S.loginErr='';setTimeout(tgLogin,(j.expires_in-300)*1000);}
+    else throw new Error('HTTP '+r.status+' '+(j.error||j.message||txt.slice(0,80)));
+  }catch(e){S.loginErr=e.message||String(e);console.warn('login failed',e);showToast('Login failed: '+S.loginErr,5000);}
 }
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.disableVerticalSwipes&&tg.disableVerticalSwipes();}catch(e){}}
@@ -550,7 +551,8 @@ function renderVip(){
 function openVipModal(){renderVip();$('vip-modal').classList.add('open');}
 let vipBusy=false;
 async function buyVip(plan){
-  if(currentUser.isGuest||!TG_JWT)return showToast('Open inside Telegram to buy VIP!');
+  if(currentUser.isGuest)return showToast('Open inside Telegram to buy VIP!');
+  if(!TG_JWT){await tgLogin();if(!TG_JWT)return showToast('Server login failed: '+(S.loginErr||'unknown'),6000);}
   if(!tg?.openInvoice)return showToast('Please update Telegram to pay with Stars.');
   if(vipBusy)return;vipBusy=true;
   try{
