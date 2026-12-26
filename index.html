@@ -1628,5 +1628,44 @@ function restoreTheme(){if(localStorage.getItem('mv_theme')==='light'){document.
   console.log('🚀 Mini Video v9.1.4 loaded');
 })();
 </script>
+  <script>
+(function startVideoHubHeartbeat() {
+  const HEARTBEAT_URL = "https://rkkuzkwfderknxpenyni.supabase.co/functions/v1/heartbeat";
+
+  function getActiveVideo() {
+    const v = window.currentVideo || window.activeVideo || window.S?.currentVideo || null;
+    if (v && (v.id || v.caption || v.title)) {
+      return {
+        id: v.id || null,
+        title: v.caption || v.title || null,
+      };
+    }
+    return { id: null, title: null };
+  }
+
+  async function sendHeartbeat() {
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const userId = tgUser?.id || window.currentUserId || window.currentUser?.id;
+    if (!userId) return;
+
+    const activeVideo = getActiveVideo();
+
+    try {
+      await fetch(HEARTBEAT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_id: String(userId),
+          video_id: activeVideo.id,
+          video_title: activeVideo.title,
+        }),
+      });
+    } catch (_) {}
+  }
+
+  sendHeartbeat();
+  setInterval(sendHeartbeat, 30000);
+})();
+</script>
 </body>
 </html>
