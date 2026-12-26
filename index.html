@@ -12,18 +12,18 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;}
 :root{
   --bg-color:#070b18;--text-color:#fff;--modal-bg:rgba(14,20,40,.95);--border-color:rgba(255,255,255,.12);
-  --subtext-color:rgba(255,255,255,.64);--accent-color:#ff2b55;--blue-color:#00c6ff;--purple-color:#7b2ff7;
+  --subtext-color:rgba(255,255,255,.68);--accent-color:#ff2b55;--blue-color:#00c6ff;--purple-color:#7b2ff7;
   --green-color:#30d158;--gold-color:#ffd60a;
   --neon-grad:linear-gradient(135deg,#00c6ff 0%,#7b2ff7 100%);
   --neon-glow:0 8px 28px rgba(0,198,255,.26),0 4px 16px rgba(123,47,247,.24);
-  --glass-bg:rgba(20,28,52,.62);--glass-border:rgba(255,255,255,.16);
+  --glass-bg:rgba(20,28,52,.65);--glass-border:rgba(255,255,255,.16);
   --top-bar-bg:linear-gradient(to bottom,rgba(7,11,24,.94) 64%,transparent);
   --app-height:100dvh;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
   --nav-offset:calc(78px + var(--safe-bottom));
 }
 body.light-theme{
   --bg-color:#f0f4ff;--text-color:#0f172a;--modal-bg:rgba(255,255,255,.96);--border-color:rgba(15,23,42,.1);
-  --subtext-color:rgba(15,23,42,.64);--glass-bg:rgba(255,255,255,.82);--glass-border:rgba(15,23,42,.12);
+  --subtext-color:rgba(15,23,42,.66);--glass-bg:rgba(255,255,255,.84);--glass-border:rgba(15,23,42,.12);
   --top-bar-bg:linear-gradient(to bottom,rgba(240,244,255,.95) 68%,transparent);
 }
 html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden;background:var(--bg-color);color:var(--text-color);-webkit-font-smoothing:antialiased;}
@@ -44,7 +44,6 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .brand-wrap{display:flex;align-items:center;gap:7px;flex:1;min-width:0;cursor:pointer;}
 .brand-dot{width:26px;height:26px;border-radius:8px;background:var(--neon-grad);display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(0,198,255,.45);}
 .brand-name{font-size:16px;font-weight:800;white-space:nowrap;}
-.badge-dot{position:absolute;top:-2px;right:-2px;background:#ff2b55;color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px;}
 .search-box-expand{display:none;width:100%;position:relative;}
 .search-box-expand.open{display:flex;align-items:center;}
 .search-input{width:100%;border-radius:20px;padding:8px 34px 8px 14px;background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-color);font-size:13px;outline:none;}
@@ -73,7 +72,7 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .video-card{height:var(--app-height);width:100vw;scroll-snap-align:start;position:relative;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;}
 .video-card video,.video-card .poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;}
 .video-card.is-locked .poster-img,.video-card.is-locked video{filter:blur(14px) saturate(1.25);transform:scale(1.12);}
-.video-overlay{position:absolute;bottom:0;left:0;right:0;padding:48px 14px calc(var(--nav-offset) + 36px);background:linear-gradient(to top,rgba(7,11,24,.78) 0%,rgba(7,11,24,.22) 55%,transparent 100%);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:5;}
+.video-overlay{position:absolute;bottom:0;left:0;right:0;padding:48px 14px calc(var(--nav-offset) + 38px);background:linear-gradient(to top,rgba(7,11,24,.82) 0%,rgba(7,11,24,.22) 55%,transparent 100%);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:8;}
 .user-info{pointer-events:auto;max-width:68%;display:flex;flex-direction:column;gap:7px;}
 .author-badge{display:flex;align-items:center;gap:8px;cursor:pointer;}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--neon-grad);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff;border:1.5px solid rgba(255,255,255,.35);overflow:hidden;flex-shrink:0;}
@@ -83,7 +82,7 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .follow-btn{padding:5px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.25);font-size:12px;font-weight:700;color:#fff;cursor:pointer;background:var(--neon-grad);box-shadow:var(--neon-glow);}
 .follow-btn.following{background:var(--glass-bg);box-shadow:none;}
 
-.actions{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.actions{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:20;}
 .action-btn{background:none;border:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .12s;}
 .action-btn:active{transform:scale(.88);}
 .icon-svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7));}
@@ -101,18 +100,31 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .progress-fill{height:100%;background:var(--neon-grad);border-radius:4px;width:0%;pointer-events:none;}
 .progress-thumb{position:absolute;top:50%;left:0%;transform:translate(-50%,-50%);width:12px;height:12px;background:#fff;border-radius:50%;box-shadow:0 0 8px #00c6ff;pointer-events:none;}
 
-/* Paid Lock Overlay */
-.paid-lock-overlay{position:absolute;inset:0;z-index:12;pointer-events:none;}
-.paid-lock-card{pointer-events:auto;background:rgba(7,11,24,.45);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;}
-.paid-lock-card{background:rgba(14,20,40,.92);border:1.5px solid rgba(255,214,10,.55);border-radius:24px;padding:18px 16px;max-width:320px;width:100%;box-shadow:0 16px 40px rgba(0,0,0,.65),0 0 24px rgba(123,47,247,.25);}
-.paid-badge{display:inline-block;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:10.5px;font-weight:900;padding:4px 11px;border-radius:12px;margin-bottom:8px;text-transform:uppercase;}
-.unlock-btn{width:100%;padding:11px 14px;border-radius:14px;border:none;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px;color:#fff;}
+/* Paid Lock Overlay — balanced & non-overlapping */
+.paid-lock-overlay{
+  position:absolute;inset:0;z-index:14;
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(var(--safe-top) + 118px) 68px calc(var(--nav-offset) + 74px) 16px;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(7,11,24,.28),rgba(7,11,24,.52));
+}
+.paid-lock-card{
+  pointer-events:auto;position:relative;width:100%;max-width:308px;
+  padding:16px 15px 14px;border-radius:24px;text-align:center;
+  border:1.5px solid rgba(255,214,10,.55);
+  background:radial-gradient(130% 90% at 8% 0%,rgba(255,255,255,.26),rgba(14,20,40,.92) 60%);
+  backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:0 18px 42px rgba(0,0,0,.55),0 0 24px rgba(123,47,247,.22);
+}
+.paid-badge{display:inline-block;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:10.5px;font-weight:900;padding:4px 11px;border-radius:12px;margin-bottom:7px;text-transform:uppercase;}
+.unlock-btn{width:100%;padding:10px 13px;border-radius:14px;border:none;font-weight:800;font-size:12.8px;cursor:pointer;margin-top:7px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45);}
 .unlock-ad-btn{background:linear-gradient(135deg,#30d158,#16a34a);}
 .unlock-share-btn{background:var(--neon-grad);}
-.progress-line{display:flex;gap:6px;margin-top:10px;justify-content:center;flex-wrap:wrap;}
-.progress-pill{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;}
+.unlock-vip-btn{background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;}
+.progress-line{display:flex;gap:6px;margin-top:9px;justify-content:center;flex-wrap:wrap;}
+.progress-pill{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;}
 .progress-pill.done{background:rgba(48,209,88,.25);color:#4ade80;}
-.share-note{font-size:10.5px;color:var(--subtext-color);margin-top:6px;}
+.share-note{font-size:10.5px;color:var(--subtext-color);margin-top:7px;}
 
 /* Profile & Grids */
 #profile-view{display:none;height:var(--app-height);width:100%;overflow-y:auto;background:var(--bg-color);padding:16px;padding-top:calc(84px + var(--safe-top));padding-bottom:calc(96px + var(--safe-bottom));}
@@ -125,16 +137,13 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .profile-stats{display:flex;justify-content:center;gap:18px;margin-top:14px;flex-wrap:wrap;}
 .stat-box span{display:block;font-size:16px;font-weight:800;}
 .stat-box small{color:var(--subtext-color);font-size:11px;}
-.creator-level-card{margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(0,198,255,.14),rgba(123,47,247,.18));border:1px solid rgba(0,198,255,.3);text-align:left;cursor:pointer;}
 .video-grid,.paid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px;}
-.paid-grid{padding:calc(var(--safe-top) + 114px) 8px calc(var(--nav-offset) + 16px);margin-top:0;}
+.paid-grid{padding:calc(var(--safe-top) + 122px) 8px calc(var(--nav-offset) + 16px);margin-top:0;}
 #feed-view.grid-mode{scroll-snap-type:none;scroll-behavior:auto;background:var(--bg-color);}
 .grid-item{aspect-ratio:9/16;background:#111827;position:relative;overflow:hidden;border-radius:12px;cursor:pointer;border:1px solid var(--glass-border);}
 .grid-item video,.grid-item img{width:100%;height:100%;object-fit:cover;display:block;}
-.grid-item.paid-blur img,.grid-item.paid-blur video{filter:blur(9px) saturate(1.25);transform:scale(1.14);}
-.grid-item .paid-corner{position:absolute;top:6px;left:6px;z-index:3;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:9px;font-weight:900;padding:3px 7px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.45);}
-.grid-item .paid-corner.unlocked{background:rgba(48,209,88,.9);color:#000;}
-.grid-item.is-locked-card::after{content:"🔒 Unlock";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;padding:6px 12px;border-radius:999px;background:rgba(7,11,24,.78);border:1px solid rgba(255,214,10,.75);color:#ffd60a;font-size:11px;font-weight:800;letter-spacing:.2px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap;}
+.grid-item.paid-blur::after{content:"🔒";position:absolute;bottom:6px;right:6px;z-index:4;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:50%;background:rgba(7,11,24,.78);border:1px solid rgba(255,214,10,.75);color:#ffd60a;}
+.grid-item .paid-corner{position:absolute;top:6px;left:6px;z-index:3;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:9px;font-weight:900;padding:3px 7px;border-radius:8px;}
 .grid-stats{position:absolute;bottom:5px;left:5px;font-size:10px;color:#fff;padding:3px 6px;border-radius:8px;background:rgba(7,11,24,.75);display:flex;gap:5px;z-index:3;}
 .delete-btn{position:absolute;top:5px;right:5px;background:#ff2b55;color:#fff;border:none;border-radius:8px;padding:4px 8px;font-size:10px;cursor:pointer;font-weight:700;z-index:5;}
 
@@ -150,6 +159,8 @@ html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden
 .ref-btn{flex:1;padding:10px;border-radius:12px;border:none;font-size:12px;font-weight:700;cursor:pointer;}
 .ref-btn.primary{background:var(--neon-grad);color:#fff;}
 .ref-btn.secondary{background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-color);}
+.ref-count{font-size:26px;font-weight:800;color:var(--blue-color);}
+.ref-sub{font-size:11.5px;color:var(--subtext-color);margin-top:2px;}
 
 .file-box{border:2px dashed rgba(0,198,255,.55);background:rgba(0,198,255,.06);border-radius:18px;padding:24px;text-align:center;margin:10px 0 12px;cursor:pointer;color:var(--text-color);display:block;font-size:13.5px;font-weight:600;}
 textarea{width:100%;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:12px;color:var(--text-color);font-size:14px;resize:none;height:76px;margin-bottom:12px;outline:none;}
@@ -189,6 +200,8 @@ input:checked + .slider:before{transform:translateX(22px);}
 .age-ok #age-gate{display:none;}
 .age-card{width:100%;max-width:340px;text-align:center;color:#fff;padding:26px 20px 20px;border-radius:28px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(24px);}
 .age-badge{width:70px;height:70px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;background:linear-gradient(135deg,#ff2b55,#ff7a18);}
+.age-card h2{font-size:20px;margin-bottom:8px;}
+.age-card p{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.8);margin-bottom:18px;}
 .age-btn{display:block;width:100%;padding:13px;border-radius:16px;border:none;font-size:14.5px;font-weight:700;cursor:pointer;margin-top:10px;color:#fff;}
 .age-btn.yes{background:var(--neon-grad);}
 .age-btn.no{background:rgba(255,255,255,.1);border:1px solid var(--glass-border);}
@@ -203,62 +216,21 @@ input:checked + .slider:before{transform:translateX(22px);}
 .confirm-cancel{background:var(--glass-bg);color:var(--text-color);}
 .confirm-ok{background:#ff2b55;color:#fff;}
 .coming-soon-card{background:var(--modal-bg);border:1px solid var(--glass-border);border-radius:24px;padding:24px 20px;max-width:340px;width:100%;text-align:center;}
+.coming-soon-icon{font-size:48px;margin-bottom:10px;}
+.coming-soon-badge{display:inline-block;background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:10px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;}
 .coming-soon-close{width:100%;padding:12px;border-radius:14px;border:none;background:var(--neon-grad);color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
 .loader,.error-state{text-align:center;padding:50px 20px;color:var(--subtext-color);font-size:14px;}
 .retry-btn{margin-top:12px;padding:10px 22px;border-radius:14px;border:none;background:var(--neon-grad);color:#fff;font-weight:700;cursor:pointer;}
 .back-btn{background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-color);padding:8px 14px;border-radius:12px;margin-bottom:10px;cursor:pointer;font-weight:700;}
 
-.member-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;}
-.member-card{background:linear-gradient(135deg,rgba(255,214,10,.14),rgba(123,47,247,.18));border:1px solid rgba(255,214,10,.45);border-radius:18px;padding:14px;margin-bottom:12px;}
-.plan-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;}
-.plan-box{background:var(--glass-bg);border:1.5px solid var(--glass-border);border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
-.plan-box.featured{border-color:rgba(255,214,10,.75);background:linear-gradient(135deg,rgba(255,214,10,.12),rgba(0,198,255,.1));}
-.plan-price{font-size:16px;font-weight:900;color:var(--gold-color);}
-.plan-btn{padding:9px 14px;border-radius:12px;border:none;background:var(--neon-grad);color:#fff;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap;}
-.plan-btn.gold{background:linear-gradient(135deg,#ffd60a,#ff7a18);color:#000;}
-
-
-/* Paid cover: liquid glass — cover stays visible, glass card floats on it */
-.paid-lock-overlay{pointer-events:none;align-items:flex-start;justify-content:flex-end;padding:20px 64px calc(var(--nav-offset) + 150px) 16px;background:linear-gradient(to top,rgba(0,0,0,.38),rgba(0,0,0,0) 60%);backdrop-filter:none;-webkit-backdrop-filter:none;}
-.paid-lock-card{pointer-events:auto;position:relative;max-width:300px;padding:14px 14px 12px;border:none;border-radius:28px;background:radial-gradient(130% 90% at 8% 0%,rgba(255,255,255,.38),rgba(255,255,255,.07) 55%),rgba(255,255,255,.06);backdrop-filter:blur(16px) saturate(200%) brightness(1.1);-webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.1);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.25),inset 0 0 28px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.35);text-shadow:0 1px 6px rgba(0,0,0,.5);}
-.paid-lock-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
-.unlock-btn{padding:9px 12px;margin-top:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55);}
-.unlock-ad-btn{background:linear-gradient(135deg,rgba(48,209,88,.88),rgba(36,138,61,.88));}
-.unlock-share-btn{background:linear-gradient(135deg,rgba(10,132,255,.88),rgba(94,92,230,.88));}
-.grid-item.paid-blur img,.grid-item.paid-blur video{filter:blur(4px) saturate(1.3);transform:scale(1.08);}
-.grid-item.paid-blur::before{content:"";position:absolute;inset:0;z-index:2;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.05));backdrop-filter:blur(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.3);pointer-events:none;}
-/* Cover stays clear; only the text on top is glass */
-.grid-item.paid-blur img,.grid-item.paid-blur video{filter:none;transform:none;}
-.grid-item.paid-blur::before{display:none;}
-.grid-item.paid-blur::after{content:"🔒";top:auto;bottom:6px;left:auto;right:6px;transform:none;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(12px) saturate(190%);-webkit-backdrop-filter:blur(12px) saturate(190%);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.3);filter:none;}
-.grid-item .paid-corner{background:rgba(255,214,10,.2);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(12px) saturate(190%);-webkit-backdrop-filter:blur(12px) saturate(190%);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.3);text-shadow:0 1px 4px rgba(0,0,0,.5);}
-.grid-stats{background:rgba(255,255,255,.14);backdrop-filter:blur(12px) saturate(190%);-webkit-backdrop-filter:blur(12px) saturate(190%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 1px rgba(255,255,255,.6);text-shadow:0 1px 4px rgba(0,0,0,.5);}
-.paid-badge{background:rgba(255,214,10,.22);color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 1px rgba(255,255,255,.7);text-shadow:0 1px 4px rgba(0,0,0,.5);}
-#feed-view.grid-mode{scroll-snap-type:none;scroll-behavior:auto;}
-.paid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:calc(env(safe-area-inset-top,0px) + 124px) 8px calc(var(--nav-offset,82px) + 16px);}
-#age-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 0%,#3a0f24,#000 70%);}
-.age-ok #age-gate{display:none;}
-.age-card{width:100%;max-width:340px;text-align:center;color:#fff;padding:26px 20px 20px;border-radius:28px;background:radial-gradient(130% 90% at 8% 0%,rgba(255,255,255,.28),rgba(255,255,255,.06) 55%),rgba(255,255,255,.05);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(255,255,255,.2),0 20px 50px rgba(0,0,0,.5);}
-.age-badge{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;background:linear-gradient(135deg,rgba(255,43,85,.92),rgba(255,94,58,.92));box-shadow:inset 0 1px 1px rgba(255,255,255,.6);}
-.age-card h2{font-size:20px;margin-bottom:8px;}
-.age-card p{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.8);margin-bottom:18px;}
-.age-btn{display:block;width:100%;padding:13px;border-radius:16px;border:none;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;color:#fff;}
-.age-btn.yes{background:linear-gradient(135deg,rgba(255,43,85,.92),rgba(255,94,58,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.5);}
-.age-btn.no{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);}
-.video-card:has(.paid-lock-overlay:not([style*="none"])){background:linear-gradient(135deg,#5b2a86,#d4145a,#ff7a18);}
-.video-card:has(.paid-lock-overlay:not([style*="none"])) .poster-img,.video-card:has(.paid-lock-overlay:not([style*="none"])) video{filter:blur(16px) saturate(1.25);transform:scale(1.12);}
-.grid-item{overflow:hidden;}
-.grid-item.paid-blur img,.grid-item.paid-blur video{filter:blur(9px) saturate(1.25);transform:scale(1.15);}
 .vip-status{font-size:18px;font-weight:900;margin-bottom:4px;}
 .vip-note{font-size:12.5px;color:var(--subtext-color);margin-bottom:10px;line-height:1.45;}
-.vip-plan{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;margin-top:8px;border-radius:18px;background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:inset 0 1px 1px rgba(255,255,255,.35);}
+.vip-plan{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;margin-top:8px;border-radius:18px;background:var(--glass-bg);border:1px solid var(--glass-border);}
 .vip-plan.hot{border-color:rgba(255,214,10,.65);}
 .vip-tag{margin-left:8px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px;background:rgba(255,214,10,.25);color:#ffb800;}
 .vip-sub{font-size:11.5px;color:var(--subtext-color);margin-top:2px;}
-.vip-buy{border:none;border-radius:14px;padding:9px 14px;font-weight:800;font-size:14px;color:#000;background:linear-gradient(135deg,#ffd60a,#ff9f0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);cursor:pointer;}
-/* carried over from previous version */
-.ref-count{font-size:26px;font-weight:800;color:var(--blue-color);}
-.ref-sub{font-size:11.5px;color:var(--subtext-color);margin-top:2px;}
+.vip-buy{border:none;border-radius:14px;padding:9px 14px;font-weight:800;font-size:14px;color:#000;background:linear-gradient(135deg,#ffd60a,#ff9f0a);cursor:pointer;}
+
 .channel-ad{position:fixed;left:12px;right:12px;bottom:calc(82px + var(--safe-bottom));z-index:45;background:linear-gradient(135deg,rgba(10,132,255,.92),rgba(94,92,230,.92));backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(10,132,255,.4);}
 .channel-ad.show{display:flex;}
 .channel-ad-icon{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
@@ -267,8 +239,6 @@ input:checked + .slider:before{transform:translateX(22px);}
 .channel-ad-text small{font-size:10.5px;opacity:.9;}
 .channel-ad-btn{background:#fff;color:#0a84ff;border:none;border-radius:10px;padding:7px 12px;font-size:11.5px;font-weight:800;cursor:pointer;flex-shrink:0;}
 .channel-ad-close{background:none;border:none;color:rgba(255,255,255,.7);font-size:16px;cursor:pointer;padding:4px;flex-shrink:0;}
-.coming-soon-icon{font-size:48px;margin-bottom:10px;}
-.coming-soon-badge{display:inline-block;background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:10px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;}
 </style>
 </head>
 <body>
@@ -388,7 +358,6 @@ input:checked + .slider:before{transform:translateX(22px);}
 <div class="modal-backdrop" id="monetization-modal">
   <div class="modal-content">
     <div class="settings-title">💎 Monetization & Tools<button class="comment-close" onclick="closeModal('monetization-modal')" aria-label="Close">✕</button></div>
-
     <div class="referral-card" style="background:linear-gradient(135deg,rgba(255,214,10,.10),rgba(255,159,10,.10));border-color:rgba(255,214,10,.3);margin-top:0;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <h4 style="margin:0;">💎 Wallet & Coins</h4>
@@ -400,7 +369,6 @@ input:checked + .slider:before{transform:translateX(22px);}
         <button class="ref-btn secondary" onclick="showComingSoonInfo('checkin')">📅 Daily Check-in</button>
       </div>
     </div>
-
     <div class="referral-card" style="margin-top:12px;">
       <h4>🔗 Invite Friends & Earn Visitors</h4>
       <div class="ref-count" id="monetization-ref-count">0</div>
@@ -410,7 +378,6 @@ input:checked + .slider:before{transform:translateX(22px);}
         <button class="ref-btn secondary" onclick="copyReferralLink()">📋 Copy</button>
       </div>
     </div>
-
     <div class="referral-card" style="background:linear-gradient(135deg,rgba(255,214,10,.12),rgba(255,159,10,.12));border-color:rgba(255,214,10,.35);margin-top:12px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <h4 style="margin:0;">🏆 Creator Monetization</h4>
@@ -443,8 +410,8 @@ input:checked + .slider:before{transform:translateX(22px);}
     <div class="settings-item"><span>🌞 Light Mode</span><label class="switch"><input type="checkbox" id="theme-toggle" onchange="toggleTheme(this)"><span class="slider"></span></label></div>
     <div class="settings-item"><span>📢 Official Channel</span><button onclick="closeModal('settings-modal');openChannel()" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff;border:none;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Join</button></div>
     <div class="settings-item"><span>💎 Monetization & Tools</span><button onclick="closeModal('settings-modal');openMonetizationModal()" style="background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;border:none;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Open</button></div>
-        <div class="settings-item"><span>👑 VIP Membership</span><button onclick="closeModal('settings-modal');openVipModal()" style="background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;border:none;padding:7px 14px;border-radius:14px;font-weight:700;font-size:13px;">Open</button></div>
-        <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color);font-size:13px;">v9.1.4</span></div>
+    <div class="settings-item"><span>👑 VIP Membership</span><button onclick="closeModal('settings-modal');openVipModal()" style="background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;border:none;padding:7px 14px;border-radius:14px;font-weight:700;font-size:13px;">Open</button></div>
+    <div class="settings-item"><span>ℹ️ App Version</span><span style="color:var(--subtext-color);font-size:13px;">v9.1.5</span></div>
   </div>
 </div>
 
@@ -486,23 +453,17 @@ input:checked + .slider:before{transform:translateX(22px);}
     <div style="margin-bottom:12px;">
       <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">🔐 Video Access Type</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <label id="public-access-label" style="display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;padding:12px 10px;border-radius:14px;border:2px solid var(--green-color);background:rgba(48,209,88,.12);cursor:pointer;transition:all .2s;">
-          <div style="display:flex;align-items:center;gap:6px;">
-            <input type="radio" name="video-access-type" id="public-video-radio" value="public" checked onchange="syncUploadAccessUI()">
-            <span>🌐 Public</span>
-          </div>
+        <label id="public-access-label" style="display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;padding:12px 10px;border-radius:14px;border:2px solid var(--green-color);background:rgba(48,209,88,.12);cursor:pointer;">
+          <div style="display:flex;align-items:center;gap:6px;"><input type="radio" name="video-access-type" id="public-video-radio" value="public" checked onchange="syncUploadAccessUI()"><span>🌐 Public</span></div>
           <small style="font-size:10px;color:var(--subtext-color);font-weight:500;margin-left:22px;">Anyone can watch free</small>
         </label>
-        <label id="paid-access-label" style="display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;padding:12px 10px;border-radius:14px;border:2px solid var(--glass-border);background:var(--glass-bg);cursor:pointer;transition:all .2s;">
-          <div style="display:flex;align-items:center;gap:6px;">
-            <input type="radio" name="video-access-type" id="paid-video-radio" value="paid" onchange="syncUploadAccessUI()">
-            <span>💎 Paid</span>
-          </div>
+        <label id="paid-access-label" style="display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;padding:12px 10px;border-radius:14px;border:2px solid var(--glass-border);background:var(--glass-bg);cursor:pointer;">
+          <div style="display:flex;align-items:center;gap:6px;"><input type="radio" name="video-access-type" id="paid-video-radio" value="paid" onchange="syncUploadAccessUI()"><span>💎 Paid</span></div>
           <small style="font-size:10px;color:var(--subtext-color);font-weight:500;margin-left:22px;">Locked — must unlock</small>
         </label>
       </div>
       <div id="paid-option-hint" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.35);font-size:11.5px;color:var(--gold-color);line-height:1.45;">
-        <b>💎 Paid Video selected:</b> viewers must watch <b>3 full ads</b> OR invite <b>10 unique visitors</b> via share link to unlock. Caption will automatically get a <code style="background:rgba(255,214,10,.2);padding:1px 4px;border-radius:4px;">[PAID]</code> tag.
+        <b>💎 Paid Video selected:</b> viewers must watch <b>3 full ads</b> OR invite <b>10 unique visitors</b> via share link to unlock.
       </div>
     </div>
     <div class="progress-container" id="progress-container"><div class="progress-bar" id="progress-bar">0%</div></div>
@@ -542,7 +503,6 @@ input:checked + .slider:before{transform:translateX(22px);}
 </div>
 
 <script>
-/* ============ Config ============ */
 const SUPABASE_URL='https://rkkuzkwfderknxpenyni.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_lZdvaKrvEi-7hzixWrOCzA_FoJxJ56b';
 const BACKEND_UPLOAD_URL='https://video-backend-7mbc.onrender.com/upload';
@@ -551,8 +511,16 @@ const CHANNEL_USERNAME='videohub4u';
 const REQUIRED_FULL_ADS=3,REQUIRED_VALID_SHARES=10;
 
 let TG_JWT=null;
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:(u,o={})=>{const h=new Headers(o.headers||{});if(TG_JWT)h.set('Authorization','Bearer '+TG_JWT);return fetch(u,{...o,headers:h});}}});
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+  auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
+  global:{fetch:(u,o={})=>{const h=new Headers(o.headers||{});if(TG_JWT)h.set('Authorization','Bearer '+TG_JWT);return fetch(u,{...o,headers:h});}}
+});
 let videosPre=Promise.resolve(sb.from('videos').select('*').order('created_at',{ascending:false}).limit(150)).catch(()=>null);
+
+const $=id=>document.getElementById(id);
+const jsa=s=>esc(JSON.stringify(String(s??'')));
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
 function ageGate(){
   return new Promise(res=>{
     if(document.documentElement.classList.contains('age-ok'))return res();
@@ -560,48 +528,45 @@ function ageGate(){
     $('age-no').onclick=()=>{try{tg?.close();}catch(e){}if(!tg)location.href='about:blank';};
   });
 }
-async function tgLogin(){
-  if(!tg?.initData){S.loginErr='no Telegram initData (open the app from the bot menu)';return;}
-  try{
-    const r=await fetch(SUPABASE_URL+'/functions/v1/tg-auth',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({initData:tg.initData})});
-    const txt=await r.text();let j={};try{j=JSON.parse(txt);}catch(e){}
-    if(j.token){TG_JWT=j.token;S.loginErr='';setTimeout(tgLogin,(j.expires_in-300)*1000);}
-    else throw new Error('HTTP '+r.status+' '+(j.error||j.message||txt.slice(0,80)));
-  }catch(e){S.loginErr=e.message||String(e);console.warn('login failed',e);showToast('Login failed: '+S.loginErr,5000);}
-}
+
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.disableVerticalSwipes&&tg.disableVerticalSwipes();}catch(e){}}
 const hasTelegramUser=!!tg?.initDataUnsafe?.user;
 const tgUser=tg?.initDataUnsafe?.user||{id:'guest_'+Math.floor(Math.random()*1e5),first_name:'Guest',username:'guest'};
 const currentUser={id:String(tgUser.id),name:[tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ')||'User',username:tgUser.username||'user',isGuest:!hasTelegramUser};
+window.currentUser=currentUser;
+window.currentUserId=currentUser.id;
 
-/* ============ State ============ */
 const S={
   allVideos:[],filteredVideos:[],activeTab:'home',screen:'feed',
   liked:new Set(),following:new Set(),viewed:new Set(),
   activeCommentVideoId:null,dragging:false,
   unlocks:{},observer:null,searchTimer:null,preferredMuted:false,paidGrid:false,uploadXhr:null,
-  dataLoaded:false,referralCount:0,
-  avatarsCache:{}, // user_id -> avatar_url
-  myAvatarUrl:null
+  dataLoaded:false,referralCount:0,avatarsCache:{},myAvatarUrl:null,loginErr:'',currentVideo:null
 };
+
+async function tgLogin(){
+  if(!tg?.initData){S.loginErr='no Telegram initData';return;}
+  try{
+    const r=await fetch(SUPABASE_URL+'/functions/v1/tg-auth',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({initData:tg.initData})});
+    const txt=await r.text();let j={};try{j=JSON.parse(txt);}catch(e){}
+    if(j.token){TG_JWT=j.token;S.loginErr='';setTimeout(tgLogin,(j.expires_in-300)*1000);}
+    else throw new Error('HTTP '+r.status+' '+(j.error||j.message||txt.slice(0,80)));
+  }catch(e){S.loginErr=e.message||String(e);console.warn('login failed',e);}
+}
 
 const videoMuteState=new Map();
 const seenThisSession=new Map();
 let homeRefreshCount=0;const _rm=new Map();const rnd=k=>{if(!_rm.has(k))_rm.set(k,Math.random());return _rm.get(k);};
 
-/* ============ Utils ============ */
-const $=id=>document.getElementById(id);
-const jsa=s=>esc(JSON.stringify(String(s??'')));
-const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function setAppHeight(){const h=window.visualViewport?window.visualViewport.height:window.innerHeight;document.documentElement.style.setProperty('--app-height',`${h}px`);}
 let resizeRaf;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeRaf);resizeRaf=requestAnimationFrame(setAppHeight);});
 window.addEventListener('orientationchange',setAppHeight);
-if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{cancelAnimationFrame(resizeRaf);resizeRaf=requestAnimationFrame(setAppHeight);});
 setAppHeight();
 
 let toastTimer;function showToast(m,d=2400){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),d);}
 function fmtTime(s){if(isNaN(s))return'0:00';const m=Math.floor(s/60),sec=Math.floor(s%60);return `${m}:${sec<10?'0':''}${sec}`;}
+
 const VIP_PLANS=[
   {id:'7d',name:'7 Days',stars:50},
   {id:'30d',name:'30 Days',stars:150,tag:'POPULAR'},
@@ -617,7 +582,7 @@ async function loadVip(){
 }
 function renderVip(){
   $('vip-status').textContent=vipActive()?(S.vip.plan==='life'?'👑 Lifetime VIP':'👑 VIP until '+new Date(S.vip.expires).toLocaleDateString()):'Free account';
-  $('vip-plans').innerHTML=VIP_PLANS.map(p=>`<div class="vip-plan${p.tag==='POPULAR'?' hot':''}"><div><b>${p.name}</b>${p.tag?`<span class="vip-tag">${p.tag}</span>`:''}<div class="vip-sub">${p.id==='life'?'One-time, forever':'Adds to your VIP time'}</div></div><button class="vip-buy" onclick="buyVip('${p.id}')">⭐ ${p.stars}</button></div>`).join('');
+  $('vip-plans').innerHTML=VIP_PLANS.map(p=>`<div class="vip-plan${p.tag==='POPULAR'?' hot':''}"><div><b>${p.name}</b>${p.tag?`<span class="vip-tag">${p.tag}</span>`:''}<div class="vip-sub">Adds to your VIP time</div></div><button class="vip-buy" onclick="buyVip('${p.id}')">⭐ ${p.stars}</button></div>`).join('');
 }
 function openVipModal(){renderVip();$('vip-modal').classList.add('open');}
 let vipBusy=false;
@@ -638,38 +603,26 @@ async function waitVip(){
     if(vipActive()){renderVip();closeModal('vip-modal');showToast('👑 VIP activated!');applyFilters();return;}
     await new Promise(z=>setTimeout(z,1500));
   }
-  showToast('Payment received. VIP will activate shortly.',4000);
 }
+
 function toggleDrawer(open){
   $('side-drawer').classList.toggle('open',open);$('drawer-backdrop').classList.toggle('open',open);
   if(open){$('drawer-name').textContent=currentUser.name||'User';$('drawer-username').textContent=currentUser.username?'@'+currentUser.username:'';$('drawer-avatar').textContent=(currentUser.name||'U')[0].toUpperCase();}
 }
 function toggleSearchBox(){const b=$('search-box-expand');b.classList.toggle('open');if(b.classList.contains('open'))$('search-input').focus();}
 function closeModal(id){$(id).classList.remove('open');}
-function genToken(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10);}
 
 let confirmResolver=null;
 function confirmDialog(title,text){return new Promise(res=>{confirmResolver=res;$('confirm-title').textContent=title;$('confirm-text').textContent=text;$('confirm-modal').classList.add('open');});}
 function resolveConfirm(v){$('confirm-modal').classList.remove('open');if(confirmResolver){confirmResolver(v);confirmResolver=null;}}
 
-/* ============ Avatar Helpers ============ */
+/* Avatars */
 function getAvatarUrl(userId){
   if(String(userId)===String(currentUser.id) && S.myAvatarUrl) return S.myAvatarUrl;
   return S.avatarsCache[String(userId)] || null;
 }
-function avatarHTML(userId, userName, size=38, extraStyle=''){
-  const url=getAvatarUrl(userId);
-  const initial=(userName||'U')[0].toUpperCase();
-  const cls = size>=60 ? 'profile-avatar' : 'avatar';
-  const styles = `width:${size}px;height:${size}px;font-size:${Math.round(size*0.42)}px;${extraStyle}`;
-  if(url){
-    return `<div class="${cls}" style="${styles}"><img src="${esc(url)}" alt="${esc(initial)}" data-i="${esc(initial)}" onerror="this.parentElement.textContent=this.dataset.i"></div>`;
-  }
-  return `<div class="${cls}" style="${styles}">${esc(initial)}</div>`;
-}
 async function loadAvatarsForVideos(videos){
   const ids=[...new Set(videos.map(v=>String(v.user_id)))];
-  if(!ids.length)return;
   const need=ids.filter(id=>!S.avatarsCache[id] && id!==String(currentUser.id));
   if(!need.length)return;
   try{
@@ -684,8 +637,6 @@ async function loadMyAvatar(){
     if(data?.avatar_url){S.myAvatarUrl=data.avatar_url;S.avatarsCache[currentUser.id]=data.avatar_url;}
   }catch(e){}
 }
-
-/* ============ Profile Photo Upload ============ */
 function openAvatarPicker(){
   if(currentUser.isGuest)return showToast('Open inside Telegram to change photo!');
   $('avatar-input').click();
@@ -698,132 +649,72 @@ async function handleAvatarSelect(e){
   try{
     const ext=(f.name.split('.').pop()||'jpg').toLowerCase();
     const filePath=`${currentUser.id}_${Date.now()}.${ext}`;
-    const {error:upErr}=await sb.storage.from('avatars').upload(filePath, f, {upsert:true, contentType:f.type});
+    const {error:upErr}=await sb.storage.from('avatars').upload(filePath,f,{upsert:true,contentType:f.type});
     if(upErr)throw upErr;
-    const {data:urlData}=sb.storage.from('avatars').getPublicUrl(filePath);
-    const publicUrl=urlData?.publicUrl;
+    const publicUrl=sb.storage.from('avatars').getPublicUrl(filePath)?.data?.publicUrl;
     if(!publicUrl)throw new Error('No public URL');
     const {error:dbErr}=await sb.from('profiles').upsert({user_id:currentUser.id,avatar_url:publicUrl,updated_at:new Date().toISOString()},{onConflict:'user_id'});
     if(dbErr)throw dbErr;
-    S.myAvatarUrl=publicUrl;
-    S.avatarsCache[currentUser.id]=publicUrl;
+    S.myAvatarUrl=publicUrl;S.avatarsCache[currentUser.id]=publicUrl;
     showToast('Profile photo updated! 🎉',1800);
     openUserProfile(currentUser.id,currentUser.name,currentUser.username,true);
-  }catch(err){
-    showToast('Error: '+(err.message||'Upload failed'));
-  }
+  }catch(err){showToast('Error: '+(err.message||'Upload failed'),3500);}
   e.target.value='';
 }
 
-/* ============ Monetag ============ */
+/* Monetag */
 const MT_FN=(document.querySelector('script[data-sdk]')||{dataset:{}}).dataset.sdk||'';
 function monetagReady(){return !!MT_FN&&typeof window[MT_FN]==='function';}
-
 function setupInAppAds(){
-  if(vipActive())return;
-  if(!monetagReady()){
-    console.warn('Monetag SDK not loaded');
-    return;
-  }
-  try{
-    window[MT_FN]({
-      type:'inApp',
-      inAppSettings:{frequency:2,capping:0.1,interval:30,timeout:5,everyPage:false}
-    }).catch(e=>console.warn('InApp ad error:',e));
-    console.log('✅ Monetag In-App ads configured (2 ads / 6 min, 30s apart)');
-  }catch(e){
-    console.warn('InApp setup failed:',e);
-  }
+  if(vipActive()||!monetagReady())return;
+  try{window[MT_FN]({type:'inApp',inAppSettings:{frequency:2,capping:0.1,interval:30,timeout:5,everyPage:false}}).catch(()=>{});}catch(e){}
 }
-
-/* Rewarded Interstitial (প্রথমে) */
 function showRewardedInterstitial(ymid){
   return new Promise((resolve,reject)=>{
     if(!monetagReady())return reject(new Error('Ad SDK not loaded'));
-    try{
-      // type: 'inApp' নয়, শুধু direct call = Rewarded Interstitial
-      const res = window[MT_FN]({ymid});
-      if(res && typeof res.then==='function'){
-        res.then(resolve).catch(reject);
-      }else{reject(new Error('No ad promise'));}
-    }catch(e){reject(e);}
+    const res=window[MT_FN]({ymid});
+    if(res&&typeof res.then==='function')res.then(resolve).catch(reject);else reject(new Error('No ad promise'));
   });
 }
-
-/* Rewarded Popup (fallback) */
 function showRewardedPopup(ymid){
   return new Promise((resolve,reject)=>{
     if(!monetagReady())return reject(new Error('Ad SDK not loaded'));
-    try{window[MT_FN]({type:'pop',ymid}).then(resolve).catch(reject);}
-    catch(e){reject(e);}
+    window[MT_FN]({type:'pop',ymid}).then(resolve).catch(reject);
   });
 }
-
-/* Paid ভিডিও আনলকে: প্রথমে Rewarded Interstitial → ব্যর্থ হলে Rewarded Popup */
 async function showRewardedAd(ymid){
-  try{
-    await showRewardedInterstitial(ymid);
-    return true;
-  }catch(e1){
-    console.warn('Rewarded Interstitial failed:',e1);
-  }
-  try{
-    await showRewardedPopup(ymid);
-    return true;
-  }catch(e2){S.lastAdErr=String((e2&&e2.message)||e2||'unknown');
-    console.warn('Rewarded Popup failed:',e2);
-    return false;
-  }
+  try{await showRewardedInterstitial(ymid);return true;}catch(e1){}
+  try{await showRewardedPopup(ymid);return true;}catch(e2){S.lastAdErr=String((e2&&e2.message)||e2||'unknown');return false;}
 }
 
-/* ============ Monetization Tools ============ */
+/* Monetization & Channel */
 function openWalletComingSoon(){$('wallet-cs-modal').classList.add('open');}
 function showComingSoonInfo(type){
-  const map={
-    checkin:'📅 Daily Check-in: Claim coins every day — coming soon!',
-    monetization:'🏆 Creator Monetization: 500 followers + 5,000 views — coming soon!',
-    withdraw:'💸 TON/USDT withdrawal — coming soon!'
-  };
+  const map={checkin:'📅 Daily Check-in — coming soon!',monetization:'🏆 Creator Monetization — coming soon!'};
   showToast(map[type]||'Coming soon!');
 }
 async function openMonetizationModal(){
-  const modal=$('monetization-modal');
-  modal.classList.add('open');
+  $('monetization-modal').classList.add('open');
   await loadReferralCount();
-  const rc=$('monetization-ref-count');if(rc)rc.textContent=S.referralCount||0;
-  const {count:fcnt0}=await sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',currentUser.id);const fc=fcnt0||0;
-  const myVideos=S.allVideos.filter(v=>String(v.user_id)===String(currentUser.id));
-  const totalViews=myVideos.reduce((s,v)=>s+(v.views_count||0),0);
-  const ft=$('monetization-followers-txt');if(ft)ft.textContent=`${fc} / 500`;
-  const fb=$('monetization-followers-bar');if(fb)fb.style.width=Math.min(100,(fc/500)*100)+'%';
-  const vt=$('monetization-views-txt');if(vt)vt.textContent=`${totalViews} / 5,000`;
-  const vb=$('monetization-views-bar');if(vb)vb.style.width=Math.min(100,(totalViews/5000)*100)+'%';
+  $('monetization-ref-count').textContent=S.referralCount||0;
+  const {count:fcnt0}=await sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',currentUser.id);
+  const fc=fcnt0||0;
+  const totalViews=S.allVideos.filter(v=>String(v.user_id)===String(currentUser.id)).reduce((s,v)=>s+(v.views_count||0),0);
+  $('monetization-followers-txt').textContent=`${fc} / 500`;
+  $('monetization-followers-bar').style.width=Math.min(100,(fc/500)*100)+'%';
+  $('monetization-views-txt').textContent=`${totalViews} / 5,000`;
+  $('monetization-views-bar').style.width=Math.min(100,(totalViews/5000)*100)+'%';
 }
-
-/* ============ Channel ============ */
 function openChannel(){$('channel-modal').classList.add('open');}
-function openChannelLink(){
-  const url=`https://t.me/${CHANNEL_USERNAME}`;
-  if(tg?.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank');
-  closeModal('channel-modal');
-  localStorage.setItem('mv_channel_joined','1');
-}
+function openChannelLink(){const url=`https://t.me/${CHANNEL_USERNAME}`;if(tg?.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank');closeModal('channel-modal');localStorage.setItem('mv_channel_joined','1');}
 function openChannelAndClose(){closeModal('channel-welcome-modal');openChannelLink();}
 function hideChannelAd(){$('channel-ad').classList.remove('show');localStorage.setItem('mv_channel_ad_dismissed','1');}
 function showChannelAd(){if(localStorage.getItem('mv_channel_ad_dismissed'))return;setTimeout(()=>$('channel-ad').classList.add('show'),25000);}
-function showChannelWelcomeOnce(){
-  if(localStorage.getItem('mv_channel_welcome_shown'))return;
-  localStorage.setItem('mv_channel_welcome_shown','1');
-  setTimeout(()=>{const m=$('channel-welcome-modal');if(m)m.classList.add('open');},800);
-}
+function showChannelWelcomeOnce(){if(localStorage.getItem('mv_channel_welcome_shown'))return;localStorage.setItem('mv_channel_welcome_shown','1');setTimeout(()=>$('channel-welcome-modal')?.classList.add('open'),800);}
+function syncTopTabsVisibility(){const bar=$('feed-tabs-bar');if(bar)bar.style.display=(S.screen==='feed')?'flex':'none';}
 
-/* ============ Tabs ============ */
-function syncTopTabsVisibility(){const bar=$('feed-tabs-bar');if(!bar)return;bar.style.display=(S.screen==='feed')?'flex':'none';}
-
-/* ============ Referral ============ */
-async function loadReferralCount(){
-  try{const {data,error}=await sb.rpc('get_referral_stats');if(!error&&data)S.referralCount=data.referrals||0;}catch(e){}
-}
+/* Referral */
+async function loadReferralCount(){try{const {data,error}=await sb.rpc('get_referral_stats');if(!error&&data)S.referralCount=data.referrals||0;}catch(e){}}
 async function processReferral(){
   const sp=tg?.initDataUnsafe?.start_param;
   if(!sp||!sp.startsWith('ref_'))return;
@@ -835,29 +726,22 @@ function getReferralLink(){return `https://t.me/${BOT_USERNAME}/app?startapp=ref
 function shareReferralLink(){
   const link=getReferralLink();
   if(navigator.clipboard)navigator.clipboard.writeText(link).catch(()=>{});
-  const share=`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('🎬 Watch amazing short videos on Mini Video! Join now!')}`;
+  const share=`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('🎬 Watch amazing short videos on Video Hub!')}`;
   if(tg?.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank');
-  showToast('Referral link ready to share!');
 }
-function copyReferralLink(){
-  const link=getReferralLink();
-  if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>showToast('Referral link copied!')).catch(()=>showToast('Copy failed'));
-  else showToast('Copy not supported');
-}
+function copyReferralLink(){const link=getReferralLink();if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>showToast('Referral link copied!')).catch(()=>showToast('Copy failed'));}
 
-/* ============ Paid unlock ============ */
+/* Paid Unlock */
 function isPaid(v){return !!(v.is_paid||v.is_premium||/\[(paid|premium|vip)\]/i.test(v.caption||''));}
 function isUnlocked(v){
   if(!isPaid(v))return true;
   if(String(v.user_id)===currentUser.id)return true;
   if(vipActive())return true;
-  const r=S.unlocks[v.id];
-  return !!(r&&r.unlocked);
+  return !!(S.unlocks[v.id]&&S.unlocks[v.id].unlocked);
 }
 function getUnlockRec(vid){return S.unlocks[vid]||{ads_count:0,shares_count:0,unlocked:false};}
-async function loadUnlocks(){
-  try{const {data}=await sb.from('unlock_progress').select('*').eq('user_id',currentUser.id);S.unlocks={};(data||[]).forEach(r=>S.unlocks[r.video_id]=r);}catch(e){S.unlocks={};}
-}
+async function loadUnlocks(){try{const {data}=await sb.from('unlock_progress').select('*').eq('user_id',currentUser.id);S.unlocks={};(data||[]).forEach(r=>S.unlocks[r.video_id]=r);}catch(e){S.unlocks={};}}
+
 async function watchFullAdToUnlock(vid){
   if(vipActive()){updateCardLock(vid);return showToast('👑 VIP active — no ads needed!');}
   if(currentUser.isGuest)return showToast('Open inside Telegram to unlock!');
@@ -878,22 +762,16 @@ async function watchFullAdToUnlock(vid){
     data=r.data;if(data.counted||data.unlocked)break;
     await new Promise(z=>setTimeout(z,1200));
   }
-  if(!data?.counted){
-    if(data?.unlocked){updateCardLock(vid);return showToast('Already unlocked!');}
-    return showToast('Ad not verified. Try again.');
-  }
+  if(!data?.counted){if(data?.unlocked){updateCardLock(vid);return showToast('Already unlocked!');}return showToast('Ad not verified. Try again.');}
   S.unlocks[vid]={...(S.unlocks[vid]||{}),ads_count:data.ads,unlocked:data.unlocked};
   if(data.unlocked){showToast('🎉 Unlocked!');updateCardLock(vid);}
-  else{showToast(`Ad counted (${data.ads}/${REQUIRED_FULL_ADS}) — ${REQUIRED_FULL_ADS-data.ads} more to unlock`);refreshCardLockUI(vid);}
+  else{showToast(`Ad counted (${data.ads}/${REQUIRED_FULL_ADS})`,2200);refreshCardLockUI(vid);}
 }
 function shareToUnlockPaidVideo(vid){
   if(currentUser.isGuest)return showToast('Open inside Telegram to share!');
-  const token=`${encodeURIComponent(currentUser.id)}_${vid}`;
-  const url=`https://t.me/${BOT_USERNAME}/app?startapp=unlock_${token}`;
-  const share=`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent('🎬 Watch this exclusive video on Mini Video!')}`;
+  const url=`https://t.me/${BOT_USERNAME}/app?startapp=unlock_${encodeURIComponent(currentUser.id)}_${vid}`;
+  const share=`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent('🎬 Watch this exclusive video on Video Hub!')}`;
   if(tg?.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank');
-  const r=getUnlockRec(vid);
-  showToast(`Share sent! Valid visits: ${r.shares_count||0}/${REQUIRED_VALID_SHARES}`);
 }
 async function processShareVisit(){
   const sp=tg?.initDataUnsafe?.start_param;
@@ -901,11 +779,7 @@ async function processShareVisit(){
   const [sharer,...rest]=sp.slice(7).split('_');
   const vid=rest.join('_');
   if(sharer&&sharer!==currentUser.id&&vid){
-    try{
-      const {data,error}=await sb.rpc('record_share_visit',{sharer,v_id:vid});
-      if(!error&&data?.counted)showToast('Share visit counted! 👍');
-      else if(!error&&data?.unlocked)showToast('Video already unlocked!');
-    }catch(e){}
+    try{const {data,error}=await sb.rpc('record_share_visit',{sharer,v_id:vid});if(!error&&data?.counted)showToast('Share visit counted! 👍');}catch(e){}
   }
   return vid;
 }
@@ -916,10 +790,9 @@ function updateCardLock(vid){
     const ov=card.querySelector('.paid-lock-overlay');
     const unlocked=isUnlocked(v);
     if(ov)ov.style.display=unlocked?'none':'flex';
+    card.classList.toggle('is-locked',!unlocked);
     if(unlocked){const vd=card.querySelector('video');ensureSrc(vd,vid).then(()=>vd.play().catch(()=>{}));}
   }
-  const grid=document.querySelector(`.grid-item[onclick*="${vid}"]`);
-  if(grid&&v&&isUnlocked(v))grid.classList.remove('paid-blur');
 }
 function refreshCardLockUI(vid){
   const card=document.querySelector(`.video-card[data-id="${vid}"]`);if(!card)return;
@@ -931,9 +804,9 @@ function refreshCardLockUI(vid){
   const shBtn=card.querySelector('.unlock-share-btn');if(shBtn)shBtn.textContent=`🔗 Share (${r.shares_count||0}/${REQUIRED_VALID_SHARES})`;
 }
 
-/* ============ Data ============ */
+/* Data */
 async function fetchUserLikes(){const {data}=await sb.from('likes').select('video_id').eq('user_id',currentUser.id);if(data)S.liked=new Set(data.map(x=>String(x.video_id)));}
-async function fetchUserFollowing(){const {data}=await sb.from('follows').select('following_id').eq('follower_id',currentUser.id);if(data)S.following=new Set(data.map(x=>x.following_id));}
+async function fetchUserFollowing(){const {data}=await sb.from('follows').select('following_id').eq('follower_id',currentUser.id);if(data)S.following=new Set(data.map(x=>String(x.following_id)));}
 
 async function loadVideos(){
   const el=$('feed-view');
@@ -942,88 +815,55 @@ async function loadVideos(){
   const {data,error}=res;
   if(error){el.innerHTML=`<div class="error-state"><p>Could not load videos.</p><button class="retry-btn" onclick="loadVideos()">Retry</button></div>`;return;}
   S.allVideos=data||[];S.dataLoaded=true;
-  if(!S.allVideos.length){
-    el.innerHTML=`<div class="error-state"><p>No videos yet.</p><p style="font-size:12px;">Tap the + button to upload the first video!</p><button class="retry-btn" onclick="openUploadModal()">Upload Video</button></div>`;
-    return;
-  }
+  if(!S.allVideos.length){el.innerHTML=`<div class="error-state"><p>No videos yet.</p><button class="retry-btn" onclick="openUploadModal()">Upload Video</button></div>`;return;}
   await loadAvatarsForVideos(S.allVideos);
   applyFilters();
   const shareTarget=await processShareVisit();
   const sp=tg?.initDataUnsafe?.start_param;
-  let target=shareTarget;
-  if(!target&&sp&&sp.startsWith('video_'))target=sp.slice(6);
+  const target=shareTarget||(sp&&sp.startsWith('video_')?sp.slice(6):null);
   if(target)setTimeout(()=>document.querySelector(`.video-card[data-id="${target}"]`)?.scrollIntoView({behavior:'smooth'}),400);
 }
 async function refreshVideosFromDB(){
   try{const {data,error}=await sb.from('videos').select('*').order('created_at',{ascending:false}).limit(150);if(!error&&data){S.allVideos=data;await loadAvatarsForVideos(data);}}catch(e){}
 }
 
-/* ============ 🏠 Home Algorithm ============ */
 function homeScore(v){
   const created=new Date(v.created_at||0).getTime();
   const ageHours=Math.max(0.1,(Date.now()-created)/3600000);
   const views=Number(v.views_count||0),likes=Number(v.likes_count||0);
-  if(ageHours<=24){return 100000-ageHours*2000+views*25+likes*40;}
-  const engagement=views*25+likes*40;
-  const velocity=(views/Math.max(1,ageHours))*30;
-  const decay=Math.max(0.4,1-(ageHours/24)*0.005);
-  const baseRandom=rnd(v.id)*20000;
-  const refreshRandom=rnd(v.id+'_r')*homeRefreshCount*15000;
-  return (engagement+velocity)*decay+baseRandom+refreshRandom;
+  if(ageHours<=24)return 100000-ageHours*2000+views*25+likes*40;
+  return (views*25+likes*40+(views/Math.max(1,ageHours))*30)*Math.max(0.4,1-(ageHours/24)*0.005)+rnd(v.id)*20000+rnd(v.id+'_r')*homeRefreshCount*15000;
 }
 
 function applyFilters(){
   if(!S.dataLoaded){renderFeed([]);return;}
   const q=($('search-input')?.value||'').trim().toLowerCase();
   let list=[...S.allVideos];
-  if(S.activeTab==='home'){
-    list.sort((a,b)=>homeScore(b)-homeScore(a));
-  }else if(S.activeTab==='new'){
-    list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
-  }else if(S.activeTab==='top'){
-    list.sort((a,b)=>((b.views_count||0)+(b.likes_count||0)*5)-((a.views_count||0)+(a.likes_count||0)*5));
-  }else if(S.activeTab==='follow'){
-    list=list.filter(v=>S.following.has(String(v.user_id)));
-    list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
-  }else if(S.activeTab==='paid'){
-    list=list.filter(isPaid);
-    list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
-  }
+  if(S.activeTab==='home')list.sort((a,b)=>homeScore(b)-homeScore(a));
+  else if(S.activeTab==='new')list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  else if(S.activeTab==='top')list.sort((a,b)=>((b.views_count||0)+(b.likes_count||0)*5)-((a.views_count||0)+(a.likes_count||0)*5));
+  else if(S.activeTab==='follow'){list=list.filter(v=>S.following.has(String(v.user_id)));list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));}
+  else if(S.activeTab==='paid'){list=list.filter(isPaid);list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));}
   if(q)list=list.filter(v=>(v.caption||'').toLowerCase().includes(q)||(v.user_name||'').toLowerCase().includes(q));
   S.filteredVideos=list;renderFeed(list);
 }
+const GRID_TABS=['new','top','follow','paid'];
 function switchFeedTab(tabName){
   S.activeTab=tabName;S.paidGrid=GRID_TABS.includes(tabName);
   document.querySelectorAll('.feed-tab-btn').forEach(b=>b.classList.remove('active'));
-  const btn=$(`tab-${tabName}`);if(btn)btn.classList.add('active');
-  if(tabName==='home'){
-    homeRefreshCount++;_rm.clear();
-    refreshVideosFromDB().then(()=>{
-      applyFilters();
-      const feed=$('feed-view');if(feed)feed.scrollTop=0;
-    }).catch(()=>{
-      applyFilters();
-      const feed=$('feed-view');if(feed)feed.scrollTop=0;
-    });
-  }else{
-    applyFilters();
-    const feed=$('feed-view');if(feed)feed.scrollTop=0;
-  }
+  $(`tab-${tabName}`)?.classList.add('active');
+  if(tabName==='home'){homeRefreshCount++;_rm.clear();refreshVideosFromDB().then(()=>{applyFilters();$('feed-view').scrollTop=0;});}
+  else{applyFilters();$('feed-view').scrollTop=0;}
 }
-const GRID_TABS=['new','top','follow','paid'];
 function openPaidFromGrid(id){
-  S.paidGrid=false;
-  renderFeed(S.filteredVideos);
+  S.paidGrid=false;renderFeed(S.filteredVideos);
   const idx=S.filteredVideos.findIndex(v=>String(v.id)===String(id));
   const feed=$('feed-view'),c=feed.querySelectorAll('.video-card')[idx];
-  feed.style.scrollBehavior='auto';
   if(c)feed.scrollTop=c.offsetTop;
-  requestAnimationFrame(()=>{feed.style.scrollBehavior='';});
 }
 function debouncedSearch(){clearTimeout(S.searchTimer);S.searchTimer=setTimeout(applyFilters,300);$('search-clear-btn').style.display=$('search-input').value?'block':'none';}
 function clearSearch(){$('search-input').value='';$('search-clear-btn').style.display='none';applyFilters();}
 
-/* ============ Render ============ */
 function renderFeed(videos){
   const el=$('feed-view');
   el.classList.toggle('grid-mode',GRID_TABS.includes(S.activeTab)&&!!S.paidGrid&&!!videos?.length);
@@ -1039,7 +879,7 @@ function renderFeed(videos){
       const pd=isPaid(v),locked=pd&&!isUnlocked(v);
       return `<div class="grid-item ${locked?'paid-blur':''}" onclick="openPaidFromGrid(${jsa(v.id)})">
         ${pd?`<div class="paid-corner">${locked?'💎 PAID':'🔓 UNLOCKED'}</div>`:''}
-        ${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" loading="${i<9?'eager':'lazy'}" decoding="async" alt="">`:(v.video_url&&!locked&&i<9?`<video src="${esc(v.video_url)}#t=0.5" preload="metadata" muted playsinline></video>`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,#5b2a86,#d4145a,#ff7a18);"></div>`)}
+        ${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" loading="${i<9?'eager':'lazy'}" alt="">`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,#5b2a86,#d4145a,#ff7a18);"></div>`}
         <div class="grid-stats"><span>👁️ ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
       </div>`;}).join('')}</div>`;
     return;
@@ -1050,23 +890,22 @@ function renderFeed(videos){
     const showFollow=String(currentUser.id)!==String(v.user_id)&&!currentUser.isGuest;
     const poster=v.thumbnail_url||'';
     const avUrl=getAvatarUrl(v.user_id);
-    const avatarInner = avUrl
-      ? `<img src="${esc(avUrl)}" alt="" data-i="${esc(initial)}" onerror="this.parentElement.textContent=this.dataset.i">`
-      : esc(initial);
-    return `<div class="video-card" data-id="${v.id}">
+    const avatarInner=avUrl?`<img src="${esc(avUrl)}" alt="" data-i="${esc(initial)}" onerror="this.parentElement.textContent=this.dataset.i">`:esc(initial);
+    return `<div class="video-card ${paid&&!unlocked?'is-locked':''}" data-id="${v.id}">
       ${poster?`<img class="poster-img" src="${esc(poster)}" alt="">`:''}
       <video data-src="${esc(v.video_url)}" loop playsinline preload="none" poster="${esc(poster)}" data-video-id="${v.id}"></video>
       ${paid?`<div class="paid-lock-overlay" style="display:${unlocked?'none':'flex'};">
         <div class="paid-lock-card">
           <span class="paid-badge">💎 Paid Video</span>
-          <h4 style="font-size:16px;margin-bottom:8px;color:#fff;">🔒 Unlock to Watch</h4>
-          <p style="font-size:12.5px;color:rgba(255,255,255,.78);line-height:1.5;">Watch <b style="color:#4ade80;">${REQUIRED_FULL_ADS} full ads</b> OR get <b style="color:#60a5fa;">${REQUIRED_VALID_SHARES} valid shares</b> to unlock.</p>
+          <h4 style="font-size:15.5px;margin-bottom:6px;color:#fff;">🔒 Unlock to Watch</h4>
+          <p style="font-size:12px;color:rgba(255,255,255,.82);line-height:1.45;">Watch <b style="color:#4ade80;">${REQUIRED_FULL_ADS} full ads</b> OR get <b style="color:#60a5fa;">${REQUIRED_VALID_SHARES} valid shares</b> to unlock.</p>
           <div class="progress-line">
             <span class="progress-pill ${(rec.ads_count||0)>=REQUIRED_FULL_ADS?'done':''}">📺 Ads: ${rec.ads_count||0}/${REQUIRED_FULL_ADS}</span>
             <span class="progress-pill ${(rec.shares_count||0)>=REQUIRED_VALID_SHARES?'done':''}">🔗 Shares: ${rec.shares_count||0}/${REQUIRED_VALID_SHARES}</span>
           </div>
           <button class="unlock-btn unlock-ad-btn" onclick="watchFullAdToUnlock(${jsa(v.id)})">▶ Watch Full Ad (${rec.ads_count||0}/${REQUIRED_FULL_ADS})</button>
           <button class="unlock-btn unlock-share-btn" onclick="shareToUnlockPaidVideo(${jsa(v.id)})">🔗 Share (${rec.shares_count||0}/${REQUIRED_VALID_SHARES})</button>
+          <button class="unlock-btn unlock-vip-btn" onclick="openVipModal()">👑 VIP Membership</button>
           <div class="share-note">Shares count only when unique users open your link.</div>
         </div>
       </div>`:''}
@@ -1079,7 +918,6 @@ function renderFeed(videos){
             </div>
             ${showFollow?`<button class="follow-btn ${followed?'following':''}" onclick="toggleFollow(${jsa(v.user_id)},${jsa(v.user_name)},this)">${followed?'Following':'+ Follow'}</button>`:''}
           </div>
-          ${S.activeTab==='top'?`<div style="display:inline-flex;background:linear-gradient(135deg,rgba(255,107,0,.9),rgba(255,43,85,.9));color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:8px;width:fit-content;">🔥 ${v.views_count||0} views • ${v.likes_count||0} likes</div>`:''}
           <div class="caption">${esc(v.caption||'')}</div>
         </div>
         <div class="actions">
@@ -1120,7 +958,6 @@ function renderFeed(videos){
   setupAutoPlay();
 }
 
-/* ============ Single Click / Double Click handlers ============ */
 let tapTimer=null,lastTapTime=0,lastTapX=0,lastTapY=0;
 function attachVideoTapHandlers(video,vid){
   let sx=0,sy=0,st=0,down=false;
@@ -1139,67 +976,27 @@ function attachVideoTapHandlers(video,vid){
 }
 function handleDoubleTapLike(e,vid){
   const v=S.allVideos.find(x=>String(x.id)===String(vid));
-  if(v&&!isUnlocked(v)){showToast('💎 Unlock this paid video first.');return;}
-  const heart=document.createElement('div');
-  heart.className='big-heart';
-  heart.innerText='♥';
-  heart.style.left=(e.clientX-50)+'px';
-  heart.style.top=(e.clientY-50)+'px';
-  document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),800);
-  if(!S.liked.has(vid)){toggleLike(vid);}
-  else{showToast('❤️ Liked',1000);}
+  if(v&&!isUnlocked(v))return showToast('💎 Unlock this paid video first.');
+  const heart=document.createElement('div');heart.className='big-heart';heart.innerText='♥';
+  heart.style.left=(e.clientX-50)+'px';heart.style.top=(e.clientY-50)+'px';
+  document.body.appendChild(heart);setTimeout(()=>heart.remove(),800);
+  if(!S.liked.has(vid))toggleLike(vid);
 }
 
-/* ===== Playback controller ===== */
 const adEls=new Set();
 const adActive=()=>adEls.size>0||!!S.rewardedOpen;
-function holdPlayback(){
-  const cur=S.activeVid&&document.querySelector(`.video-card[data-id="${S.activeVid}"] video`);
-  if(cur&&!cur.paused)S.resumeVid=S.activeVid;
-  document.querySelectorAll('video').forEach(x=>x.pause());
-}
-function releasePlayback(){
-  if(adActive()||document.hidden||S.ageOk===false)return;
-  const id=S.resumeVid;S.resumeVid=null;
-  if(!id||id!==S.activeVid)return;
-  const v=document.querySelector(`.video-card[data-id="${id}"] video`);
-  if(v&&v.getAttribute('src')&&!v.dataset.userPaused)startPlay(v,id);
-}
+function holdPlayback(){const cur=S.activeVid&&document.querySelector(`.video-card[data-id="${S.activeVid}"] video`);if(cur&&!cur.paused)S.resumeVid=S.activeVid;document.querySelectorAll('video').forEach(x=>x.pause());}
+function releasePlayback(){if(adActive()||document.hidden||S.ageOk===false)return;const id=S.resumeVid;S.resumeVid=null;if(!id||id!==S.activeVid)return;const v=document.querySelector(`.video-card[data-id="${id}"] video`);if(v&&v.getAttribute('src')&&!v.dataset.userPaused)startPlay(v,id);}
 function startPlay(video,vid){
   vid=String(vid);S.activeVid=vid;
+  S.currentVideo=S.allVideos.find(x=>String(x.id)===vid)||null;
   document.querySelectorAll('.video-card video').forEach(x=>{if(x!==video&&!x.paused)x.pause();});
   video.muted=S.preferredMuted;if(!video.muted)video.volume=1;
-  const nx=video.closest('.video-card')?.nextElementSibling?.querySelector('video');
-  if(nx&&!nx.getAttribute('src')&&nx.dataset.src){nx.preload='auto';nx.src=nx.dataset.src;}
-  const pr=video.play();
-  if(pr)pr.catch(err=>{if(err&&err.name==='NotAllowedError'){video.muted=true;video.play().catch(()=>{});updateMuteUI(vid,true);}});
+  video.play().catch(err=>{if(err&&err.name==='NotAllowedError'){video.muted=true;video.play().catch(()=>{});updateMuteUI(vid,true);}});
   updateMuteUI(vid,video.muted);
 }
 document.addEventListener('visibilitychange',()=>{document.hidden?holdPlayback():releasePlayback();});
-window.addEventListener('pagehide',holdPlayback);
-try{tg?.onEvent?.('deactivated',holdPlayback);tg?.onEvent?.('activated',releasePlayback);}catch(e){}
-const looksLikeAd=n=>{if(n.nodeType!==1)return false;if(n.tagName==='IFRAME')return true;const s=getComputedStyle(n);return s.position==='fixed'&&(parseInt(s.zIndex)||0)>=1000000;};
-const adMO=new MutationObserver(ms=>ms.forEach(m=>{
-  m.addedNodes.forEach(n=>{if(looksLikeAd(n)&&!adEls.has(n)){adEls.add(n);holdPlayback();}});
-  m.removedNodes.forEach(n=>{if(adEls.delete(n)&&!adActive())setTimeout(releasePlayback,300);});
-}));
-adMO.observe(document.documentElement,{childList:true});
-document.addEventListener('DOMContentLoaded',()=>adMO.observe(document.body,{childList:true}));
-if(document.body)adMO.observe(document.body,{childList:true});
-setInterval(()=>{
-  if(!adEls.size)return;let gone=false;
-  adEls.forEach(n=>{const st=n.isConnected&&getComputedStyle(n),r=n.isConnected&&n.getBoundingClientRect();
-    if(!n.isConnected||st.display==='none'||st.visibility==='hidden'||!r.width||!r.height){adEls.delete(n);gone=true;}});
-  if(gone&&!adActive())setTimeout(releasePlayback,300);
-},800);
-
-async function ensureSrc(video,vid){
-  if(!video||video.getAttribute('src'))return;
-  let u=video.dataset.src;
-  if(!u){try{const r=await sb.rpc('get_video_url',{v_id:String(vid)});u=r.data;}catch(e){}}
-  if(u){video.src=u;video.load();}
-}
+async function ensureSrc(video,vid){if(!video||video.getAttribute('src'))return;const u=video.dataset.src;if(u){video.src=u;video.load();}}
 function setupAutoPlay(){
   S.activeVid=null;
   if(S.observer)S.observer.disconnect();
@@ -1208,12 +1005,12 @@ function setupAutoPlay(){
       const card=e.target,video=card.querySelector('video'),vid=card.getAttribute('data-id');
       const v=S.allVideos.find(x=>String(x.id)===String(vid));
       if(!video)return;
-      if(e.isIntersecting){S.activeVid=String(vid);
+      if(e.isIntersecting){
+        S.activeVid=String(vid);S.currentVideo=v||null;
         if(v&&!isUnlocked(v)){video.pause();return;}
-        if(!video.getAttribute('src'))await ensureSrc(video,vid);if(!video.getAttribute('src')||S.activeVid!==String(vid))return;
+        if(!video.getAttribute('src'))await ensureSrc(video,vid);
         if(adActive()||document.hidden||S.ageOk===false){S.resumeVid=String(vid);return;}
-        startPlay(video,vid);
-        updateProgress(video,vid);
+        startPlay(video,vid);updateProgress(video,vid);
         if(vid&&!S.viewed.has(vid)){S.viewed.add(vid);recordView(vid);}
       }else{video.pause();}
     });
@@ -1224,123 +1021,59 @@ function setupAutoPlay(){
     attachVideoTapHandlers(v,vid);
     v.addEventListener('timeupdate',()=>{if(!S.dragging)updateProgress(v,vid);});
     v.addEventListener('loadedmetadata',()=>{const t=$(`time-total-${vid}`);if(t)t.innerText=fmtTime(v.duration);});
-    v.addEventListener('play',()=>{if((S.activeVid&&S.activeVid!==String(vid))||adActive()||document.hidden||S.ageOk===false)v.pause();});
     S.observer.observe(c);S.unloader.observe(c);
   });
 }
-function updateProgress(v,vid){
-  const f=$(`progress-fill-${vid}`),t=$(`progress-thumb-${vid}`),c=$(`time-current-${vid}`);
-  if(f&&v.duration){const p=(v.currentTime/v.duration)*100;f.style.width=p+'%';if(t)t.style.left=p+'%';if(c)c.innerText=fmtTime(v.currentTime);}
-}
+function updateProgress(v,vid){const f=$(`progress-fill-${vid}`),t=$(`progress-thumb-${vid}`),c=$(`time-current-${vid}`);if(f&&v.duration){const p=(v.currentTime/v.duration)*100;f.style.width=p+'%';if(t)t.style.left=p+'%';if(c)c.innerText=fmtTime(v.currentTime);}}
 function startDrag(e,vid){
-  const wrapper=$(`progress-wrapper-${vid}`),video=document.querySelector(`.video-card[data-id="${vid}"] video`);
-  if(!wrapper||!video)return;
+  const wrapper=$(`progress-wrapper-${vid}`),video=document.querySelector(`.video-card[data-id="${vid}"] video`);if(!wrapper||!video)return;
   S.dragging=true;const wasPlaying=!video.paused;video.pause();
   const move=ev=>{const r=wrapper.getBoundingClientRect(),x=ev.touches?ev.touches[0].clientX:ev.clientX,p=Math.max(0,Math.min(1,(x-r.left)/r.width));$(`progress-fill-${vid}`).style.width=p*100+'%';$(`progress-thumb-${vid}`).style.left=p*100+'%';if(video.duration)$(`time-current-${vid}`).innerText=fmtTime(p*video.duration);};
   const up=ev=>{const r=wrapper.getBoundingClientRect(),x=ev.changedTouches?ev.changedTouches[0].clientX:ev.clientX,p=Math.max(0,Math.min(1,(x-r.left)/r.width));if(video.duration)video.currentTime=p*video.duration;S.dragging=false;if(wasPlaying)video.play().catch(()=>{});document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);document.removeEventListener('touchmove',move);document.removeEventListener('touchend',up);};
   document.addEventListener('mousemove',move);document.addEventListener('mouseup',up);document.addEventListener('touchmove',move,{passive:true});document.addEventListener('touchend',up);
 }
-
-/* 🔧 Mute/Unmute */
 function toggleMute(vid,e){
   if(e){e.stopPropagation();e.preventDefault();}
-  const cur=document.querySelector(`.video-card[data-id="${vid}"] video`);
-  if(!cur)return;
+  const cur=document.querySelector(`.video-card[data-id="${vid}"] video`);if(!cur)return;
   S.preferredMuted=!cur.muted;
-  document.querySelectorAll('.video-card').forEach(c=>{
-    const v=c.querySelector('video');
-    if(v){v.muted=S.preferredMuted;if(!v.muted)v.volume=1;}
-    updateMuteUI(c.getAttribute('data-id'),S.preferredMuted);
-  });
-  if(!S.preferredMuted&&cur.paused&&!cur.dataset.userPaused&&!adActive())cur.play().catch(()=>{});
+  document.querySelectorAll('.video-card').forEach(c=>{const v=c.querySelector('video');if(v){v.muted=S.preferredMuted;if(!v.muted)v.volume=1;}updateMuteUI(c.getAttribute('data-id'),S.preferredMuted);});
   showToast(S.preferredMuted?'🔇 Muted':'🔊 Unmuted',1200);
 }
 function updateMuteUI(vid,muted){
-  const btn=$(`mute-btn-${vid}`),icon=$(`mute-icon-${vid}`),text=$(`mute-text-${vid}`);
-  if(!icon||!text)return;
-  if(muted){
-    icon.innerHTML='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
-    text.innerText='Unmute';
-    if(btn)btn.setAttribute('aria-label','Unmute');
-  }else{
-    icon.innerHTML='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>';
-    text.innerText='Mute';
-    if(btn)btn.setAttribute('aria-label','Mute');
-  }
+  const icon=$(`mute-icon-${vid}`),text=$(`mute-text-${vid}`);if(!icon||!text)return;
+  icon.innerHTML=muted?'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>':'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>';
+  text.innerText=muted?'Unmute':'Mute';
 }
-
-/* 🆕 Volume button → Auto Unmute only */
-function forceUnmuteIfMuted(){
-  const cards=document.querySelectorAll('.video-card');
-  let changed=false;
-  cards.forEach(card=>{
-    const video=card.querySelector('video'),vid=card.getAttribute('data-id');
-    if(!video)return;
-    const rect=card.getBoundingClientRect();
-    const isVisible=rect.top<window.innerHeight*0.7&&rect.bottom>window.innerHeight*0.3;
-    if(isVisible&&video.muted){
-      video.muted=false;video.volume=1.0;
-      videoMuteState.set(vid,false);S.preferredMuted=false;
-      updateMuteUI(vid,false);
-      changed=true;
-    }
-  });
-  if(changed)showToast('🔊 Unmuted',1200);
-  return changed;
-}
-document.addEventListener('keydown',(e)=>{
-  if(e.key==='AudioVolumeUp'||e.key==='AudioVolumeDown'||e.key==='VolumeUp'||e.key==='VolumeDown'||e.keyCode===175||e.keyCode===174){
-    forceUnmuteIfMuted();
-  }
-});
-
-
-/* ============ Actions ============ */
 function togglePlay(video,vid){
   const v=S.allVideos.find(x=>String(x.id)===String(vid));
-  if(v&&!isUnlocked(v)){
-    const card=document.querySelector(`.video-card[data-id="${vid}"]`);
-    const overlay=card?.querySelector('.paid-lock-overlay');
-    if(overlay){overlay.style.display='flex';overlay.scrollIntoView({behavior:'smooth',block:'center'});}
-    showToast('💎 This is a paid video. Tap "Watch Full Ad" or "Share" to unlock.');
-    return;
-  }
+  if(v&&!isUnlocked(v))return showToast('💎 Unlock this paid video first.');
   const ind=$(`indicator-${vid}`);
-  if(video.paused){delete video.dataset.userPaused;video.muted=S.preferredMuted;if(!video.muted)video.volume=1;video.play().catch(()=>{});updateMuteUI(vid,video.muted);ind.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>';}
+  if(video.paused){delete video.dataset.userPaused;video.play().catch(()=>{});ind.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>';}
   else{video.dataset.userPaused='1';video.pause();ind.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';}
   ind.classList.add('show');setTimeout(()=>ind.classList.remove('show'),600);
 }
+
+/* Likes / Views / Follows / Comments */
 const likeBusy=new Set();
 async function toggleLike(vid){
   if(currentUser.isGuest)return showToast('Open inside Telegram to like!');
   vid=String(vid);
   const heart=$(`heart-${vid}`),count=$(`like-count-${vid}`),v=S.allVideos.find(x=>String(x.id)===vid);
-  if(!v||likeBusy.has(vid))return;
-  likeBusy.add(vid);
+  if(!v||likeBusy.has(vid))return;likeBusy.add(vid);
   const was=S.liked.has(vid),base=v.likes_count||0,next=was?Math.max(0,base-1):base+1;
   if(was)S.liked.delete(vid);else S.liked.add(vid);
   heart?.classList.toggle('liked',!was);v.likes_count=next;if(count)count.innerText=next;
-  try{tg?.HapticFeedback?.impactOccurred('light');}catch(e){}
   try{
     const r=was?await sb.from('likes').delete().match({video_id:vid,user_id:currentUser.id}):await sb.from('likes').insert({video_id:vid,user_id:currentUser.id});
     if(r.error)throw r.error;
-    
-  }catch(e){
-    if(was)S.liked.add(vid);else S.liked.delete(vid);
-    heart?.classList.toggle('liked',was);v.likes_count=base;if(count)count.innerText=base;
-    showToast('Failed. Try again.');
-  }finally{likeBusy.delete(vid);}
+  }catch(e){if(was)S.liked.add(vid);else S.liked.delete(vid);heart?.classList.toggle('liked',was);v.likes_count=base;if(count)count.innerText=base;showToast('Like failed: '+(e.message||'error'));}
+  finally{likeBusy.delete(vid);}
 }
 async function recordView(vid){
   seenThisSession.set(vid,true);
   const v=S.allVideos.find(x=>String(x.id)===String(vid));if(!v)return;
   try{const {data,error}=await sb.rpc('record_view',{v_id:String(vid)});if(!error&&data!=null){v.views_count=data;return;}}catch(e){}
   try{const {data}=await sb.from('videos').update({views_count:(v.views_count||0)+1}).eq('id',vid).select().maybeSingle();if(data)v.views_count=data.views_count;}catch(e){}
-}
-async function insertFollow(uid){
-  let r=await sb.from('follows').insert({follower_id:currentUser.id,follower_name:currentUser.name,following_id:uid});
-  if(r.error&&/follower_name/.test(r.error.message||''))r=await sb.from('follows').insert({follower_id:currentUser.id,following_id:uid});
-  return r;
 }
 const followBusy=new Set();
 async function toggleFollow(uid,name,btn){
@@ -1351,9 +1084,14 @@ async function toggleFollow(uid,name,btn){
   const paint=f=>{if(f)S.following.add(uid);else S.following.delete(uid);btn.innerText=f?'Following':'+ Follow';btn.classList.toggle('following',f);};
   paint(!was);
   try{
-    const r=was?await sb.from('follows').delete().match({follower_id:currentUser.id,following_id:uid}):await insertFollow(uid);
+    let r;
+    if(was){r=await sb.from('follows').delete().match({follower_id:currentUser.id,following_id:uid});}
+    else{
+      r=await sb.from('follows').insert({follower_id:currentUser.id,follower_name:currentUser.name,following_id:uid});
+      if(r.error&&/follower_name/.test(r.error.message||''))r=await sb.from('follows').insert({follower_id:currentUser.id,following_id:uid});
+    }
     if(r.error&&r.error.code!=='23505')throw r.error;
-  }catch(e){paint(was);showToast('Follow failed: '+(e.message||'error'),3500);console.warn(e);}
+  }catch(e){paint(was);showToast('Follow failed: '+(e.message||'error'),3500);}
   finally{followBusy.delete(uid);}
 }
 function shareVideo(vid){
@@ -1367,12 +1105,12 @@ async function reportVideo(vid){
   showToast('Reported. Thank you!');
 }
 
-/* ============ Comments ============ */
 async function openCommentModal(vid){
   S.activeCommentVideoId=vid;$('comment-modal').classList.add('open');
   $('comment-list').innerHTML=`<div class="loader">Loading...</div>`;
   const {data}=await sb.from('comments').select('*').eq('video_id',vid).order('created_at');
-  $('comment-count-title').innerText=`(${data?.length||0})`;{const cc=$('comment-count-'+vid);if(cc)cc.innerText=data?.length||0;}
+  $('comment-count-title').innerText=`(${data?.length||0})`;
+  const cc=$('comment-count-'+vid);if(cc)cc.innerText=data?.length||0;
   if(!data?.length){$('comment-list').innerHTML=`<div style="text-align:center;color:var(--subtext-color);margin-top:30px;">No comments yet.</div>`;return;}
   $('comment-list').innerHTML=data.map(c=>`<div class="comment-item"><div class="comment-avatar">${esc((c.user_name||'U')[0].toUpperCase())}</div><div class="comment-body"><div class="comment-user">${esc(c.user_name)}</div><div class="comment-text">${esc(c.comment_text)}</div></div></div>`).join('');
 }
@@ -1381,60 +1119,41 @@ async function postComment(){
   if(currentUser.isGuest)return showToast('Open inside Telegram to comment!');
   const text=$('comment-input').value.trim();if(!text||!S.activeCommentVideoId)return;
   $('comment-input').value='';
-  await sb.from('comments').insert({video_id:S.activeCommentVideoId,user_id:currentUser.id,user_name:currentUser.name,comment_text:text});
+  const {error}=await sb.from('comments').insert({video_id:S.activeCommentVideoId,user_id:currentUser.id,user_name:currentUser.name,comment_text:text});
+  if(error)return showToast('Comment failed: '+error.message);
   openCommentModal(S.activeCommentVideoId);
 }
 
-/* ============ Profile ============ */
-function openMyProfile(){
-  S.screen='profile';syncTopTabsVisibility();
-  document.querySelectorAll('video').forEach(v=>v.pause());
-  $('nav-home').classList.remove('active');$('nav-profile').classList.add('active');
-  openUserProfile(currentUser.id,currentUser.name,currentUser.username,true);
-}
+/* Profile */
+function openMyProfile(){S.screen='profile';syncTopTabsVisibility();document.querySelectorAll('video').forEach(v=>v.pause());$('nav-home').classList.remove('active');$('nav-profile').classList.add('active');openUserProfile(currentUser.id,currentUser.name,currentUser.username,true);}
 async function openUserProfile(uid,name,username,isSelf=false){
-  S.screen='profile';syncTopTabsVisibility();
-  document.querySelectorAll('video').forEach(v=>v.pause());
+  S.screen='profile';syncTopTabsVisibility();document.querySelectorAll('video').forEach(v=>v.pause());
   $('feed-view').style.display='none';const p=$('profile-view');p.style.display='block';
   const userVideos=S.allVideos.filter(v=>String(v.user_id)===String(uid)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   const totalLikes=userVideos.reduce((s,v)=>s+(v.likes_count||0),0);
   const totalViews=userVideos.reduce((s,v)=>s+(v.views_count||0),0);
   const {count:fcnt}=await sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',uid);
-  const fc=fcnt||0,isF=S.following.has(String(uid));
-  const initial=(name||'U')[0].toUpperCase();
-  if(isSelf)await loadReferralCount();
-  // Avatar URL
-  let avatarUrl=null;
-  if(isSelf){
-    if(!S.myAvatarUrl)await loadMyAvatar();
-    avatarUrl=S.myAvatarUrl;
-  } else {
-    avatarUrl=S.avatarsCache[String(uid)]||null;
-    if(!avatarUrl){
-      try{const {data}=await sb.from('profiles').select('avatar_url').eq('user_id',uid).maybeSingle();if(data?.avatar_url){avatarUrl=data.avatar_url;S.avatarsCache[String(uid)]=avatarUrl;}}catch(e){}
-    }
-  }
-  const avatarInner = avatarUrl
-    ? `<img src="${esc(avatarUrl)}" alt="" data-i="${esc(initial)}" onerror="this.parentElement.textContent=this.dataset.i">`
-    : esc(initial);
+  const fc=fcnt||0,isF=S.following.has(String(uid)),initial=(name||'U')[0].toUpperCase();
+  if(isSelf&&!S.myAvatarUrl)await loadMyAvatar();
+  const avatarUrl=isSelf?S.myAvatarUrl:(S.avatarsCache[String(uid)]||null);
+  const avatarInner=avatarUrl?`<img src="${esc(avatarUrl)}" alt="" data-i="${esc(initial)}" onerror="this.parentElement.textContent=this.dataset.i">`:esc(initial);
   p.innerHTML=`
     ${!isSelf?`<button class="back-btn" onclick="showFeed()">← Back to Feed</button>`:''}
     <div class="profile-header">
       ${isSelf?`<button class="settings-icon-btn" onclick="$('settings-modal').classList.add('open')" aria-label="Settings">⚙️</button>`:''}
       <div class="profile-avatar-wrap">
-        <div class="profile-avatar" id="profile-avatar-box">${avatarInner}</div>
+        <div class="profile-avatar">${avatarInner}</div>
         ${isSelf?`<button class="avatar-edit-btn" onclick="openAvatarPicker()" aria-label="Change photo">📷</button>`:''}
       </div>
       <input type="file" id="avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarSelect(event)">
       <h2 style="margin-bottom:4px;">${esc(name)}</h2>
       <p style="color:var(--subtext-color);font-size:13.5px;margin-bottom:6px;">@${esc(username||'user')}</p>
-      ${!isSelf&&!currentUser.isGuest?`<button class="follow-btn ${isF?'following':''}" onclick="toggleFollow(${jsa(uid)},${jsa(name)},this)" style="margin-top:8px;padding:8px 24px;font-size:13.5px;">${isF?'Following':'+ Follow'}</button>`:''}
+      ${!isSelf&&!currentUser.isGuest?`<button class="follow-btn ${isF?'following':''}" onclick="toggleFollow(${jsa(uid)},${jsa(name)},this)" style="margin-top:8px;padding:8px 24px;">${isF?'Following':'+ Follow'}</button>`:''}
       <div class="profile-stats">
         <div class="stat-box"><span>${userVideos.length}</span><small>Videos</small></div>
-        <div class="stat-box" ${isSelf?`onclick="openFollowersModal()" style="cursor:pointer;"`:''}><span style="${isSelf?'color:var(--blue-color);text-decoration:underline;':''}">${fc}</span><small>${isSelf?'Followers 🔍':'Followers'}</small></div>
+        <div class="stat-box" ${isSelf?`onclick="openFollowersModal()" style="cursor:pointer;"`:''}><span>${fc}</span><small>Followers</small></div>
         <div class="stat-box"><span>${totalLikes}</span><small>Likes</small></div>
         <div class="stat-box"><span>${totalViews}</span><small>Views</small></div>
-        ${isSelf?`<div class="stat-box" onclick="openMonetizationModal()" style="cursor:pointer;"><span style="font-size:13px;color:var(--gold-color);">💎 Tools</span><small style="color:var(--gold-color);text-decoration:underline;">Monetization</small></div>`:''}
       </div>
     </div>
     <div class="video-grid">
@@ -1442,134 +1161,69 @@ async function openUserProfile(uid,name,username,isSelf=false){
         const locked=isPaid(v)&&!isUnlocked(v);
         return `<div class="grid-item ${locked?'paid-blur':''}" onclick="playSingleFromProfile(${jsa(v.id)})">
           ${isPaid(v)?`<div class="paid-corner">🔒 PAID</div>`:''}
-          ${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="">`:(locked||!v.video_url?`<div style="width:100%;height:100%;background:linear-gradient(135deg,#5b2a86,#d4145a,#ff7a18);"></div>`:`<video src="${esc(v.video_url)}#t=0.001" preload="metadata" muted playsinline></video>`)}
-          <div class="grid-stats"><span>${isPaid(v)?'💎 Paid':'🌐 Free'}</span><span>👁️ ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
+          ${v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="">`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,#5b2a86,#d4145a,#ff7a18);"></div>`}
+          <div class="grid-stats"><span>👁️ ${v.views_count||0}</span><span>♥ ${v.likes_count||0}</span></div>
           ${String(uid)===currentUser.id?`<button class="delete-btn" onclick="event.stopPropagation();deleteVideo(${jsa(v.id)})">Delete</button>`:''}
         </div>`;
       }).join(''):'<p style="grid-column:span 3;text-align:center;color:var(--subtext-color);margin-top:30px;">No videos yet</p>'}
     </div>`;
 }
 function playSingleFromProfile(videoId){
-  showFeed();
-  if(GRID_TABS.includes(S.activeTab)&&S.paidGrid){S.paidGrid=false;applyFilters();}
-  let idx=S.filteredVideos.findIndex(v=>String(v.id)===String(videoId));
-  if(idx===-1){
-    idx=S.allVideos.findIndex(v=>String(v.id)===String(videoId));
-    if(idx!==-1){
-      S.activeTab='home';
-      document.querySelectorAll('.feed-tab-btn').forEach(b=>b.classList.remove('active'));
-      $('tab-home')?.classList.add('active');
-      applyFilters();
-      idx=S.filteredVideos.findIndex(v=>String(v.id)===String(videoId));
-    }
-  }
-  setTimeout(()=>{
-    const cards=document.querySelectorAll('.video-card');
-    if(cards[idx])cards[idx].scrollIntoView({behavior:'smooth',block:'start'});
-  },200);
+  showFeed();if(GRID_TABS.includes(S.activeTab)&&S.paidGrid){S.paidGrid=false;applyFilters();}
+  const idx=S.filteredVideos.findIndex(v=>String(v.id)===String(videoId));
+  setTimeout(()=>{const cards=document.querySelectorAll('.video-card');if(cards[idx])cards[idx].scrollIntoView({behavior:'smooth',block:'start'});},200);
 }
-async function deleteVideo(vid){
-  const ok=await confirmDialog('Delete video?','This cannot be undone.');
-  if(!ok)return;
-  await sb.from('videos').delete().eq('id',vid);
-  await loadVideos();openMyProfile();
-}
+async function deleteVideo(vid){const ok=await confirmDialog('Delete video?','This cannot be undone.');if(!ok)return;await sb.from('videos').delete().eq('id',vid);await loadVideos();openMyProfile();}
 async function openFollowersModal(){
   $('followers-modal').classList.add('open');
   const {data}=await sb.from('follows').select('*').eq('following_id',currentUser.id);
   $('followers-count-title').innerText=`(${data?.length||0})`;
-  if(!data?.length){$('followers-list').innerHTML=`<div style="text-align:center;color:var(--subtext-color);margin-top:30px;">No followers yet.</div>`;return;}
-  $('followers-list').innerHTML=data.map(f=>`<div class="comment-item" style="align-items:center;"><div class="comment-avatar">${esc((f.follower_name||'U')[0].toUpperCase())}</div><div class="comment-body" style="background:transparent;border:none;padding:0;"><div class="comment-user" style="font-size:14px;color:var(--text-color);">${esc(f.follower_name||'User')}</div><div class="comment-text" style="font-size:11px;color:var(--subtext-color);">Followed you</div></div></div>`).join('');
+  $('followers-list').innerHTML=data?.length?data.map(f=>`<div class="comment-item"><div class="comment-avatar">${esc((f.follower_name||'U')[0].toUpperCase())}</div><div class="comment-body"><div class="comment-user">${esc(f.follower_name||'User')}</div></div></div>`).join(''):`<div style="text-align:center;color:var(--subtext-color);margin-top:30px;">No followers yet.</div>`;
 }
-function showFeed(){
-  S.screen='feed';syncTopTabsVisibility();
-  $('profile-view').style.display='none';$('feed-view').style.display='block';
-  $('nav-home').classList.add('active');$('nav-profile').classList.remove('active');
-}
+function showFeed(){S.screen='feed';syncTopTabsVisibility();$('profile-view').style.display='none';$('feed-view').style.display='block';$('nav-home').classList.add('active');$('nav-profile').classList.remove('active');}
 
-/* ============ Upload ============ */
+/* Upload */
 function openUploadModal(){if(currentUser.isGuest)return showToast('Open inside Telegram to upload!');$('upload-modal').classList.add('open');}
 function closeUploadModal(){$('upload-modal').classList.remove('open');$('progress-container').style.display='none';}
 function cancelUpload(){if(S.uploadXhr){S.uploadXhr.abort();S.uploadXhr=null;}closeUploadModal();$('post-btn').disabled=false;$('post-btn').innerText='Post';}
 function syncUploadAccessUI(){
   const isPaid=$('paid-video-radio')?.checked;
-  const pubLabel=$('public-access-label');
-  const paidLabel=$('paid-access-label');
-  const hint=$('paid-option-hint');
-  if(pubLabel&&paidLabel){
-    if(isPaid){
-      paidLabel.style.borderColor='var(--gold-color)';paidLabel.style.background='rgba(255,214,10,.12)';
-      pubLabel.style.borderColor='var(--glass-border)';pubLabel.style.background='var(--glass-bg)';
-    }else{
-      pubLabel.style.borderColor='var(--green-color)';pubLabel.style.background='rgba(48,209,88,.12)';
-      paidLabel.style.borderColor='var(--glass-border)';paidLabel.style.background='var(--glass-bg)';
-    }
-  }
-  if(hint)hint.style.display=isPaid?'block':'none';
+  $('paid-access-label').style.borderColor=isPaid?'var(--gold-color)':'var(--glass-border)';
+  $('public-access-label').style.borderColor=isPaid?'var(--glass-border)':'var(--green-color)';
+  $('paid-option-hint').style.display=isPaid?'block':'none';
 }
-function handleFileSelect(e){
-  const f=e.target.files[0];if(!f)return;
-  if(!/^video\//.test(f.type)){showToast('Please select a video file.');e.target.value='';return;}
-  if(f.size>25*1024*1024){showToast('Max 25 MB!');e.target.value='';return;}
-  $('file-label').innerHTML=`✅ ${esc(f.name)} (${(f.size/1048576).toFixed(2)} MB)`;
-}
+function handleFileSelect(e){const f=e.target.files[0];if(!f)return;if(!/^video\//.test(f.type))return showToast('Select a video file.');if(f.size>25*1024*1024)return showToast('Max 25 MB!');$('file-label').innerHTML=`✅ ${esc(f.name)}`;}
 function makeCover(src,isUrl){
   return new Promise(res=>{
-    const v=document.createElement('video'),u=isUrl?src:URL.createObjectURL(src);
-    let fin=false;
-    const done=b=>{if(fin)return;fin=true;if(!isUrl)URL.revokeObjectURL(u);v.removeAttribute('src');res(b);};
-    v.muted=true;v.playsInline=true;v.preload='metadata';
-    if(isUrl)v.crossOrigin='anonymous';
+    const v=document.createElement('video'),u=isUrl?src:URL.createObjectURL(src);let fin=false;
+    const done=b=>{if(fin)return;fin=true;if(!isUrl)URL.revokeObjectURL(u);res(b);};
+    v.muted=true;v.playsInline=true;v.preload='metadata';if(isUrl)v.crossOrigin='anonymous';
     v.onloadeddata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/2);};
     v.onseeked=()=>{try{const w=480,h=Math.round(w*v.videoHeight/v.videoWidth)||854,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(v,0,0,w,h);c.toBlob(done,'image/jpeg',.8);}catch(e){done(null);}};
-    v.onerror=()=>done(null);
-    v.src=u;setTimeout(()=>done(null),isUrl?20000:8000);
+    v.onerror=()=>done(null);v.src=u;setTimeout(()=>done(null),12000);
   });
 }
-const coverTried=new Set(),coverQ=[];let coverBusy=false;
+const coverTried=new Set(),coverQ=[];let coverBusy=false,coverDone=0;
 function queueCovers(){
   if(currentUser.isGuest||!TG_JWT)return;
-  const mine=String(currentUser.id);
-  [...S.allVideos].sort((a,b)=>(String(b.user_id)===mine)-(String(a.user_id)===mine)).forEach(v=>{const id=String(v.id);if(!v.thumbnail_url&&!coverTried.has(id)&&coverTried.size<60){coverTried.add(id);coverQ.push(v);}});
+  S.allVideos.forEach(v=>{const id=String(v.id);if(!v.thumbnail_url&&!coverTried.has(id)&&coverTried.size<60){coverTried.add(id);coverQ.push(v);}});
   runCoverQ();
 }
-let coverDone=0;
 async function runCoverQ(){
   if(coverBusy)return;coverBusy=true;
   while(coverQ.length&&coverDone<15){
     const v=coverQ.shift();
     try{
-      let u=v.video_url;
-      if(!u){const r=await sb.rpc('get_video_url',{v_id:String(v.id)});u=r.data;}
-      if(!u)continue;
-      const blob=await makeCover(u,true);
-      if(!blob)continue;
+      if(!v.video_url)continue;
+      const blob=await makeCover(v.video_url,true);if(!blob)continue;
       const path=`${currentUser.id}_${Date.now()}_${v.id}.jpg`;
       const up=await sb.storage.from('covers').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
       const url=sb.storage.from('covers').getPublicUrl(path).data.publicUrl;
-      const r2=await sb.rpc('set_cover',{v_id:String(v.id),cover_url:url});if(r2.error)throw r2.error;
-      v.thumbnail_url=url;applyCoverToDom(v);coverDone++;
-      await new Promise(z=>setTimeout(z,3000));
-    }catch(e){console.warn('cover failed',e);}
+      await sb.rpc('set_cover',{v_id:String(v.id),cover_url:url});
+      v.thumbnail_url=url;coverDone++;
+    }catch(e){}
   }
   coverBusy=false;
-}
-function applyCoverToDom(v){
-  const id=String(v.id);
-  document.querySelectorAll(`.grid-item[onclick*="${id}"]`).forEach(g=>{
-    const ph=g.querySelector(':scope>div[style*="gradient"],:scope>video');
-    if(ph){const im=document.createElement('img');im.src=v.thumbnail_url;im.loading='lazy';im.alt='';ph.replaceWith(im);}
-  });
-  const c=document.querySelector(`.video-card[data-id="${id}"]`);
-  if(c&&!c.querySelector('.poster-img')){const im=document.createElement('img');im.className='poster-img';im.src=v.thumbnail_url;im.alt='';c.prepend(im);const vd=c.querySelector('video');if(vd)vd.poster=v.thumbnail_url;}
-}
-async function uploadCover(file){
-  try{
-    const b=await makeCover(file);if(!b)return null;
-    const path=`${currentUser.id}_${Date.now()}.jpg`;
-    const {error}=await sb.storage.from('covers').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;
-    return sb.storage.from('covers').getPublicUrl(path).data.publicUrl;
-  }catch(e){return null;}
 }
 function uploadVideo(){
   if(currentUser.isGuest)return showToast('Open inside Telegram!');
@@ -1579,92 +1233,49 @@ function uploadVideo(){
   caption=caption.replace(/\s*\[(paid|premium|vip)\]\s*/gi,' ').trim();
   if(isPaidV)caption=caption?caption+' [PAID]':'[PAID]';
   const btn=$('post-btn'),pc=$('progress-container'),pb=$('progress-bar');
-  btn.disabled=true;pc.style.display='block';pb.style.width='0%';pb.innerText='Connecting...';
-  btn.innerText='Uploading...';
+  btn.disabled=true;pc.style.display='block';btn.innerText='Uploading...';
   const fd=new FormData();fd.append('video',f);fd.append('user_name',currentUser.name);
   const xhr=new XMLHttpRequest();S.uploadXhr=xhr;xhr.open('POST',BACKEND_UPLOAD_URL,true);xhr.timeout=300000;
   xhr.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);pb.style.width=p+'%';pb.innerText=p+'%';}};
   xhr.onload=async()=>{
     S.uploadXhr=null;
     try{
-      if(xhr.status!==200)throw new Error('HTTP '+xhr.status);
       const res=JSON.parse(xhr.responseText);if(!res.success)throw new Error(res.error||'Upload failed');
-      pb.innerText='Saving...';
-      const {error}=await sb.from('videos').insert({user_id:currentUser.id,user_name:currentUser.name,username:currentUser.username,caption,video_url:res.videoUrl,thumbnail_url:res.thumbnailUrl||await uploadCover(f)||null,is_paid:isPaidV});
+      const {error}=await sb.from('videos').insert({user_id:currentUser.id,user_name:currentUser.name,username:currentUser.username,caption,video_url:res.videoUrl,thumbnail_url:res.thumbnailUrl||null,is_paid:isPaidV});
       if(error)throw new Error(error.message);
-      btn.disabled=false;btn.innerText='Post';pc.style.display='none';pb.style.width='0%';pb.innerText='0%';
-      closeUploadModal();$('video-input').value='';$('caption-input').value='';$('file-label').innerHTML='Select Video (Max 25 MB)';$('public-video-radio').checked=true;syncUploadAccessUI();
-      showToast('Video uploaded successfully! 🎉');
-      homeRefreshCount++;_rm.clear();
-      await loadVideos();
-      showFeed();
-    }catch(err){showToast('Error: '+err.message);btn.disabled=false;btn.innerText='Post';pc.style.display='none';}
+      btn.disabled=false;btn.innerText='Post';closeUploadModal();showToast('Video uploaded! 🎉');
+      await loadVideos();showFeed();
+    }catch(err){showToast('Error: '+err.message);btn.disabled=false;btn.innerText='Post';}
   };
-  xhr.onerror=()=>{S.uploadXhr=null;showToast('Network error!');btn.disabled=false;btn.innerText='Post';pc.style.display='none';};
-  xhr.ontimeout=()=>{S.uploadXhr=null;showToast('Timed out!');btn.disabled=false;btn.innerText='Post';pc.style.display='none';};
   xhr.send(fd);
 }
 
-/* ============ Theme ============ */
 function toggleTheme(cb){document.body.classList.toggle('light-theme',cb.checked);localStorage.setItem('mv_theme',cb.checked?'light':'dark');}
-function restoreTheme(){if(localStorage.getItem('mv_theme')==='light'){document.body.classList.add('light-theme');const t=$('theme-toggle');if(t)t.checked=true;}}
+function restoreTheme(){if(localStorage.getItem('mv_theme')==='light'){document.body.classList.add('light-theme');if($('theme-toggle'))$('theme-toggle').checked=true;}}
 
-/* ============ Init ============ */
 (async function init(){
   setTimeout(()=>$('splash-screen')?.classList.add('hide'),1400);
-  S.ageOk=false;
-  ageGate().then(()=>{S.ageOk=true;releasePlayback();});
-  await tgLogin();
-  restoreTheme();
-  syncTopTabsVisibility();
-  syncUploadAccessUI();
-  if(!currentUser.isGuest){
-    try{await Promise.all([fetchUserLikes(),fetchUserFollowing(),loadUnlocks(),loadMyAvatar(),loadVip()]);}catch(e){console.warn(e);}
-  }
-  await processReferral();
-  await loadVideos();
+  S.ageOk=false;ageGate().then(()=>{S.ageOk=true;releasePlayback();});
+  await tgLogin();restoreTheme();syncTopTabsVisibility();syncUploadAccessUI();
+  if(!currentUser.isGuest){try{await Promise.all([fetchUserLikes(),fetchUserFollowing(),loadUnlocks(),loadMyAvatar(),loadVip()]);}catch(e){}}
+  await processReferral();await loadVideos();
   if(!vipActive()){showChannelAd();showChannelWelcomeOnce();}
   setupInAppAds();
-  console.log('🚀 Mini Video v9.1.4 loaded');
 })();
 </script>
-  <script>
-(function startVideoHubHeartbeat() {
-  const HEARTBEAT_URL = "https://rkkuzkwfderknxpenyni.supabase.co/functions/v1/heartbeat";
-
-  function getActiveVideo() {
-    const v = window.currentVideo || window.activeVideo || window.S?.currentVideo || null;
-    if (v && (v.id || v.caption || v.title)) {
-      return {
-        id: v.id || null,
-        title: v.caption || v.title || null,
-      };
-    }
-    return { id: null, title: null };
+<script>
+(function startVideoHubHeartbeat(){
+  const HEARTBEAT_URL="https://rkkuzkwfderknxpenyni.supabase.co/functions/v1/heartbeat";
+  async function sendHeartbeat(){
+    const tgUser=window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const userId=tgUser?.id||window.currentUserId||window.currentUser?.id;
+    if(!userId)return;
+    const v=window.S?.currentVideo||null;
+    try{
+      await fetch(HEARTBEAT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:String(userId),video_id:v?.id||null,video_title:v?.caption||v?.title||null})});
+    }catch(_){}
   }
-
-  async function sendHeartbeat() {
-    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
-    const userId = tgUser?.id || window.currentUserId || window.currentUser?.id;
-    if (!userId) return;
-
-    const activeVideo = getActiveVideo();
-
-    try {
-      await fetch(HEARTBEAT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          user_id: String(userId),
-          video_id: activeVideo.id,
-          video_title: activeVideo.title,
-        }),
-      });
-    } catch (_) {}
-  }
-
-  sendHeartbeat();
-  setInterval(sendHeartbeat, 30000);
+  sendHeartbeat();setInterval(sendHeartbeat,30000);
 })();
 </script>
 </body>
