@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Hub — Admin Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+    <form id="loginForm" class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h1 class="text-xl font-bold text-indigo-400">Video Hub Admin</h1>
+        <p class="text-xs text-slate-400 mt-1">Enter your admin password to continue</p>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">Password</label>
+        <input id="passwordInput" type="password" required autocomplete="current-password"
+          class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" />
+      </div>
+      <p id="loginError" class="text-xs text-rose-400 hidden"></p>
+      <button id="loginBtn" type="submit"
+        class="w-full bg-indigo-600 hover:bg-indigo-500 rounded-lg py-2 text-sm font-medium">
+        Sign In
+      </button>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboardApp" class="hidden flex min-h-screen">
+    <aside class="w-60 bg-slate-900 border-r border-slate-800 p-4 hidden md:block">
+      <div class="text-xl font-bold text-indigo-400 mb-6">Video Hub</div>
+      <nav class="space-y-1 text-sm">
+        <a href="#overview" class="block px-3 py-2 rounded-lg bg-indigo-600/20 text-indigo-300 font-medium">Overview</a>
+        <a href="#countries" class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-300">Countries & Live Feed</a>
+        <a href="#monetization" class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-300">VIP & Stars</a>
+        <a href="#videos" class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-300">Top Videos</a>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-6 space-y-6">
+      <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <h1 class="text-2xl font-bold">Analytics Dashboard</h1>
+          <p id="statusText" class="text-xs text-slate-400">Connecting...</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="rangeSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm">
+            <option value="24h">Last 24 Hours</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+          </select>
+          <button id="logoutBtn" class="bg-slate-800 hover:bg-rose-600/30 border border-slate-700 px-3 py-1.5 rounded-lg text-sm">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <section id="overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400 uppercase">Live Viewers (5m)</p>
+          <p id="liveViewers" class="text-3xl font-bold mt-1 text-emerald-400">0</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400 uppercase">Watching Video</p>
+          <p id="watchingNow" class="text-3xl font-bold mt-1 text-sky-400">0</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400 uppercase">Active VIP Users</p>
+          <p id="vipUsers" class="text-3xl font-bold mt-1 text-amber-400">0</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400 uppercase">Stars Earned</p>
+          <p id="totalStars" class="text-3xl font-bold mt-1 text-indigo-400">0 Stars</p>
+        </div>
+      </section>
+
+      <section id="countries" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <h2 class="text-sm font-semibold mb-3">Live Countries</h2>
+          <canvas id="countryChart" height="200"></canvas>
+        </div>
+        <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <h2 class="text-sm font-semibold mb-3">Country × Video Live Feed</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2">Country</th>
+                  <th class="py-2">Video Watching</th>
+                  <th class="py-2">Type</th>
+                  <th class="py-2 text-right">Active</th>
+                </tr>
+              </thead>
+              <tbody id="countryVideoRows" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="monetization" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <h2 class="text-sm font-semibold mb-3">Stars Trend</h2>
+          <canvas id="starsChart" height="110"></canvas>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <h2 class="text-sm font-semibold mb-3">Active VIP Plans</h2>
+          <canvas id="planChart" height="180"></canvas>
+        </div>
+      </section>
+
+      <section id="videos" class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <h2 class="text-sm font-semibold mb-3">Top Videos</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2">Caption</th>
+                <th class="py-2">Access</th>
+                <th class="py-2 text-right">Views</th>
+                <th class="py-2 text-right">Likes</th>
+              </tr>
+            </thead>
+            <tbody id="topVideoRows" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://rkkuzkwfderknxpenyni.supabase.co";
+    const TOKEN_KEY = "vh_admin_token";
+
+    const loginScreen = document.getElementById("loginScreen");
+    const dashboardApp = document.getElementById("dashboardApp");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const rangeSelect = document.getElementById("rangeSelect");
+    const statusText = document.getElementById("statusText");
+
+    let countryChart, starsChart, planChart, pollTimer;
+
+    function showLogin(msg = "") {
+      clearInterval(pollTimer);
+      sessionStorage.removeItem(TOKEN_KEY);
+      dashboardApp.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      if (msg) {
+        loginError.textContent = msg;
+        loginError.classList.remove("hidden");
+      } else {
+        loginError.classList.add("hidden");
+      }
+    }
+
+    function showDashboard() {
+      loginScreen.classList.add("hidden");
+      dashboardApp.classList.remove("hidden");
+      loadStats();
+      clearInterval(pollTimer);
+      pollTimer = setInterval(loadStats, 15000);
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.classList.add("hidden");
+      const password = document.getElementById("passwordInput").value;
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.token) {
+          throw new Error(data.error || "Sign in failed");
+        }
+        sessionStorage.setItem(TOKEN_KEY, data.token);
+        document.getElementById("passwordInput").value = "";
+        showDashboard();
+      } catch (err) {
+        loginError.textContent = err.message;
+        loginError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => showLogin());
+    rangeSelect.addEventListener("change", loadStats);
+
+    function upsertChart(existing, ctx, type, labels, data, label) {
+      if (existing) existing.destroy();
+      return new Chart(ctx, {
+        type,
+        data: {
+          labels,
+          datasets: [{
+            label,
+            data,
+            borderColor: "#6366f1",
+            backgroundColor: type === "doughnut"
+              ? ["#f59e0b", "#6366f1", "#10b981", "#38bdf8"]
+              : "rgba(99, 102, 241, 0.25)",
+            fill: type === "line",
+            tension: 0.35
+          }]
+        },
+        options: {
+          plugins: { legend: { display: type === "doughnut", labels: { color: "#cbd5e1" } } }
+        }
+      });
+    }
+
+    async function loadStats() {
+      const token = sessionStorage.getItem(TOKEN_KEY);
+      if (!token) return showLogin();
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-stats?range=${rangeSelect.value}`, {
+          headers: { "x-admin-token": token }
+        });
+        if (res.status === 401) return showLogin("Session expired. Please sign in again.");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        document.getElementById("liveViewers").textContent = data.kpis.live_viewers;
+        document.getElementById("watchingNow").textContent = data.kpis.watching_now;
+        document.getElementById("vipUsers").textContent = data.kpis.active_vip_users;
+        document.getElementById("totalStars").textContent = `${data.kpis.total_stars} Stars`;
+
+        document.getElementById("countryVideoRows").innerHTML = (data.country_videos || []).length
+          ? data.country_videos.map((r) => `
+              <tr>
+                <td class="py-2">${r.country_code} — ${r.country_name}</td>
+                <td class="py-2">${r.video_title}</td>
+                <td class="py-2">${r.is_paid ? "VIP" : "Free"}</td>
+                <td class="py-2 text-right text-emerald-400 font-semibold">${r.viewers}</td>
+              </tr>`).join("")
+          : `<tr><td colspan="4" class="py-4 text-slate-500">No active live sessions</td></tr>`;
+
+        document.getElementById("topVideoRows").innerHTML = (data.top_videos || []).map((v) => `
+          <tr>
+            <td class="py-2">${v.caption || "(no caption)"}</td>
+            <td class="py-2">${v.is_paid ? "Paid" : "Free"}</td>
+            <td class="py-2 text-right">${v.views_count ?? 0}</td>
+            <td class="py-2 text-right">${v.likes_count ?? 0}</td>
+          </tr>`).join("");
+
+        countryChart = upsertChart(
+          countryChart,
+          document.getElementById("countryChart"),
+          "bar",
+          (data.countries || []).map((c) => c.country_code),
+          (data.countries || []).map((c) => c.active),
+          "Active Users"
+        );
+
+        starsChart = upsertChart(
+          starsChart,
+          document.getElementById("starsChart"),
+          "line",
+          (data.stars_trend || []).map((t) => t.label),
+          (data.stars_trend || []).map((t) => t.stars),
+          "Stars"
+        );
+
+        const planEntries = Object.entries(data.plan_breakdown || {});
+        planChart = upsertChart(
+          planChart,
+          document.getElementById("planChart"),
+          "doughnut",
+          planEntries.map(([k]) => k),
+          planEntries.map(([, v]) => v),
+          "VIP Plans"
+        );
+
+        statusText.textContent = `Live synced • ${new Date().toLocaleTimeString()}`;
+      } catch (e) {
+        statusText.textContent = `Error: ${e.message}`;
+      }
+    }
+
+    if (sessionStorage.getItem(TOKEN_KEY)) {
+      showDashboard();
+    } else {
+      showLogin();
+    }
+  </script>
+</body>
+</html>
