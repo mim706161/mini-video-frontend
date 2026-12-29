@@ -6,6 +6,16 @@
 <title>Video Hub — Neon Glass</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script>window.supabase||document.write('<script src="https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"><\/script>')</script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
+<script>window.supabase||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/supabase-js/2.45.4/supabase.min.js"><\/script>')</script>
+<script>
+(function(){
+  function msg(x){var p=document.querySelector('.splash-pill');if(!p)return;p.textContent=x;p.style.cursor='pointer';p.onclick=function(){location.reload();};}
+  window.addEventListener('DOMContentLoaded',function(){if(!window.supabase)msg('Network problem. Tap here to retry');});
+  setTimeout(function(){var s=document.getElementById('splash-screen');if(s&&!s.classList.contains('hide'))msg(window.supabase?'Taking too long. Tap here to retry':'Network problem. Tap here to retry');},12000);
+})();
+</script>
 <script src='//libtl.com/sdk.js' data-zone='12214110' data-sdk='show_12214110'></script>
 <link rel="preconnect" href="https://rkkuzkwfderknxpenyni.supabase.co" crossorigin>
 <style>
@@ -28,12 +38,8 @@ body.light-theme{
 }
 html,body{margin:0;padding:0;height:var(--app-height);width:100%;overflow:hidden;background:var(--bg-color);color:var(--text-color);-webkit-font-smoothing:antialiased;}
 
-/* Radio accents for Upload Access Type */
-#public-video-radio{accent-color:var(--green-color);}
-#paid-video-radio{accent-color:var(--gold-color);}
-
 /* Splash Screen */
-#splash-screen{position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 35%,rgba(123,47,247,.38),#070b18 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s ease,visibility .4s ease;}
+#splash-screen{position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 35%,rgba(123,47,247,.38),rgba(7,11,24,0) 70%),#070b18;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s ease,visibility .4s ease;}
 #splash-screen.hide{opacity:0;visibility:hidden;pointer-events:none;}
 .splash-logo{width:92px;height:92px;border-radius:28px;background:var(--neon-grad);display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(0,198,255,.45),0 0 80px rgba(123,47,247,.35);animation:pulseGlow 2s infinite ease-in-out;}
 @keyframes pulseGlow{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
@@ -456,7 +462,7 @@ input:checked + .slider:before{transform:translateX(22px);}
     <div style="margin-bottom:12px;">
       <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">🔐 Video Access Type</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <label id="public-access-label" style="display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;padding:12px 10px;border-radius:14px;border:2px solid var(--green-color);background:rgba(48,209,88,.14);cursor:pointer;">
+        <label id="public-access-label" style="display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;padding:12px 10px;border-radius:14px;border:2px solid var(--green-color);background:rgba(48,209,88,.12);cursor:pointer;">
           <div style="display:flex;align-items:center;gap:6px;"><input type="radio" name="video-access-type" id="public-video-radio" value="public" checked onchange="syncUploadAccessUI()"><span>🌐 Public</span></div>
           <small style="font-size:10px;color:var(--subtext-color);font-weight:500;margin-left:22px;">Anyone can watch free</small>
         </label>
@@ -1195,22 +1201,14 @@ async function openFollowersModal(){
 function showFeed(){S.screen='feed';syncTopTabsVisibility();$('profile-view').style.display='none';$('feed-view').style.display='block';$('nav-home').classList.add('active');$('nav-profile').classList.remove('active');}
 
 /* Upload */
-function openUploadModal(){if(currentUser.isGuest)return showToast('Open inside Telegram to upload!');$('upload-modal').classList.add('open');syncUploadAccessUI();}
+function openUploadModal(){if(currentUser.isGuest)return showToast('Open inside Telegram to upload!');$('upload-modal').classList.add('open');}
 function closeUploadModal(){$('upload-modal').classList.remove('open');$('progress-container').style.display='none';}
 function cancelUpload(){if(S.uploadXhr){S.uploadXhr.abort();S.uploadXhr=null;}closeUploadModal();$('post-btn').disabled=false;$('post-btn').innerText='Post';}
 function syncUploadAccessUI(){
-  const isPaidV=$('paid-video-radio')?.checked;
-  const paidLbl=$('paid-access-label');
-  const pubLbl=$('public-access-label');
-  if(paidLbl){
-    paidLbl.style.borderColor=isPaidV?'var(--gold-color)':'var(--glass-border)';
-    paidLbl.style.background=isPaidV?'rgba(255,214,10,.14)':'var(--glass-bg)';
-  }
-  if(pubLbl){
-    pubLbl.style.borderColor=!isPaidV?'var(--green-color)':'var(--glass-border)';
-    pubLbl.style.background=!isPaidV?'rgba(48,209,88,.14)':'var(--glass-bg)';
-  }
-  if($('paid-option-hint'))$('paid-option-hint').style.display=isPaidV?'block':'none';
+  const isPaid=$('paid-video-radio')?.checked;
+  $('paid-access-label').style.borderColor=isPaid?'var(--gold-color)':'var(--glass-border)';
+  $('public-access-label').style.borderColor=isPaid?'var(--glass-border)':'var(--green-color)';
+  $('paid-option-hint').style.display=isPaid?'block':'none';
 }
 function handleFileSelect(e){const f=e.target.files[0];if(!f)return;if(!/^video\//.test(f.type))return showToast('Select a video file.');if(f.size>25*1024*1024)return showToast('Max 25 MB!');$('file-label').innerHTML=`✅ ${esc(f.name)}`;}
 function makeCover(src,isUrl){
@@ -1253,22 +1251,13 @@ function uploadVideo(){
   caption=caption.replace(/\s*\[(paid|premium|vip)\]\s*/gi,' ').trim();
   if(isPaidV)caption=caption?caption+' [PAID]':'[PAID]';
   const btn=$('post-btn'),pc=$('progress-container'),pb=$('progress-bar');
-  btn.disabled=true;pc.style.display='block';pb.style.width='0%';pb.innerText='0%';btn.innerText='Uploading...';
+  btn.disabled=true;pc.style.display='block';btn.innerText='Uploading...';
   const fd=new FormData();fd.append('video',f);fd.append('user_name',currentUser.name);
   const xhr=new XMLHttpRequest();S.uploadXhr=xhr;xhr.open('POST',BACKEND_UPLOAD_URL,true);xhr.timeout=300000;
   xhr.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);pb.style.width=p+'%';pb.innerText=p+'%';}};
-  xhr.onerror=()=>{
-    S.uploadXhr=null;btn.disabled=false;btn.innerText='Post';
-    showToast('Network/CORS error while uploading.',3500);
-  };
-  xhr.ontimeout=()=>{
-    S.uploadXhr=null;btn.disabled=false;btn.innerText='Post';
-    showToast('Upload timed out. Try a smaller video.',3500);
-  };
   xhr.onload=async()=>{
     S.uploadXhr=null;
     try{
-      if(xhr.status<200||xhr.status>=300)throw new Error('HTTP '+xhr.status);
       const res=JSON.parse(xhr.responseText);if(!res.success)throw new Error(res.error||'Upload failed');
       const {error}=await sb.from('videos').insert({user_id:currentUser.id,user_name:currentUser.name,username:currentUser.username,caption,video_url:res.videoUrl,thumbnail_url:res.thumbnailUrl||null,is_paid:isPaidV});
       if(error)throw new Error(error.message);
